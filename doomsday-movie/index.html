@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6D3FD9">
+<title>12월 31일 영화 보는 날 · 어벤져스: 둠스데이</title>
+<meta name="claude:search" content="영화 관람 체험학습 날의 안내 페이지와 활동지입니다. 일정, 버스 타는 곳, 상영관 좌석표, 약속을 위에서 아래로 확인하고 맨 아래에서 학번과 이름을 넣고 감상 활동지를 씁니다. 흰색과 보라색, 연보라색 카드 디자인이며 답 칸은 붙여넣기가 막혀 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --pu:#6D3FD9; --pu-d:#4B23A8; --pu-t:#F4EFFF; --pu-l:#CDBBFA; --pu-m:#9B7BEA;
+  --ink:#1E1A2E; --muted:#655E78; --hl:#E6DAFF; --bg:#F3EEFB;
+  --out:cubic-bezier(.16,1,.3,1);
+  --font:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+strong{font-weight:800}
+img{max-width:100%;display:block;-webkit-user-drag:none;pointer-events:none}
+:focus-visible{outline:3px solid var(--pu);outline-offset:3px;border-radius:4px}
+
+.page{position:relative;max-width:660px;margin:0 auto;background:#fff;overflow:clip}
+@media (min-width:700px){
+  body{padding:36px 16px 56px}
+  .page{border-radius:14px;box-shadow:0 1px 2px rgba(75,35,168,.08),0 22px 50px -24px rgba(75,35,168,.45)}
+}
+
+/* hero */
+.hero{position:relative;padding:34px 22px 30px;background:linear-gradient(160deg,#fff 0%,var(--pu-t) 70%,#E9DFFF 100%);border-bottom:2px solid var(--pu);overflow:hidden}
+.hero .stars{position:absolute;inset:0;pointer-events:none}
+.hero .stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--pu-l);animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+.school{position:absolute;top:16px;right:20px;z-index:2;font-weight:900;font-size:15px;color:var(--pu-d);background:#fff;border:1.5px solid var(--pu-l);border-radius:99px;padding:3px 12px;letter-spacing:-.01em}
+@media (max-width:479px){.hero{padding-top:56px}}
+.who{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:800;color:var(--pu-d);font-size:15px}
+.badge{background:var(--pu);color:#fff;border-radius:6px;padding:0 9px;line-height:1.8;white-space:nowrap}
+.hero h1{position:relative;margin-top:16px;font-size:clamp(36px,10.5vw,52px);line-height:1.14;font-weight:900;letter-spacing:-.035em}
+.hero h1 span{display:block;animation:rise .7s var(--out) both}
+.hero h1 span+span{animation-delay:.12s;color:var(--pu)}
+.hero .sub{position:relative;margin-top:14px;color:var(--muted);font-size:16.5px;animation:fadein .6s .35s both}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips li{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--pu-l);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14.5px;animation:rise .6s var(--out) both}
+.chips li:nth-child(2){animation-delay:.1s}.chips li:nth-child(3){animation-delay:.2s}
+.chips svg{width:18px;height:18px;stroke:var(--pu);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes rise{from{transform:translateY(.45em);opacity:0}}
+@keyframes fadein{from{opacity:0}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);border-bottom:2px solid var(--pu);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nav ul{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;white-space:nowrap;padding:4px 13px;border:1.5px solid var(--pu-l);border-radius:99px;color:var(--pu-d);font-size:14.5px;font-weight:800;text-decoration:none;transition:background .2s,color .2s}
+.nav a.cur{background:var(--pu);border-color:var(--pu);color:#fff}
+
+/* sections */
+.sec{padding:34px 20px 14px}
+.sh{display:flex;align-items:center;gap:10px;background:var(--pu);color:#fff;margin:0 -20px 18px;padding:10px 20px}
+.sh .no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--pu);font-weight:900;font-size:15px;flex:none}
+.sh h2{font-size:21px;line-height:1.35;font-weight:900;letter-spacing:-.02em}
+.sh.deep{background:var(--pu-d)}
+.lede{color:var(--muted);margin-bottom:16px}
+h3{font-size:18px;line-height:1.4;font-weight:900;letter-spacing:-.015em}
+.card{border:1.5px solid var(--pu-l);border-radius:14px;padding:16px;margin-bottom:14px;background:#fff}
+.card h3{margin-bottom:8px}
+.dl li{position:relative;padding-left:16px}
+.dl li+li{margin-top:5px}
+.dl li::before{content:"";position:absolute;left:2px;top:.78em;width:7px;height:2px;background:var(--pu)}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800;padding:0 2px}
+em.warn{font-style:normal;font-weight:900;color:var(--pu-d);text-decoration:underline 2px;text-underline-offset:4px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--out),transform .6s var(--out)}
+.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* timeline */
+.tl{position:relative;padding-left:4px}
+.tl::before{content:"";position:absolute;left:31px;top:20px;bottom:30px;width:3px;background:repeating-linear-gradient(to bottom,var(--pu-l) 0 8px,transparent 8px 14px)}
+.st{position:relative;display:grid;grid-template-columns:56px 1fr;gap:12px;margin-bottom:16px}
+.st .dot{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2.5px solid var(--pu);font-weight:900;color:var(--pu);font-size:20px}
+.st.big .dot{background:var(--pu);color:#fff}
+.st .box{border:1.5px solid var(--pu-l);border-radius:14px;padding:12px 14px;background:#fff}
+.st.big .box{background:var(--pu-t);border-color:var(--pu-m)}
+.time{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--pu-d);font-size:15px}
+.time small{font-weight:700;color:var(--muted);background:var(--pu-t);border-radius:99px;padding:0 8px;font-size:13px}
+.st h3{margin:2px 0 6px}
+.note{margin-top:8px;font-size:14.5px;color:var(--pu-d);font-weight:700;background:var(--pu-t);border-radius:8px;padding:6px 10px}
+
+/* bus */
+.bus{display:grid;gap:14px}
+@media (min-width:560px){.bus{grid-template-columns:1fr 1fr}}
+.bus .card{display:flex;flex-direction:column;gap:10px}
+.nums{display:flex;gap:6px;flex-wrap:wrap}
+.num{background:var(--pu);color:#fff;border-radius:8px;padding:2px 10px;font-weight:900;font-size:17px}
+.num.g{background:#2FA35A}
+.stop{font-weight:800}
+.stop small{display:block;font-weight:600;color:var(--muted);font-size:13.5px}
+.mapwrap{border-radius:10px;overflow:hidden;border:1px solid #E3DCF3;background:#F7F5FB}
+.mapwrap img{width:100%;height:auto;max-height:360px;object-fit:contain}
+.smap{width:100%;height:auto;display:block;border-radius:10px;background:#F7F4FD}
+.smap .ml{font-family:var(--font);font-size:11.5px;font-weight:700;fill:#655E78}
+.smap .ml.b{font-size:13px;font-weight:900;fill:#1E1A2E}
+.smap .ml.s{font-size:10.5px}
+.smap .ml.p{font-size:13px;font-weight:900;fill:#4B23A8}
+.smap .walk{fill:none;stroke:#6D3FD9;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;animation:walk 1.2s linear infinite}
+@keyframes walk{to{stroke-dashoffset:-18}}
+.mapa{position:relative;display:block;border-radius:10px;overflow:hidden;text-decoration:none}
+.mapa .tapme{position:absolute;right:8px;bottom:8px;background:var(--pu);color:#fff;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:99px;box-shadow:0 4px 10px -4px rgba(75,35,168,.6)}
+.gmap{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;border:2px solid var(--pu-l);color:var(--pu-d);font-weight:900;text-decoration:none;font-size:15px}
+.gmap svg{width:18px;height:18px;stroke:var(--pu);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mapnote{font-size:12.5px;color:var(--muted);text-align:center}
+.ride{display:flex;align-items:center;gap:10px;margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--pu-t);font-weight:800}
+.ride svg{width:34px;height:34px;flex:none;stroke:var(--pu);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* seats */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;border:2px solid var(--pu-l);background:#fff;border-radius:12px;padding:8px 10px;font-weight:900;color:var(--pu-d);text-align:center;line-height:1.35}
+.tab small{display:block;font-weight:700;font-size:13px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--pu);border-color:var(--pu);color:#fff}
+.tab[aria-selected="true"] small{color:#E8DEFF}
+.hall{border:1.5px solid var(--pu-l);border-radius:14px;padding:14px 8px 12px;overflow-x:auto;background:#fff}
+.screen{margin:0 auto 14px;width:78%;height:22px;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:5px solid var(--pu);text-align:center;font-size:12.5px;font-weight:800;color:var(--pu);letter-spacing:.3em;padding-top:2px}
+.grid{display:grid;gap:3px;justify-content:center;width:max-content;margin:0 auto}
+.row{display:flex;gap:3px;align-items:center}
+.rl{width:18px;text-align:center;font-size:11px;font-weight:800;color:var(--muted)}
+.seat{width:17px;height:17px;border-radius:4px 4px 6px 6px;background:#EAE6F2;border:1px solid #D9D2E8;font-size:9px;line-height:15px;text-align:center;color:transparent}
+.gap{width:12px}
+.seat{width:20px;height:20px;line-height:18px;font-size:10px}
+.seat.none{visibility:hidden}
+.seat.mine{background:#FFC83D!important;border-color:#E0A100!important;color:var(--ink)!important;font-weight:900;outline:3px solid var(--ink);outline-offset:1px;animation:mine 1.2s ease-in-out infinite;position:relative;z-index:1}
+@keyframes mine{50%{transform:scale(1.25)}}
+.myseat{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--pu-d);color:#fff;margin-bottom:14px}
+.myseat .big{font-size:24px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+.myseat .big b{color:#FFC83D}
+.myseat small{display:block;color:#E2D6FF;font-weight:700;font-size:13.5px}
+.myseat .ico{flex:none;width:46px;height:46px;border-radius:12px;background:#FFC83D;display:grid;place-items:center}
+.myseat .ico svg{width:28px;height:28px;stroke:var(--pu-d);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.myseat.none{background:var(--pu-t);color:var(--pu-d)}
+.myseat.none small{color:var(--muted)}
+.myseat.none .ico{background:#fff}
+.seatlink{display:inline-block;margin-top:6px;color:inherit;font-weight:800;font-size:14px}
+.seat.sb{background:#F7D6E6;border-color:#EDB9D2}
+.seat.pf{background:#D3E6FF;border-color:#A9CBF5}
+.seat.c{color:#1E1A2E;font-weight:800;border-color:rgba(30,26,46,.12)}
+.seat.me{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:13.5px;font-weight:700}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:13px;height:13px;border-radius:3px;display:block}
+.wait{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--pu-t);font-weight:700;font-size:14.5px;color:var(--pu-d)}
+
+/* remember */
+.must{border:2px solid var(--pu);border-radius:14px;padding:16px;background:linear-gradient(#fff,var(--pu-t))}
+.must h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.must h3 .s{color:var(--pu);letter-spacing:-.1em}
+.must li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--pu-l)}
+.must li:last-child{border:0}
+.must li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pu);color:#fff;font-size:13px;margin-top:2px}
+
+/* worksheet */
+.login{display:grid;gap:12px}
+label.f{display:grid;gap:6px;font-weight:800}
+input.t,textarea.t{width:100%;font:inherit;font-size:16.5px;color:var(--ink);background:#fff;border:2px solid var(--pu-l);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-user-select:text;user-select:text}
+input.t:focus,textarea.t:focus{border-color:var(--pu);box-shadow:0 0 0 4px var(--pu-t)}
+textarea.t{min-height:130px;resize:vertical;line-height:1.7}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--pu);color:#fff;font-weight:900;font-size:18px;padding:14px;box-shadow:0 8px 18px -10px var(--pu)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#fff;color:var(--pu-d);border:2px solid var(--pu-l);box-shadow:none;font-size:15px;padding:9px}
+.err{color:#C0264B;font-weight:800;font-size:14.5px;min-height:1.4em}
+.lock{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--pu-d);color:#fff;margin-bottom:16px}
+.lock svg{width:34px;height:34px;flex:none;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lock p{font-size:14.5px;line-height:1.6}
+.lock b{color:#E2D6FF}
+.me-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--pu-t);font-weight:800;margin-bottom:16px}
+.me-bar small{color:var(--muted);font-weight:700}
+.q{border:1.5px solid var(--pu-l);border-radius:16px;padding:16px;margin-bottom:16px;background:#fff}
+.q .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.q .qn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--pu);color:#fff;font-weight:900}
+.q .qh h3{font-size:17.5px}
+.q .hint{color:var(--muted);font-size:14.5px;margin:0 0 10px 40px}
+.q .hint li{position:relative;padding-left:12px}
+.q .hint li::before{content:"·";position:absolute;left:0;font-weight:900;color:var(--pu)}
+.cnt{display:flex;justify-content:flex-end;margin-top:4px;font-size:13px;font-weight:800;color:var(--muted)}
+.cnt.ok{color:#2F9A5C}
+.sub-l{font-weight:800;margin:10px 0 6px;font-size:15px}
+.stars-in{display:flex;gap:6px}
+.stars-in button{width:46px;height:46px;border-radius:12px;border:2px solid var(--pu-l);background:#fff;font-size:24px;line-height:1;color:#D5CCE8}
+.stars-in button.on{color:#fff;background:var(--pu);border-color:var(--pu)}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tags .tw{position:relative}
+.tags .tw::before{content:"#";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--pu)}
+.tags input.t{padding-left:26px;font-size:15px}
+.done{text-align:center;padding:26px 16px;border:2px solid var(--pu);border-radius:16px;background:var(--pu-t)}
+.done h3{font-size:22px;margin:8px 0}
+.done svg{width:64px;height:64px;margin:0 auto;stroke:var(--pu);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hide{display:none!important}
+
+.toast{position:fixed;left:50%;bottom:22px;z-index:99;transform:translate(-50%,140%);max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);transition:transform .35s var(--out);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.end{padding:26px 20px 34px;text-align:center;color:var(--muted);font-size:14px;border-top:2px solid var(--pu);margin-top:20px}
+.end b{color:var(--pu-d)}
+.sparkle{display:inline-block;font-size:1.1em;color:#FFE27A;animation:glow 1.4s ease-in-out infinite}
+.sparkle::before,.sparkle::after{content:"✨";display:inline-block;animation:twinkle 1s ease-in-out infinite}
+.sparkle::before{margin-right:4px}.sparkle::after{margin-left:4px;animation-delay:.5s}
+@keyframes glow{0%,100%{text-shadow:0 0 0 rgba(255,226,122,0)}50%{text-shadow:0 0 10px rgba(255,226,122,.95),0 0 18px rgba(255,255,255,.6)}}
+@keyframes twinkle{0%,100%{transform:scale(.8) rotate(0);opacity:.6}50%{transform:scale(1.25) rotate(15deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sparkle,.sparkle::after{animation:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=' js';</script>
+<div class="page">
+
+<header class="hero" id="top">
+  <div class="stars" aria-hidden="true">
+    <i style="left:82%;top:14%"></i><i style="left:90%;top:38%;animation-delay:.8s;width:4px;height:4px"></i>
+    <i style="left:72%;top:28%;animation-delay:1.6s;width:9px;height:9px"></i><i style="left:94%;top:70%;animation-delay:.4s"></i>
+    <i style="left:66%;top:8%;animation-delay:2.2s;width:4px;height:4px"></i>
+  </div>
+  <p class="school">보평중학교</p>
+  <p class="who"><span class="badge">12월 31일 (목)</span>2학년 영화 관람 체험학습</p>
+  <h1><span>영화 보는 날</span><span>이렇게 해요</span></h1>
+  <p class="sub">위에서부터 쭉 내리면서 하나씩 확인해요. 맨 아래에서 활동지를 써요.</p>
+  <ul class="chips">
+    <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 6l2-3M14 6l2-3"/></svg>어벤져스: 둠스데이</li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CGV 야탑</li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 18V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9M4 14h16M7 18v2M17 18v2"/></svg>1관 · 3관</li>
+  </ul>
+</header>
+
+<nav class="nav" aria-label="바로가기">
+  <ul>
+    <li><a href="#flow">일정</a></li>
+    <li><a href="#bus">버스</a></li>
+    <li><a href="#seat">좌석</a></li>
+    <li><a href="#must">꼭 기억</a></li>
+    <li><a href="#sheet">활동지</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- 1. 일정 -->
+<section class="sec" id="flow">
+  <div class="sh"><span class="no">1</span><h2>시간 순서대로 알아봐요</h2></div>
+  <p class="lede">영화 관람은 꼭 참여해요. 결석은 체험학습과 질병만 인정돼요.</p>
+  <div class="tl">
+    <div class="st rv"><div class="dot">1</div><div class="box">
+      <span class="time">8:20 ~ 8:50 <small>30분</small></span>
+      <h3>모둠별로 버스 타고 이동해요</h3>
+      <ul class="dl">
+        <li>버스정류장을 배경으로 <mark>모둠 출발 사진</mark>을 찍어 보내요</li>
+        <li>안전에 주의하며 이동해요</li>
+      </ul>
+      <p class="note">지각 절대 금지!</p>
+    </div></div>
+    <div class="st rv"><div class="dot">2</div><div class="box">
+      <span class="time">8:50 ~ 9:10 <small>20분</small></span>
+      <h3>영화관 로비에 모이고 입장해요</h3>
+      <ul class="dl">
+        <li>로비 집합 → 출석 체크 → 모둠별로 바로 입장</li>
+        <li>담임 선생님이 정한 자리에 모둠별로 앉아요</li>
+        <li><mark>9시까지 상영관 입장 완료</mark></li>
+      </ul>
+      <p class="note">화장실은 미리 다녀와요 · 통합반은 인솔 선생님과 함께</p>
+    </div></div>
+    <div class="st big rv"><div class="dot">3</div><div class="box">
+      <span class="time">9:10 ~ 12:20 <small>190분</small></span>
+      <h3>어벤져스: 둠스데이 관람</h3>
+      <ul class="dl">
+        <li>1~4반은 <b>1관</b>, 5~8반은 <b>3관</b></li>
+        <li>활동지에 쓸 장면, 인물, 소리를 마음속에 담아 두어요</li>
+      </ul>
+    </div></div>
+    <div class="st rv"><div class="dot">4</div><div class="box">
+      <span class="time">12:20 ~ 12:30 <small>10분</small></span>
+      <h3>로비에 모여 인원 점검</h3>
+      <ul class="dl"><li>모둠 활동 때 지킬 점을 들어요</li></ul>
+    </div></div>
+    <div class="st rv"><div class="dot">5</div><div class="box">
+      <span class="time">12:30 ~ 14:00 <small>90분</small></span>
+      <h3>점심 먹고 활동지를 써요</h3>
+      <ul class="dl">
+        <li>야탑역 근처에서 모둠별로 자유롭게 점심</li>
+        <li>모둠 친구들과 소감을 나누고 <mark>이 웹앱으로 활동지 작성</mark></li>
+      </ul>
+    </div></div>
+    <div class="st rv"><div class="dot">6</div><div class="box">
+      <span class="time">14:00 ~ 14:20 <small>20분</small></span>
+      <h3>다시 모여 인원 점검 후 귀가</h3>
+      <ul class="dl">
+        <li><mark>4번 출구, 집에 가는 버스 정류장 뒤쪽 넓은 광장</mark>에 모여요</li>
+        <li>활동지 제출을 확인하고 안전하게 집으로 가요</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<!-- 2. 버스 -->
+<section class="sec" id="bus">
+  <div class="sh"><span class="no">2</span><h2>버스 타는 곳</h2></div>
+  <p class="lede">학교 근처 두 정류장 중 편한 곳에서 타요. 약 <b>25분</b> 걸려요.</p>
+  <div class="bus">
+    <div class="card rv">
+      <div class="nums"><span class="num">103</span><span class="num">341</span></div>
+      <p class="stop">성남역·보평중고등학교<small>육교로 큰길을 건너 오른쪽 정류장 (정류장 번호 07557)</small></p>
+      <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=94V8%2BVR%20%EC%84%B1%EB%82%A8%EC%8B%9C" target="_blank" rel="noopener" aria-label="구글 지도에서 103·341번 정류장 보기"><svg class="smap" viewBox="0 0 320 230" role="img" aria-label="보평중학교에서 큰길 쪽 성남역·보평중고등학교 정류장까지 가는 그림 지도"><rect x="16" y="14" width="150" height="38" rx="6" fill="#ECE7F5"/><rect x="16" y="92" width="150" height="124" rx="6" fill="#ECE7F5"/><rect x="266" y="14" width="40" height="202" rx="6" fill="#ECE7F5"/><rect x="196" y="0" width="56" height="230" fill="#fff" stroke="#DCD3EE" stroke-width="1.5"/><line x1="224" y1="0" x2="224" y2="230" stroke="#E5DDF3" stroke-width="2" stroke-dasharray="12 10"/><text x="224" y="222" text-anchor="middle" class="ml s">큰길</text><g><line x1="0" y1="72" x2="320" y2="72" stroke="#7A7391" stroke-width="7"/><line x1="0" y1="72" x2="320" y2="72" stroke="#fff" stroke-width="3" stroke-dasharray="10 10"/><text x="20" y="64" class="ml s">경강선 철길</text></g><g transform="translate(92,158)"><rect x="-34" y="-20" width="68" height="40" rx="6" fill="#fff" stroke="#6D3FD9" stroke-width="2"/><path d="M-10 -6l10-8 10 8v12h-20z" fill="#E6DAFF" stroke="#6D3FD9" stroke-width="1.6" stroke-linejoin="round"/><text y="34" text-anchor="middle" class="ml b">보평중학교</text><text y="-26" text-anchor="middle" class="ml s">출발</text></g><g><rect x="178" y="133" width="90" height="15" rx="3" fill="#CDBBFA" stroke="#6D3FD9" stroke-width="1.8"/><path d="M186 133v15M200 133v15M214 133v15M228 133v15M242 133v15M256 133v15" stroke="#9B7BEA" stroke-width="1"/><text x="223" y="164" text-anchor="middle" class="ml b" style="font-size:12px;fill:#4B23A8">육교</text></g><path class="walk" d="M126 158H170V140H262V112"/><g transform="translate(259,108)"><path d="M0 0c-11-13-17-21-17-29a17 17 0 0 1 34 0c0 8-6 16-17 29z" fill="#6D3FD9" stroke="#fff" stroke-width="2.5"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-8" y="-38" width="16" height="15" rx="3"/><path d="M-8 -30h16M-5 -23v3M5 -23v3"/></g></g><text x="300" y="100" text-anchor="end" class="ml p" style="font-size:12px">타요</text><text x="300" y="86" text-anchor="end" class="ml p" style="font-size:12px">여기서</text></svg><span class="tapme">눌러서 구글 지도 보기 ↗</span></a>
+      <a class="gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=94V8%2BVR%20%EC%84%B1%EB%82%A8%EC%8B%9C"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>구글 지도에서 열기</a>
+    </div>
+    <div class="card rv">
+      <div class="nums"><span class="num g">76</span></div>
+      <p class="stop">보평초중고 (마을)<small>보평초등학교 앞 정류장 (정류장 번호 07679)</small></p>
+      <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=94W8%2BJQ%20%EC%84%B1%EB%82%A8%EC%8B%9C" target="_blank" rel="noopener" aria-label="구글 지도에서 76번 정류장 보기"><svg class="smap" viewBox="0 0 300 320" role="img" aria-label="보평중학교에서 아파트 단지 쪽, 보평초등학교 앞 보평초중고 마을버스 정류장까지 가는 그림 지도"><rect x="14" y="14" width="140" height="52" rx="6" fill="#ECE7F5"/><text x="84" y="45" text-anchor="middle" class="ml">705·707동</text><rect x="14" y="104" width="140" height="96" rx="6" fill="#ECE7F5"/><text x="84" y="156" text-anchor="middle" class="ml">805~807동 아파트</text><path d="M0 84H300M176 84V0" fill="none" stroke="#fff" stroke-width="22"/><path d="M0 84H176V0" fill="none" stroke="#DCD3EE" stroke-width="24" style="mix-blend-mode:multiply" opacity=".35"/><rect x="236" y="104" width="58" height="104" rx="6" fill="#DFF3E6" stroke="#2FA35A" stroke-width="1.5"/><path d="M251 140l14-10 14 10v16h-28z" fill="#fff" stroke="#2FA35A" stroke-width="1.6" stroke-linejoin="round"/><text x="265" y="178" text-anchor="middle" class="ml b" style="font-size:12px;fill:#1E6B40">보평</text><text x="265" y="194" text-anchor="middle" class="ml b" style="font-size:12px;fill:#1E6B40">초등학교</text><rect x="196" y="96" width="30" height="224" fill="#fff" stroke="#DCD3EE" stroke-width="1.5"/><text x="211" y="300" text-anchor="middle" class="ml s" transform="rotate(-90 211 300)" dx="34">동판교로</text><g><line x1="0" y1="226" x2="300" y2="226" stroke="#7A7391" stroke-width="7"/><line x1="0" y1="226" x2="300" y2="226" stroke="#fff" stroke-width="3" stroke-dasharray="10 10"/><text x="14" y="218" class="ml s">경강선 철길</text></g><g transform="translate(70,276)"><rect x="-34" y="-20" width="68" height="40" rx="6" fill="#fff" stroke="#6D3FD9" stroke-width="2"/><path d="M-10 -6l10-8 10 8v12h-20z" fill="#E6DAFF" stroke="#6D3FD9" stroke-width="1.6" stroke-linejoin="round"/><text y="34" text-anchor="middle" class="ml b">보평중학교</text><text y="-26" text-anchor="middle" class="ml s">출발</text></g><path class="walk" d="M104 276H176V96"/><g transform="translate(176,78)"><path d="M0 0c-11-13-17-21-17-29a17 17 0 0 1 34 0c0 8-6 16-17 29z" fill="#2FA35A" stroke="#fff" stroke-width="2.5"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-8" y="-38" width="16" height="15" rx="3"/><path d="M-8 -30h16M-5 -23v3M5 -23v3"/></g></g><text x="132" y="24" text-anchor="end" class="ml p" dy="0"></text><text x="200" y="40" class="ml p">여기서 타요</text><text x="200" y="58" class="ml s" style="fill:#1E6B40;font-weight:700">보평초 앞</text></svg><span class="tapme">눌러서 구글 지도 보기 ↗</span></a>
+      <a class="gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=94W8%2BJQ%20%EC%84%B1%EB%82%A8%EC%8B%9C"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>구글 지도에서 열기</a>
+    </div>
+  </div>
+  <p class="mapnote">그림 지도는 길을 쉽게 보여 주려고 간단히 그린 거예요. 지도를 누르면 구글 지도에서 정확한 정류장 위치가 열려요.</p>
+  <div class="ride rv">
+    <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>
+    <span>야탑역에서 내려 CGV 야탑 로비로 바로 가요</span>
+  </div>
+</section>
+
+<!-- 3. 좌석 -->
+<section class="sec" id="seat">
+  <div class="sh"><span class="no">3</span><h2>상영관 좌석</h2></div>
+    <!-- 로그인 -->
+  <div id="loginBox" class="login card">
+    <h3>학번과 이름을 넣으면 내 자리가 보여요</h3>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:-4px">한 번만 넣으면 맨 아래 활동지도 바로 열려요.</p>
+    <label class="f">학번 (5자리)
+      <input class="t" id="sid" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예: 20315">
+    </label>
+    <label class="f">이름
+      <input class="t" id="sname" maxlength="10" autocomplete="off" placeholder="이름">
+    </label>
+    <p class="err" id="loginErr"></p>
+    <button class="btn" id="loginBtn" type="button">내 자리 확인하기</button>
+  </div>
+  <div id="mySeat" class="myseat hide"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-hall="1관">1관<small>1 ~ 4반</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-hall="3관">3관<small>5 ~ 8반</small></button>
+  </div>
+  <div class="hall rv">
+    <div class="screen">SCREEN</div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <p class="wait" id="seatWait">반별 자리는 곧 알려 줄게요. 정해지면 이 화면에 색으로 표시돼요.</p>
+</section>
+
+<!-- 4. 꼭 기억 -->
+<section class="sec" id="must">
+  <div class="sh deep"><span class="no">4</span><h2>꼭 기억해요</h2></div>
+  <div class="must rv">
+    <h3><span class="s">★★★</span>약속 다섯 가지</h3>
+    <ul>
+      <li><b>1</b><span><mark>지각 절대 금지.</mark> 9시까지 상영관 입장 완료</span></li>
+      <li><b>2</b><span>정해진 <mark>내 자리</mark>에 앉아요. <mark>자리를 바꾸면 성찰문을 써요</mark></span></li>
+      <li><b>3</b><span>상영 전에 화장실을 다녀와요</span></li>
+      <li><b>4</b><span>관람 중 휴대폰은 꺼 두어요</span></li>
+      <li><b>5</b><span>점심은 <mark>모둠과 함께</mark>, 14:00까지 <mark>4번 출구</mark> 버스 정류장 뒤쪽 광장으로 모여요</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. 활동지 -->
+<section class="sec" id="sheet">
+  <div class="sh"><span class="no">5</span><h2>영화 관람 활동지</h2></div>
+
+  <div class="lock">
+    <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <p><b class="sparkle">복사·붙여넣기는 할 수 없어요.</b><br>모든 답은 내 손으로 직접 써요. 붙여넣기 시도와 화면 나간 횟수는 선생님께 기록돼요.</p>
+  </div>
+
+
+  <div id="needLogin" class="card" style="text-align:center">
+    <h3>먼저 학번과 이름을 넣어요</h3>
+    <p style="color:var(--muted);margin:4px 0 12px">위쪽 ‘3. 상영관 좌석’에서 학번과 이름을 넣으면 활동지가 열려요.</p>
+    <a class="btn" href="#seat" style="text-decoration:none">학번 넣으러 가기 ↑</a>
+  </div>
+
+  <!-- 활동지 -->
+  <form id="ws" class="hide" autocomplete="off" onsubmit="return false">
+    <div id="mySeat2" class="myseat hide"></div>
+    <div class="me-bar"><span id="meText"></span><button type="button" class="btn ghost" id="logout" style="width:auto">다른 학생</button></div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">1</span><h3>가장 기억에 남는 장면</h3></div>
+      <ul class="hint"><li>초반·중반·후반 중 언제쯤이었나요?</li><li>그 장면에서 보인 색이나 들린 소리, 그때 내 기분까지 써요</li></ul>
+      <textarea class="t g" name="scene" data-min="60" spellcheck="false"></textarea>
+      <div class="cnt"></div>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">2</span><h3>마음이 간 인물과 그 인물의 선택</h3></div>
+      <ul class="hint"><li>인물 한 명을 고르고, 그 인물이 내린 선택 하나를 써요</li><li>내가 그 자리였다면 어떻게 했을지, 왜 그런지 써요</li></ul>
+      <p class="sub-l">인물 이름</p>
+      <input class="t g" name="hero" data-min="2" maxlength="30" spellcheck="false">
+      <p class="sub-l">그 인물의 선택, 그리고 나라면?</p>
+      <textarea class="t g" name="heroChoice" data-min="80" spellcheck="false"></textarea>
+      <div class="cnt"></div>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">3</span><h3>나의 ‘둠스데이’</h3></div>
+      <ul class="hint"><li>내가 겪은 큰 위기나 힘들었던 순간은 언제였나요?</li><li>그때 나를 도와준 사람이나 버티게 한 것은 무엇이었나요?</li></ul>
+      <textarea class="t g" name="doomsday" data-min="80" spellcheck="false"></textarea>
+      <div class="cnt"></div>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">4</span><h3>모둠 토크 기록</h3></div>
+      <ul class="hint"><li>점심 때 모둠 친구 한 명의 생각을 듣고 정리해요</li><li>내 생각과 같은 점, 다른 점을 써요</li></ul>
+      <p class="sub-l">이야기 나눈 친구 이름</p>
+      <input class="t g" name="friend" data-min="2" maxlength="20" spellcheck="false">
+      <p class="sub-l">친구 생각과 내 생각 비교</p>
+      <textarea class="t g" name="friendTalk" data-min="80" spellcheck="false"></textarea>
+      <div class="cnt"></div>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">5</span><h3>나의 별점과 한 줄 평</h3></div>
+      <p class="sub-l">별점</p>
+      <div class="stars-in" id="stars">
+        <button type="button" data-v="1" aria-label="별 1개">★</button><button type="button" data-v="2" aria-label="별 2개">★</button><button type="button" data-v="3" aria-label="별 3개">★</button><button type="button" data-v="4" aria-label="별 4개">★</button><button type="button" data-v="5" aria-label="별 5개">★</button>
+      </div>
+      <p class="sub-l">해시태그 3개</p>
+      <div class="tags">
+        <div class="tw"><input class="t g" name="tag1" data-min="1" maxlength="15" spellcheck="false"></div>
+        <div class="tw"><input class="t g" name="tag2" data-min="1" maxlength="15" spellcheck="false"></div>
+        <div class="tw"><input class="t g" name="tag3" data-min="1" maxlength="15" spellcheck="false"></div>
+      </div>
+      <p class="sub-l">한 줄 평</p>
+      <input class="t g" name="oneLine" data-min="10" maxlength="60" spellcheck="false">
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">6</span><h3>2027년의 나에게 한 문장</h3></div>
+      <ul class="hint"><li>오늘은 2026년의 마지막 날이에요</li><li>영화에서 느낀 것을 담아 새해의 나에게 말을 건네요</li></ul>
+      <textarea class="t g" name="toMe" data-min="30" spellcheck="false" style="min-height:90px"></textarea>
+      <div class="cnt"></div>
+    </div>
+
+    <p class="err" id="wsErr"></p>
+    <button class="btn" id="sendBtn" type="button">활동지 제출하기</button>
+    <p style="margin-top:8px;text-align:center;color:var(--muted);font-size:13.5px">쓰는 중인 글은 이 기기에 자동으로 저장돼요. 제출한 뒤에도 고쳐서 다시 낼 수 있어요.</p>
+  </form>
+
+  <div id="doneBox" class="done hide">
+    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+    <h3>제출 완료!</h3>
+    <p id="doneText"></p>
+    <button class="btn ghost" id="editBtn" type="button" style="margin-top:14px">고쳐서 다시 내기</button>
+  </div>
+</section>
+</main>
+
+<footer class="end"><b>2학년 영화 관람 체험학습</b><br>2026. 12. 31. · CGV 야탑</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ====================== 좌석 설정 ======================
+   CGV 야탑 예매 화면(2026.12.14)에서 읽은 실제 배치예요. 1관 149석 · 3관 159석
+   - map: 한 줄에 13칸(왼쪽 4 | 가운데 5 | 오른쪽 4). o 일반석, P 장애인석, S 스위트박스, . 빈칸
+   - 맨 위 줄이 스크린 쪽(A열)이에요.
+   - classes: 반별 자리. 칸 번호(왼쪽부터 1~13)로 써요. 예) "1": ["E1-E13","F1-F4"] */
+var HALLS = {
+  "1관": { aisles:[4,9], map:[
+    "oooooooooPP..",
+    "ooooooooooooo",
+    "ooooooooooooo",
+    ".ooooooooooo.",
+    ".ooooooooooo.",
+    "ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo",
+    "SSSSSSSS.SSSS"
+  ], classes:{ "1":[], "2":[], "3":[], "4":[] } },
+  "3관": { aisles:[4,9], map:[
+    "PP..ooooo....",
+    "ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo",
+    ".ooooooooooo.",
+    "oooooooooooo.",
+    "ooooooooooooo","ooooooooooooo",
+    "SSSSSSSS.SSSS"
+  ], classes:{ "5":[], "6":[], "7":[], "8":[] } }
+};
+var CLASS_COLOR = {"1":"#C6B3F7","2":"#9FD0F5","3":"#A8E0C5","4":"#FFCFA3","5":"#A6E3EC","6":"#FFE8A3","7":"#B9C3F2","8":"#CDE9A8"};  // 파스텔: 1 라벤더 · 2 하늘 · 3 민트 · 4 살구 · 5 아쿠아 · 6 레몬 · 7 페리윙클 · 8 연두
+
+var MIN_JUMP = 20;      // 한 번에 이만큼 넘게 글자가 늘면 붙여넣기로 보고 되돌려요
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- toast ---------- */
+var tt;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+
+/* ---------- reveal & nav ---------- */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  $$('.rv').forEach(function(el){io.observe(el)});
+  var links=$$('.nav a');
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  $$('main .sec').forEach(function(s){so.observe(s)});
+}else{$$('.rv').forEach(function(el){el.classList.add('on')})}
+
+/* ---------- seats ---------- */
+function parseRange(r){ // "E1-E10" -> [{row:'E',n:1}..]
+  var m=/^([A-Z])(\d+)(?:-([A-Z])?(\d+))?$/.exec(r.trim()); if(!m) return [];
+  var a=+m[2], b=m[4]?+m[4]:a, out=[]; for(var i=a;i<=b;i++) out.push(m[1]+i); return out;
+}
+var myClass=null, curHall="1관", mySeat=null;
+function drawHall(name){
+  curHall=name;
+  var h=HALLS[name], map={}, any=false, L="ABCDEFGHIJKLMNOP";
+  Object.keys(h.classes).forEach(function(c){h.classes[c].forEach(function(r){parseRange(r).forEach(function(k){map[k]=c;any=true})})});
+  var g=$('#grid'); g.innerHTML='';
+  h.map.forEach(function(line,ri){
+    var rw=L[ri], row=document.createElement('div'); row.className='row';
+    row.innerHTML='<span class="rl">'+rw+'</span>';
+    for(var n=1;n<=line.length;n++){
+      var ch=line[n-1], s=document.createElement('span'), key=rw+n, c=map[key];
+      if(ch==='.'){s.className='seat none'}
+      else{
+        s.className='seat'+(ch==='S'?' sb':ch==='P'?' pf':''); s.title=rw+'열 '+n;
+        if(c){s.classList.add('c');s.style.background=CLASS_COLOR[c];s.textContent=c; if(c===myClass) s.classList.add('me');}
+        if(mySeat&&mySeat.hall===name&&mySeat.row===rw&&mySeat.no===n){s.classList.add('mine');s.textContent='나';s.id='mineSeat'}
+      }
+      row.appendChild(s);
+      if(h.aisles.indexOf(n)>-1){var gp=document.createElement('span');gp.className='gap';row.appendChild(gp)}
+    }
+    row.insertAdjacentHTML('beforeend','<span class="rl">'+rw+'</span>');
+    g.appendChild(row);
+  });
+  var total=h.map.join('').replace(/\./g,'').length;
+  $('#legend').innerHTML='<span><i style="background:#EAE6F2;border:1px solid #D9D2E8"></i>일반석</span><span><i style="background:#F7D6E6"></i>스위트박스</span><span><i style="background:#D3E6FF"></i>장애인석</span><span style="color:var(--muted)">'+name+' 전체 '+total+'석</span>'+
+    Object.keys(h.classes).map(function(c){return '<span><i style="background:'+CLASS_COLOR[c]+'"></i>'+c+'반'+(c===myClass?' (우리 반)':'')+'</span>'}).join('');
+  $('#seatWait').classList.toggle('hide',any);
+  $$('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.hall===name?'true':'false')});
+}
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){drawHall(t.dataset.hall)})});
+drawHall("1관");
+
+/* ====================== 복사·붙여넣기 차단 ====================== */
+var LOG={paste:0, leave:0, startedAt:0};
+var BLOCK_TYPES={insertFromPaste:1,insertFromPasteAsQuotation:1,insertFromDrop:1,insertFromYank:1};
+function blocked(el){
+  LOG.paste++; saveDraft();
+  if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+  toast('붙여넣기는 할 수 없어요. 직접 써 주세요 ✍️');
+}
+// 페이지 전체: 복사·잘라내기·오른쪽 클릭·끌어 놓기 막기
+['copy','cut'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();if(ev==='cut')toast('잘라내기는 할 수 없어요')},true)});
+document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+document.addEventListener('dragstart',function(e){e.preventDefault()},true);
+document.addEventListener('drop',function(e){e.preventDefault();if(e.target.classList&&e.target.classList.contains('t'))blocked(e.target)},true);
+document.addEventListener('dragover',function(e){e.preventDefault()},true);
+document.addEventListener('paste',function(e){e.preventDefault();blocked(e.target.classList&&e.target.classList.contains('t')?e.target:null)},true);
+document.addEventListener('keydown',function(e){
+  var k=(e.key||'').toLowerCase();
+  if(((e.ctrlKey||e.metaKey)&&(k==='v'||k==='c'||k==='x'))||(e.shiftKey&&k==='insert')){
+    e.preventDefault(); if(k==='v'||k==='insert') blocked(e.target.classList&&e.target.classList.contains('t')?e.target:null);
+  }
+},true);
+
+function guard(el){
+  el.setAttribute('autocomplete','off'); el.setAttribute('autocorrect','off'); el.setAttribute('autocapitalize','off');
+  el._last=el.value; el._typed=el._typed||0;
+  el.addEventListener('beforeinput',function(e){
+    if(BLOCK_TYPES[e.inputType]){e.preventDefault();blocked(el);return}
+    if(e.data && e.data.length>MIN_JUMP && e.inputType!=='insertCompositionText'){e.preventDefault();blocked(el)}
+  });
+  el.addEventListener('input',function(e){
+    var v=el.value, d=v.length-(el._last||'').length;
+    var hist=e.inputType==='historyUndo'||e.inputType==='historyRedo';
+    if(d>MIN_JUMP && !hist){ el.value=el._last; blocked(el); return; }
+    if(d>0) el._typed+=d;
+    el._last=v; count(el); saveDraftSoon();
+  });
+}
+
+/* 화면 이탈 기록 (활동지를 쓰는 중일 때만) */
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden && state.user && !$('#ws').classList.contains('hide')){LOG.leave++;saveDraft()}
+});
+
+/* ====================== 활동지 ====================== */
+var state={user:null, stars:0};
+var fields=$$('#ws .g');
+fields.forEach(guard);
+
+function count(el){
+  var q=el.closest('.q'); var c=q&&q.querySelector('.cnt'); if(!c) return;
+  var ta=q.querySelector('textarea'); if(!ta) return;
+  var n=ta.value.replace(/\s/g,'').length, min=+ta.dataset.min;
+  c.textContent=n+'자 / 최소 '+min+'자'; c.classList.toggle('ok',n>=min);
+}
+fields.forEach(count);
+
+$$('#stars button').forEach(function(b){b.addEventListener('click',function(){state.stars=+b.dataset.v;paintStars();saveDraftSoon()})});
+function paintStars(){$$('#stars button').forEach(function(b){b.classList.toggle('on',+b.dataset.v<=state.stars)})}
+
+/* 초안 자동 저장 (이 기기) */
+function key(){return 'doomsday-ws-'+(state.user?state.user.sid:'')}
+var dt; function saveDraftSoon(){clearTimeout(dt);dt=setTimeout(saveDraft,400)}
+function saveDraft(){
+  if(!state.user) return;
+  var d={stars:state.stars,log:LOG,f:{}};
+  fields.forEach(function(el){d.f[el.name]={v:el.value,t:el._typed}});
+  try{localStorage.setItem(key(),JSON.stringify(d))}catch(e){}
+}
+function loadDraft(){
+  var d=null; try{d=JSON.parse(localStorage.getItem(key())||'null')}catch(e){}
+  fields.forEach(function(el){var x=d&&d.f&&d.f[el.name]; el.value=x?x.v:''; el._typed=x?x.t:0; el._last=el.value; count(el)});
+  state.stars=d?d.stars||0:0; paintStars();
+  LOG.paste=d&&d.log?d.log.paste||0:0; LOG.leave=d&&d.log?d.log.leave||0:0;
+  LOG.startedAt=d&&d.log&&d.log.startedAt?d.log.startedAt:Date.now();
+}
+
+/* 내 자리 (구글 시트 '좌석배정' 탭) */
+var SEAT_SVG='<svg viewBox="0 0 24 24"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M4 11h16v5H4zM6 16v4M18 16v4"/></svg>';
+function paintMySeat(){
+  var u=state.user, html, none=!mySeat;
+  if(!u){['#mySeat','#mySeat2'].forEach(function(id){$(id).classList.add('hide')});return}
+  var name=u.name.replace(/[&<>"']/g,'');
+  if(mySeat){
+    html='<span class="ico">'+SEAT_SVG+'</span><div><small>'+name+' 학생의 자리'+(mySeat.demo?' (미리보기 예시)':'')+'</small><div class="big">'+mySeat.hall+' <b>'+mySeat.row+'열 '+mySeat.no+'번</b></div></div>';
+  }else{
+    html='<span class="ico">'+SEAT_SVG+'</span><div><small>'+name+' 학생의 자리</small><div class="big" style="font-size:18px">아직 배정 전이에요</div><small>자리가 정해지면 여기에 떠요. '+(u.cls<=4?'1관':'3관')+'에서 봐요.</small></div>';
+  }
+  ['#mySeat','#mySeat2'].forEach(function(id){var b=$(id);b.innerHTML=html+(id==='#mySeat2'&&mySeat?'':'');b.classList.toggle('none',none);b.classList.remove('hide')});
+  if(mySeat){$('#mySeat2 div').insertAdjacentHTML('beforeend','<a class="seatlink" href="#seat">좌석표에서 보기 →</a>')}
+}
+function loadMySeat(){
+  mySeat=null; paintMySeat();
+  var u=state.user;
+  function done(r){
+    if(!state.user||state.user.sid!==u.sid) return;
+    mySeat=(r&&r.hall&&HALLS[r.hall])?{hall:r.hall,row:r.row,no:r.no,demo:r.demo}:null;
+    paintMySeat(); drawHall(mySeat?mySeat.hall:(u.cls<=4?'1관':'3관'));
+  }
+  if(window.google&&google.script&&google.script.run){
+    google.script.run.withSuccessHandler(done).withFailureHandler(function(){done(null)}).getSeat(u.sid);
+  }else{ // 미리보기: 예시 자리
+    setTimeout(function(){done({hall:u.cls<=4?'1관':'3관',row:'F',no:7,demo:true})},300);
+  }
+}
+
+/* 로그인 */
+function show(id){['#loginBox','#ws','#doneBox'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});$('#needLogin').classList.toggle('hide',id!=='#loginBox')}
+$('#sid').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,5)});
+$('#loginBtn').addEventListener('click',function(){
+  var sid=$('#sid').value.trim(), name=$('#sname').value.trim().replace(/\s+/g,'');
+  var cls=parseInt(sid.slice(1,3),10), no=parseInt(sid.slice(3,5),10);
+  if(!/^\d{5}$/.test(sid)){$('#loginErr').textContent='학번 5자리를 숫자로 넣어 주세요. 예: 20315';return}
+  if(!(cls>=1&&cls<=8)||!(no>=1)){$('#loginErr').textContent='학번을 다시 확인해 주세요. 반은 1~8반이에요.';return}
+  if(!/^[가-힣]{2,5}$/.test(name)){$('#loginErr').textContent='이름을 한글로 정확히 써 주세요.';return}
+  $('#loginErr').textContent='';
+  state.user={sid:sid,name:name,cls:cls,no:no};
+  myClass=String(cls); drawHall(cls<=4?'1관':'3관');
+  $('#meText').innerHTML=cls+'반 '+no+'번 <b>'+name+'</b> <small>('+sid+')</small>';
+  loadDraft(); saveDraft(); show('#ws'); loadMySeat();
+  $('#seat').scrollIntoView({behavior:'smooth'});
+});
+$('#logout').addEventListener('click',function(){saveDraft();state.user=null;myClass=null;mySeat=null;paintMySeat();drawHall(curHall);$('#sid').value='';$('#sname').value='';show('#loginBox')});
+$('#editBtn').addEventListener('click',function(){show('#ws')});
+
+/* 제출 */
+function val(n){return ($('#ws [name="'+n+'"]').value||'').trim()}
+$('#sendBtn').addEventListener('click',function(){
+  var err='';
+  fields.forEach(function(el){
+    if(err) return;
+    var n=el.value.replace(/\s/g,'').length, min=+el.dataset.min;
+    if(n<min){err=(el.closest('.q').querySelector('h3').textContent)+' : 조금 더 써 주세요 (최소 '+min+'자)';el.focus()}
+  });
+  if(!err && !state.stars) err='별점을 골라 주세요.';
+  if(err){$('#wsErr').textContent=err;return}
+  $('#wsErr').textContent='';
+
+  var totalLen=0,totalTyped=0;
+  fields.forEach(function(el){totalLen+=el.value.length;totalTyped+=Math.min(el._typed||0,el.value.length)});
+  var data={
+    sid:state.user.sid,name:state.user.name,cls:state.user.cls,no:state.user.no,
+    scene:val('scene'),hero:val('hero'),heroChoice:val('heroChoice'),doomsday:val('doomsday'),
+    friend:val('friend'),friendTalk:val('friendTalk'),stars:state.stars,
+    tags:['tag1','tag2','tag3'].map(function(n){return '#'+val(n).replace(/^#/,'')}).join(' '),
+    oneLine:val('oneLine'),toMe:val('toMe'),
+    paste:LOG.paste,leave:LOG.leave,
+    minutes:Math.round((Date.now()-LOG.startedAt)/60000),
+    typedRate:totalLen?Math.round(totalTyped/totalLen*100):100
+  };
+  var b=$('#sendBtn'); b.disabled=true; b.textContent='보내는 중…';
+  function ok(){b.disabled=false;b.textContent='활동지 제출하기';
+    $('#doneText').textContent=data.cls+'반 '+data.no+'번 '+data.name+' 학생의 활동지가 선생님께 전달되었어요.';
+    show('#doneBox'); $('#sheet').scrollIntoView({behavior:'smooth'})}
+  function fail(e){b.disabled=false;b.textContent='활동지 제출하기';
+    $('#wsErr').textContent='제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. ('+(e&&e.message?e.message:e)+')'}
+  if(window.google&&google.script&&google.script.run){
+    google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitSheet(data);
+  }else{ // 미리보기(구글 밖에서 열었을 때)
+    console.log('미리보기 제출', data); setTimeout(ok,500); toast('미리보기 모드: 시트에는 저장되지 않아요');
+  }
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영화 보는 날 · 교사 보드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1F24;--sub:#4A5360;--line:#D5DAE1;--panel:#F6F7F9;--acc:#6D3FD9;--red:#C62828;--grn:#2E8B57;--org:#F08C00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--panel);color:var(--ink);font:16px/1.55 "Noto Sans KR","Malgun Gothic",sans-serif}
+button{font:600 15px "Noto Sans KR",sans-serif;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink)}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.bar h1{font-size:19px;margin:0 8px 0 0}
+.bar .sp{flex:1}
+.bar input{font:15px "Noto Sans KR",sans-serif;padding:5px 10px;border:1px solid var(--line);border-radius:8px;width:150px}
+.grp{display:flex;gap:4px;flex-wrap:wrap}
+.live{font-size:14px;color:var(--sub)} .live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--grn);margin-right:5px;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.wrap{max-width:1500px;margin:0 auto;padding:14px 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.tile .n{font-size:30px;font-weight:800;line-height:1.1}
+.tile .l{font-size:14px;color:var(--sub)}
+.tile.red{border-color:#F3B2B2;background:#FFF5F5} .tile.red .n{color:var(--red)}
+.tile.grn .n{color:var(--grn)} .tile.blu .n{color:var(--acc)} .tile.org .n{color:var(--org)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;margin-bottom:12px}
+.panel h2{font-size:16px;margin:0;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h2 small{font-weight:400;color:var(--sub);font-size:13px}
+/* 좌석 */
+.hall{padding:14px 10px 18px;overflow-x:auto}
+.screen{margin:0 auto 12px;width:70%;min-width:520px;text-align:center;font-weight:800;letter-spacing:.4em;color:var(--acc);border-top:5px solid var(--acc);border-radius:50% 50% 0 0/100% 100% 0 0;padding-top:4px;font-size:13px}
+.grid{display:grid;gap:4px;width:max-content;margin:0 auto}
+.row{display:flex;gap:4px;align-items:stretch}
+.rl{width:22px;display:grid;place-items:center;font-weight:800;color:var(--sub)}
+.gap{width:18px}
+.seat{position:relative;width:76px;min-height:50px;border:1px solid #D9D2E8;border-radius:7px 7px 10px 10px;background:#F4F2F8;padding:3px 4px;text-align:center;line-height:1.2;font-size:13px;display:flex;flex-direction:column;justify-content:center}
+.seat.none{visibility:hidden}
+.seat.sb{background:#FBE3EE;border-color:#EDB9D2}
+.seat.pf{background:#DCEBFF;border-color:#A9CBF5}
+.seat .k{font-size:10.5px;color:#8A8399}
+.seat .id{font-size:11px;font-weight:700;color:var(--sub)}
+.seat .nm{font-weight:800;font-size:14px;cursor:pointer}
+.seat.has{border-color:rgba(30,26,46,.18)}
+.seat.dup{outline:3px solid var(--red);outline-offset:-2px}
+.seat.dim{opacity:.25}
+.seat .ok{position:absolute;top:-7px;right:-7px;width:22px;height:22px;font-size:14px!important;border-radius:50%;background:var(--grn);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.seat .warn{position:absolute;top:-6px;left:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--sub);padding:8px 12px;border-top:1px solid #EEF0F3}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:3px;display:block;border:1px solid rgba(0,0,0,.08)}
+/* 표 */
+table.list{width:100%;border-collapse:collapse;font-size:15px}
+table.list th{background:#EEF1F5;font-weight:700;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+table.list td{padding:6px 8px;border-bottom:1px solid #EEF0F3;white-space:nowrap;vertical-align:middle}
+table.list tr.no td{color:#8A929C}
+.lk{cursor:pointer;color:var(--acc);text-decoration:underline dotted;font-weight:700}
+.st{font-weight:700;border-radius:5px;padding:0 8px;font-size:14px}
+.st.done{background:#EAF4EA;color:#1E6B40} .st.no{background:#F1F3F6;color:#8A929C}
+.hot{font-weight:800;color:var(--red)}
+.empty{padding:24px;text-align:center;color:var(--sub)}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:24px;text-align:center}
+.login input{font:20px "Noto Sans KR",sans-serif;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100%;margin:10px 0;text-align:center}
+.login button{font:700 18px "Noto Sans KR",sans-serif;padding:8px 20px;border:none;border-radius:8px;background:var(--acc);color:#fff}
+.err{color:var(--red);font-weight:700;min-height:1.4em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:99;display:none}
+/* 답 보기 */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:30px 12px}
+.modal[hidden]{display:none}
+.sheet{background:#fff;border-radius:12px;max-width:860px;width:100%;padding:18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.sheet .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.sheet .hd h3{margin:0;font-size:22px}
+.sheet .hd .sp{flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.meta span{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:14px}
+.meta span.hot{background:#FFF1F1;border-color:#F3B2B2;color:var(--red)}
+.qa{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.qa b{display:block;color:var(--acc);margin-bottom:4px}
+.qa p{margin:0;white-space:pre-wrap;word-break:keep-all}
+@media print{.bar,.tiles,#tablePanel,.no-print{display:none!important}.panel{border:0}.seat{width:70px}}
+</style></head>
+<body>
+
+<div id="loginView" class="login">
+  <h2 style="margin:0 0 4px">교사 보드</h2>
+  <p style="margin:0;color:var(--sub)">12월 31일 영화 관람 · 좌석과 활동지 제출</p>
+  <input id="pw" type="password" inputmode="numeric" placeholder="비밀번호" autocomplete="off">
+  <p class="err" id="pwErr"></p>
+  <button id="pwBtn" type="button">들어가기</button>
+</div>
+
+<div id="boardView" hidden>
+  <div class="bar">
+    <h1>영화 보는 날 · 교사 보드</h1>
+    <div class="grp" id="hallBtns">
+      <button data-h="1관" class="on">1관 좌석</button><button data-h="3관">3관 좌석</button>
+    </div>
+    <div class="grp" id="clsBtns"></div>
+    <input id="q" placeholder="이름·학번 찾기">
+    <span class="sp"></span>
+    <span class="live"><i></i><span id="at">-</span> 업데이트</span>
+    <button id="refresh" type="button">새로고침</button>
+    <button id="print" type="button" class="no-print">좌석표 인쇄</button>
+  </div>
+  <div class="wrap">
+    <div class="tiles" id="tiles"></div>
+    <div class="panel">
+      <h2 id="hallTitle"></h2>
+      <div class="hall"><div class="screen">SCREEN</div><div class="grid" id="grid"></div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel" id="tablePanel">
+      <h2>활동지 제출 현황 <small>이름을 누르면 쓴 답을 볼 수 있어요</small>
+        <span style="flex:1"></span>
+        <label style="font-size:14px;font-weight:400"><input type="checkbox" id="onlyNo"> 미제출만</label>
+        <label style="font-size:14px;font-weight:400"><input type="checkbox" id="onlyHot"> 붙여넣기 시도·낮은 입력 비율만</label>
+      </h2>
+      <div id="table"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <div class="hd"><h3 id="mTitle"></h3><span class="sp"></span><button type="button" id="mClose">닫기</button></div>
+    <div class="meta" id="mMeta"></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const HALLS = {
+  "1관": ["oooooooooPP..","ooooooooooooo","ooooooooooooo",".ooooooooooo.",".ooooooooooo.","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","SSSSSSSS.SSSS"],
+  "3관": ["PP..ooooo....","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo","ooooooooooooo",".ooooooooooo.","oooooooooooo.","ooooooooooooo","ooooooooooooo","SSSSSSSS.SSSS"]
+};
+const AISLES = [4, 9];
+const CLASS_COLOR = {"1":"#C6B3F7","2":"#9FD0F5","3":"#A8E0C5","4":"#FFCFA3","5":"#A6E3EC","6":"#FFE8A3","7":"#B9C3F2","8":"#CDE9A8"};
+const QS = [
+  ['1. 기억에 남는 장면','1. 가장 기억에 남는 장면'],
+  ['2. 인물','2. 마음이 간 인물'],
+  ['2. 인물의 선택과 나라면','2. 그 인물의 선택, 그리고 나라면?'],
+  ['3. 나의 둠스데이','3. 나의 둠스데이'],
+  ['4. 모둠 친구','4. 이야기 나눈 친구'],
+  ['4. 친구 생각과 내 생각','4. 친구 생각과 내 생각 비교'],
+  ['5. 별점','5. 별점'],['5. 해시태그','5. 해시태그'],['5. 한 줄 평','5. 한 줄 평'],
+  ['6. 2027년의 나에게','6. 2027년의 나에게']
+];
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IS_GAS = !!(window.google && google.script && google.script.run);
+let PW = '', DATA = null, hall = '1관', cls = 0, timer = null;
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)}
+
+/* ---------- 미리보기용 예시 자료 (구글 밖에서 열었을 때만) ---------- */
+function demo(){
+  const names='김하늘 이서준 박지우 최도윤 정하린 강민준 조서연 윤지호 장예린 임시우 한유나 오건우 서다은 신태오 권나윤 황지안'.split(' ');
+  const seats=[],subs=[];let i=0;
+  for(let c=1;c<=8;c++){const h=c<=4?'1관':'3관';const row='BCDEFGHI'[(c-1)%4*2];
+    for(let n=1;n<=6;n++){const sid='2'+String(c).padStart(2,'0')+String(n).padStart(2,'0');const name=names[i++%names.length];
+      seats.push({sid,name,hall:h,row,no:n+3});
+      if(n%3){const o={'제출 시각':'12/31 13:'+(10+n),'학번':sid,'이름':name,'반':c,'번호':n,'1. 기억에 남는 장면':'후반부에 모두가 모이는 장면이 기억에 남아요.','2. 인물':'토르','2. 인물의 선택과 나라면':'끝까지 친구를 믿은 선택이 멋있었어요.','3. 나의 둠스데이':'중1 때 전학 와서 힘들었는데 짝꿍이 도와줬어요.','4. 모둠 친구':'김하늘','4. 친구 생각과 내 생각':'친구는 액션이 좋았고 나는 대사가 좋았어요.','5. 별점':4,'5. 해시태그':'#우정 #용기 #반전','5. 한 줄 평':'끝날 때까지 숨죽이고 봤다','6. 2027년의 나에게':'겁내지 말고 도전해!','붙여넣기 시도':n===2?2:0,'화면 이탈':n===4?3:0,'작성 시간(분)':25,'직접 입력 비율(%)':n===2?62:100,'제출 횟수':1};o.sid=sid;subs.push(o)}}}
+  seats.push({sid:'20199',name:'중복예시',hall:'1관',row:'B',no:4});
+  return {seats,subs,at:'미리보기'};
+}
+
+function load(){
+  if(!IS_GAS){DATA=demo();render();return}
+  google.script.run.withSuccessHandler(d=>{DATA=d;render()}).withFailureHandler(e=>{
+    if(/비밀번호/.test(e.message)){clearInterval(timer);$('#boardView').hidden=true;$('#loginView').hidden=false;$('#pwErr').textContent=e.message}
+    else toast('불러오지 못했어요: '+e.message)}).getTeacherBoard(PW);
+}
+
+/* ---------- 로그인 ---------- */
+$('#pwBtn').onclick=()=>{
+  PW=$('#pw').value.trim(); if(!PW){$('#pwErr').textContent='비밀번호를 넣어 주세요';return}
+  const go=d=>{DATA=d;$('#loginView').hidden=true;$('#boardView').hidden=false;render();timer=setInterval(load,30000)};
+  if(!IS_GAS){go(demo());return}
+  $('#pwBtn').disabled=true;
+  google.script.run.withSuccessHandler(d=>{$('#pwBtn').disabled=false;go(d)}).withFailureHandler(e=>{$('#pwBtn').disabled=false;$('#pwErr').textContent=e.message}).getTeacherBoard(PW);
+};
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pwBtn').click()});
+
+/* ---------- 버튼 ---------- */
+$('#clsBtns').innerHTML='<button data-c="0" class="on">전체</button>'+[1,2,3,4,5,6,7,8].map(c=>`<button data-c="${c}">${c}반</button>`).join('');
+$('#clsBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;cls=+b.dataset.c;
+  [...$('#clsBtns').children].forEach(x=>x.classList.toggle('on',x===b));
+  if(cls){const h=cls<=4?'1관':'3관';if(h!==hall)setHall(h)}render()};
+$('#hallBtns').onclick=e=>{const b=e.target.closest('button');if(b)setHall(b.dataset.h),render()};
+function setHall(h){hall=h;[...$('#hallBtns').children].forEach(x=>x.classList.toggle('on',x.dataset.h===h))}
+$('#q').oninput=render; $('#onlyNo').onchange=render; $('#onlyHot').onchange=render;
+$('#refresh').onclick=()=>{load();toast('새로고침했어요')};
+$('#print').onclick=()=>window.print();
+$('#mClose').onclick=()=>$('#modal').hidden=true;
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').hidden=true};
+
+/* ---------- 그리기 ---------- */
+function clsOf(sid){return parseInt(String(sid).slice(1,3),10)}
+function hot(s){return s&&((+s['붙여넣기 시도']||0)>0||(s['직접 입력 비율(%)']!==''&&+s['직접 입력 비율(%)']<80))}
+function render(){
+  if(!DATA)return;
+  const subBy={};DATA.subs.forEach(s=>subBy[s.sid]=s);
+  const q=$('#q').value.trim();
+  const match=(sid,name)=>(!cls||clsOf(sid)===cls)&&(!q||String(name).includes(q)||String(sid).includes(q));
+  $('#at').textContent=DATA.at;
+
+  // 숫자 칸
+  const people={};DATA.seats.forEach(s=>people[s.sid]={sid:s.sid,name:s.name,seat:s});
+  DATA.subs.forEach(s=>{people[s.sid]=people[s.sid]||{sid:s.sid,name:s['이름']};people[s.sid].sub=s});
+  const list=Object.values(people).filter(p=>!cls||clsOf(p.sid)===cls);
+  const nSub=list.filter(p=>p.sub).length, nHot=list.filter(p=>hot(p.sub)).length;
+  $('#tiles').innerHTML=`<div class="tile blu"><div class="n">${list.filter(p=>p.seat).length}</div><div class="l">자리 배정된 학생</div></div>
+    <div class="tile grn"><div class="n">${nSub}</div><div class="l">활동지 제출</div></div>
+    <div class="tile org"><div class="n">${list.length-nSub}</div><div class="l">아직 안 냄</div></div>
+    <div class="tile red"><div class="n">${nHot}</div><div class="l">붙여넣기 시도 · 입력 비율 낮음</div></div>`;
+
+  // 좌석
+  const m=HALLS[hall], at={};
+  DATA.seats.filter(s=>s.hall===hall).forEach(s=>{const k=s.row+s.no;(at[k]=at[k]||[]).push(s)});
+  $('#hallTitle').innerHTML=`CGV 야탑 ${hall} <small>${hall==='1관'?'1~4반':'5~8반'} · 이름을 누르면 쓴 답을 볼 수 있어요</small>`;
+  let html='';
+  m.forEach((line,ri)=>{const L=String.fromCharCode(65+ri);
+    html+=`<div class="row"><span class="rl">${L}</span>`;
+    [...line].forEach((ch,i)=>{const n=i+1,k=L+n,who=at[k];
+      if(ch==='.')html+='<div class="seat none"></div>';
+      else{let cl='seat'+(ch==='S'?' sb':ch==='P'?' pf':''),st='',inner=`<span class="k">${k}</span>`;
+        if(who){const w=who[0],c=clsOf(w.sid),sub=subBy[w.sid];
+          cl+=' has'+(who.length>1?' dup':'')+(match(w.sid,w.name)?'':' dim');
+          st=`style="background:${CLASS_COLOR[c]||'#eee'}"`;
+          const no=x=>parseInt(x.sid.slice(3),10);
+          inner=`<span class="k">${k}</span><span class="nm" data-sid="${esc(w.sid)}">${no(w)} ${esc(w.name)}</span>`+
+            (who.length>1?`<span class="nm" data-sid="${esc(who[1].sid)}" style="color:var(--red)">${no(who[1])} ${esc(who[1].name)}</span>`:'')+
+            (sub?'<span class="ok" title="활동지 제출">✓</span>':'')+(hot(sub)?'<span class="warn" title="붙여넣기 시도 또는 입력 비율 낮음">!</span>':'');
+        }
+        html+=`<div class="${cl}" ${st}>${inner}</div>`;}
+      if(AISLES.includes(n))html+='<span class="gap"></span>';});
+    html+=`<span class="rl">${L}</span></div>`;});
+  $('#grid').innerHTML=html;
+  const cs=hall==='1관'?[1,2,3,4]:[5,6,7,8];
+  const dups=Object.values(at).filter(a=>a.length>1).length;
+  $('#legend').innerHTML=cs.map(c=>`<span><i style="background:${CLASS_COLOR[c]}"></i>${c}반</span>`).join('')+
+    `<span><i style="background:#F4F2F8"></i>빈자리</span><span><i style="background:#FBE3EE"></i>스위트박스</span><span><i style="background:#DCEBFF"></i>장애인석</span>`+
+    `<span><b style="color:var(--grn)">✓</b> 활동지 제출</span><span><b style="color:var(--red)">!</b> 붙여넣기 시도·입력 비율 낮음</span>`+
+    (dups?`<span style="color:var(--red);font-weight:700">빨간 테두리 ${dups}곳: 한 자리에 두 명이 배정됐어요</span>`:'');
+
+  // 표
+  let rows=list.filter(p=>match(p.sid,p.name));
+  if($('#onlyNo').checked)rows=rows.filter(p=>!p.sub);
+  if($('#onlyHot').checked)rows=rows.filter(p=>hot(p.sub));
+  rows.sort((a,b)=>a.sid.localeCompare(b.sid));
+  $('#table').innerHTML=rows.length?`<table class="list"><thead><tr><th>반</th><th>학번</th><th>이름</th><th>자리</th><th>제출</th><th>제출 시각</th><th>붙여넣기 시도</th><th>화면 이탈</th><th>직접 입력 비율</th><th>작성 시간</th><th>제출 횟수</th></tr></thead><tbody>`+
+    rows.map(p=>{const s=p.sub,c=clsOf(p.sid);return `<tr class="${s?'':'no'}"><td>${c}반</td><td>${esc(p.sid)}</td>
+      <td>${s?`<span class="lk" data-sid="${esc(p.sid)}">${esc(p.name)}</span>`:esc(p.name)}</td>
+      <td>${p.seat?esc(p.seat.hall+' '+p.seat.row+p.seat.no):'-'}</td>
+      <td>${s?'<span class="st done">제출</span>':'<span class="st no">안 냄</span>'}</td>
+      <td>${s?esc(s['제출 시각']):''}</td>
+      <td class="${s&&+s['붙여넣기 시도']>0?'hot':''}">${s?esc(s['붙여넣기 시도']):''}</td>
+      <td class="${s&&+s['화면 이탈']>0?'hot':''}">${s?esc(s['화면 이탈']):''}</td>
+      <td class="${s&&+s['직접 입력 비율(%)']<80?'hot':''}">${s?esc(s['직접 입력 비율(%)'])+'%':''}</td>
+      <td>${s?esc(s['작성 시간(분)'])+'분':''}</td><td>${s?esc(s['제출 횟수']):''}</td></tr>`}).join('')+'</tbody></table>'
+    :'<div class="empty">조건에 맞는 학생이 없어요.</div>';
+}
+
+/* ---------- 답 보기 ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-sid]'); if(!t||!DATA)return;
+  const sid=t.dataset.sid, s=DATA.subs.find(x=>x.sid===sid), seat=DATA.seats.find(x=>x.sid===sid);
+  const name=s?s['이름']:(seat?seat.name:'');
+  $('#mTitle').textContent=`${clsOf(sid)}반 ${parseInt(sid.slice(3),10)}번 ${name}`;
+  if(!s){$('#mMeta').innerHTML=seat?`<span>자리 ${esc(seat.hall+' '+seat.row+seat.no)}</span>`:'';$('#mBody').innerHTML='<div class="empty">아직 활동지를 내지 않았어요.</div>';$('#modal').hidden=false;return}
+  $('#mMeta').innerHTML=[seat?'자리 '+seat.hall+' '+seat.row+seat.no:'', '제출 '+s['제출 시각'], '작성 '+s['작성 시간(분)']+'분',
+    ['붙여넣기 시도 '+s['붙여넣기 시도']+'회',+s['붙여넣기 시도']>0],['화면 이탈 '+s['화면 이탈']+'회',+s['화면 이탈']>0],
+    ['직접 입력 '+s['직접 입력 비율(%)']+'%',+s['직접 입력 비율(%)']<80],'제출 '+s['제출 횟수']+'번째']
+    .filter(Boolean).map(x=>Array.isArray(x)?`<span class="${x[1]?'hot':''}">${esc(x[0])}</span>`:`<span>${esc(x)}</span>`).join('');
+  $('#mBody').innerHTML=QS.map(([k,lab])=>`<div class="qa"><b>${esc(lab)}</b><p>${k==='5. 별점'?'★'.repeat(+s[k]||0):esc(s[k])}</p></div>`).join('');
+  $('#modal').hidden=false;
+});
+}
+</script>
+</body></html>
