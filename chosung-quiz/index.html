@@ -32,21 +32,21 @@ header{
   padding:1.5vh 1.8vw 1.1vh;
 }
 .brand{
-  font-family:'MapleB'; font-size:2.5vmin; letter-spacing:-.2px;
+  font-family:'MapleB'; font-size:2.95vmin; letter-spacing:-.2px;
   color:var(--yellow); white-space:nowrap; text-shadow:0 3px 0 rgba(0,0,0,.25);
 }
-.brand small{display:block; font-family:'MapleL'; font-size:1.45vmin; color:#b7e4c7; letter-spacing:.4px; margin-top:.2vh}
+.brand small{display:block; font-family:'MapleL'; font-size:1.6vmin; color:#b7e4c7; letter-spacing:.4px; margin-top:.2vh}
 .roundbox{
   display:flex; align-items:center; gap:.9vw; margin-left:auto;
   background:rgba(255,255,255,.10); border-radius:999px;
   padding:.85vh 1.4vw; white-space:nowrap;
 }
-.roundbox .rname{font-size:1.75vmin; color:#d8f3dc}
-.roundbox .cnt{font-family:'MapleB'; font-size:2.2vmin; color:#fff}
+.roundbox .rname{font-size:1.95vmin; color:#d8f3dc}
+.roundbox .cnt{font-family:'MapleB'; font-size:2.45vmin; color:#fff}
 .roundbox .cnt b{color:var(--yellow)}
 .tools{display:flex; align-items:center; gap:.55vw}
 .tools button{
-  font-size:1.65vmin; padding:.95vh 1.15vw; color:#06301f; font-family:'MapleB';
+  font-size:1.85vmin; padding:.95vh 1.15vw; color:#06301f; font-family:'MapleB';
   background:rgba(255,255,255,.82);
 }
 .tools button.on{background:var(--yellow)}
@@ -90,7 +90,7 @@ main{
 body.revealed .tile{box-shadow:0 calc(var(--fs) * .055) 0 #8fd6a6, 0 0 0 4px var(--mint), 0 10px 26px rgba(0,0,0,.28)}
 
 .hints{
-  width:min(1500px,92vw); min-height:9.6vh;
+  width:min(1500px,92vw); min-height:10.5vh;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7vh;
 }
 .hint{
@@ -101,9 +101,11 @@ body.revealed .tile{box-shadow:0 calc(var(--fs) * .055) 0 #8fd6a6, 0 0 0 4px var
 }
 .hint.show{opacity:1; visibility:visible}
 .hint b{color:var(--yellow); font-family:'MapleB'}
+.guide{font-size:1.75vmin; color:#77b795; letter-spacing:.3px; display:none}
+.guide.show{display:block}
 .hint.h2{color:#ffe9b8; background:rgba(255,209,102,.16)}
 
-.answerwrap{min-height:16vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8vh}
+.answerwrap{min-height:15vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8vh}
 .answer{
   font-family:'MapleB'; font-size:clamp(28px,4.6vmin,72px); color:#08311f;
   background:linear-gradient(180deg,#fff6d8,#ffd166);
@@ -213,6 +215,7 @@ footer{
   <div class="tiles" id="tiles"></div>
 
   <div class="hints">
+    <div class="guide" id="guide">H 힌트 보기 · Space 정답 공개 · ← → 문제 이동 · T 전체 목차</div>
     <div class="hint h1" id="hint1"></div>
     <div class="hint h2" id="hint2"></div>
   </div>
@@ -588,8 +591,15 @@ function saveState(){
 function sizeTiles(n){
   const gapRatio = 0.12;
   const fsByW = (window.innerWidth * 0.88) / (n*1.16 + (n-1)*gapRatio);
-  const fsByH = window.innerHeight * 0.245;
-  const fs = Math.max(44, Math.min(fsByW, fsByH, 300));
+  const mainEl = document.querySelector('main');
+  const rowGap = parseFloat(getComputedStyle(mainEl).rowGap) || 14;
+  let reserved = rowGap * 4;
+  ['.qmeta','.hints','.answerwrap','.actions'].forEach(sel=>{
+    const el = document.querySelector(sel);
+    if(el) reserved += el.offsetHeight;
+  });
+  const fsByH = (mainEl.clientHeight - reserved) / 1.34;
+  const fs = Math.max(40, Math.min(fsByW, fsByH, 380));
   tilesEl.style.setProperty('--fs', fs.toFixed(1)+'px');
   tilesEl.style.setProperty('--gap', (fs*gapRatio).toFixed(1)+'px');
 }
@@ -610,13 +620,14 @@ function renderQuestion(){
   $('points').textContent = q.points + '점 문제';
   $('progBar').style.width = ((S.idx+1)/QUESTIONS.length*100).toFixed(1) + '%';
 
-  renderTiles(q);
-
   // 힌트
   $('hint1').innerHTML = `<b>힌트 1</b> · ` + q.hint1;
   $('hint2').innerHTML = `<b>힌트 2</b> · 총 ` + q.answer.length + `글자, 첫 글자는 <b>` + q.cho[0] + '</b> 뒤에 이어져요';
   $('hint1').classList.toggle('show', S.hint >= 1);
   $('hint2').classList.toggle('show', S.hint >= 2);
+  $('guide').classList.toggle('show', S.hint === 0 && !S.revealed);
+
+  renderTiles(q);
 
   // 정답
   $('answer').innerHTML = q.answer;
@@ -734,10 +745,14 @@ document.addEventListener('keydown', e => {
   else if(k === 'Escape'){ S.revealed = false; renderQuestion(); }
 });
 
-window.addEventListener('resize', ()=>{ const q = QUESTIONS[S.idx]; sizeTiles(q.cho.length); });
+window.addEventListener('resize', ()=>{ sizeTiles(QUESTIONS[S.idx].cho.length); });
+window.addEventListener('orientationchange', ()=>{ sizeTiles(QUESTIONS[S.idx].cho.length); });
 
 loadState();
 renderQuestion();
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(()=>sizeTiles(QUESTIONS[S.idx].cho.length));
+}
 </script>
 </body>
 </html>
