@@ -75,7 +75,7 @@ main{
 }
 .qno{font-size:1.7vmin; color:#a8dcc0}
 
-.tiles{display:flex; justify-content:center; align-items:center; gap:var(--gap,14px); --fs:180px}
+.tiles{display:flex; justify-content:center; align-items:center; gap:var(--gap,14px); --fs:180px; flex:0 0 auto}
 .tile{
   width:calc(var(--fs) * 1.16); height:calc(var(--fs) * 1.34);
   display:flex; align-items:center; justify-content:center;
@@ -101,7 +101,7 @@ body.revealed .tile{box-shadow:0 calc(var(--fs) * .055) 0 #8fd6a6, 0 0 0 4px var
 }
 .hint.show{opacity:1; visibility:visible}
 .hint b{color:var(--yellow); font-family:'MapleB'}
-.guide{font-size:1.75vmin; color:#77b795; letter-spacing:.3px; display:none}
+.guide{font-size:1.8vmin; color:#a9e3c8; letter-spacing:.3px; display:none}
 .guide.show{display:block}
 .hint.h2{color:#ffe9b8; background:rgba(255,209,102,.16)}
 
@@ -598,10 +598,15 @@ function sizeTiles(n){
     const el = document.querySelector(sel);
     if(el) reserved += el.offsetHeight;
   });
-  const fsByH = (mainEl.clientHeight - reserved) / 1.34;
-  const fs = Math.max(40, Math.min(fsByW, fsByH, 380));
-  tilesEl.style.setProperty('--fs', fs.toFixed(1)+'px');
-  tilesEl.style.setProperty('--gap', (fs*gapRatio).toFixed(1)+'px');
+  const fsByH = (mainEl.clientHeight - reserved - window.innerHeight*0.03) / 1.34;
+  let fs = Math.max(40, Math.min(fsByW, fsByH, 380));
+  let guard = 0;
+  while(guard++ < 40){
+    tilesEl.style.setProperty('--fs', fs.toFixed(1)+'px');
+    tilesEl.style.setProperty('--gap', (fs*gapRatio).toFixed(1)+'px');
+    if(mainEl.scrollHeight <= mainEl.clientHeight + 1) break;
+    fs *= 0.94;
+  }
 }
 
 function renderTiles(q){
