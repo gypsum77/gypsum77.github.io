@@ -187,9 +187,33 @@ footer{
   .tocgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .brand{font-size:3.4vmin}
 }
+
+/* ===== 시작 화면 ===== */
+#intro{position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5vh;
+  background:radial-gradient(ellipse at 50% 35%, #1f6b4a 0%, #0b3324 55%, #06231a 100%); cursor:pointer;
+  transition:opacity .6s ease, transform .6s ease}
+#intro.hide{opacity:0; transform:scale(1.04); pointer-events:none}
+#intro .ib{display:flex; gap:2vmin}
+#intro .ib span{font-family:'MapleB'; font-size:13vmin; width:17vmin; height:17vmin; display:flex; align-items:center; justify-content:center;
+  background:#fff; color:#0b3324; border-radius:3vmin; box-shadow:0 1.2vmin 0 #9fd8b8, 0 2vmin 4vmin rgba(0,0,0,.35);
+  animation:ipop .6s cubic-bezier(.3,1.6,.5,1) both}
+#intro .ib span:nth-child(2){animation-delay:.12s} #intro .ib span:nth-child(3){animation-delay:.24s} #intro .ib span:nth-child(4){animation-delay:.36s}
+#intro h1{font-family:'MapleB'; font-size:9vmin; color:#fff; margin:0; text-shadow:0 .6vmin 0 rgba(0,0,0,.25); animation:ifade .8s .5s both}
+#intro .sub{font-family:'MapleB'; font-size:3.2vmin; color:#bfeccf; animation:ifade .8s .8s both}
+#intro .go{font-family:'MapleB'; font-size:4vmin; padding:2vh 5vw; border:0; border-radius:999px; background:#ffd84d; color:#3a2a00;
+  box-shadow:0 .8vmin 0 #c9a21a; cursor:pointer; animation:ifade .8s 1.1s both, ibeat 1.6s 2s infinite}
+@keyframes ipop{from{transform:scale(.3) rotate(-12deg); opacity:0} to{transform:none; opacity:1}}
+@keyframes ifade{from{opacity:0; transform:translateY(2vh)} to{opacity:1; transform:none}}
+@keyframes ibeat{0%,100%{transform:scale(1)} 50%{transform:scale(1.06)}}
 </style>
 </head>
 <body>
+<div id="intro" role="button" aria-label="시작하기">
+  <div class="ib"><span>ㅊ</span><span>ㅅ</span><span>ㅋ</span><span>ㅈ</span></div>
+  <h1>초성퀴즈~ 시작해 볼까요?</h1>
+  <div class="sub">🌿 1학년 과학 · 모둠 대항전</div>
+  <button class="go" type="button">▶ 시작하기 (Space)</button>
+</div>
 <header>
   <div class="brand">🌿 1학년 과학 초성퀴즈<small>보평중학교 · 자유학기 과학</small></div>
   <div class="roundbox">
@@ -836,7 +860,13 @@ $('resetBtn').onclick = ()=>{
   }
 };
 
+function startGame(){ const el=$('intro'); if(!el || el.classList.contains('hide')) return; el.classList.add('hide'); setTimeout(()=>{ el.style.display='none'; sizeTiles(QUESTIONS[S.idx].cho.length); }, 650); }
+$('intro').onclick = startGame;
 document.addEventListener('keydown', e => {
+  if($('intro') && !$('intro').classList.contains('hide')){
+    if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); startGame(); }
+    return;
+  }
   if(e.target.matches('input, textarea')) return;
   if($('toc').classList.contains('show')){
     if(e.key === 'Escape'){ closeToc(); e.preventDefault(); }
