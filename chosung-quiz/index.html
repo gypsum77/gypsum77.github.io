@@ -750,6 +750,11 @@ function renderQuestion(){
   $('points').textContent = q.points + '점 문제';
   $('progBar').style.width = ((S.idx+1)/QUESTIONS.length*100).toFixed(1) + '%';
 
+  // 숨길 것은 글자를 바꾸기 전에 즉시(애니메이션 없이) 숨깁니다 → 다음 문제 정답이 비치지 않게
+  const fx = [[$('answer'), S.revealed], [$('explain'), S.revealed], [$('hint1'), S.hint >= 1], [$('hint2'), S.hint >= 2]];
+  fx.forEach(([el, on]) => { if(!on){ el.style.transition = 'none'; el.classList.remove('show'); } });
+  void document.body.offsetWidth;
+
   // 힌트
   $('hint1').innerHTML = `<b>힌트 1</b> · ` + q.hint1;
   $('hint2').innerHTML = `<b>힌트 2</b> · 총 ` + q.answer.length + `글자, 첫 글자는 <b>` + q.cho[0] + '</b> 뒤에 이어져요';
@@ -765,6 +770,7 @@ function renderQuestion(){
   $('answer').classList.toggle('show', S.revealed);
   $('explain').classList.toggle('show', S.revealed);
   document.body.classList.toggle('revealed', S.revealed);
+  requestAnimationFrame(() => requestAnimationFrame(() => fx.forEach(([el]) => { el.style.transition = ''; })));
 
   $('hintBtn').textContent = S.hint === 0 ? '💡 힌트 (H)' : (S.hint === 1 ? '💡 힌트 더 (H)' : '💡 힌트 접기 (H)');
   $('revealBtn').textContent = S.revealed ? '🙈 정답 가리기 (Space)' : '✅ 정답 공개 (Space)';
