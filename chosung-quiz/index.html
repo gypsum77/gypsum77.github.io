@@ -194,12 +194,13 @@ footer{
   <div class="brand">🌿 1학년 과학 초성퀴즈<small>보평중학교 · 자유학기 과학</small></div>
   <div class="roundbox">
     <span class="rname" id="roundName">1라운드 · 생물다양성 워밍업</span>
-    <span class="cnt"><b id="curNo">1</b> / 30</span>
+    <span class="cnt"><b id="curNo">1</b> / 40</span>
   </div>
   <div class="tools">
     <button data-round="1">1R</button>
     <button data-round="2">2R</button>
     <button data-round="3">3R</button>
+    <button data-round="4">4R</button>
     <button id="tocBtn" class="tocbtn">전체 목차</button>
   </div>
 </header>
@@ -243,7 +244,7 @@ footer{
 </footer>
 
 <div class="modal" id="toc">
-  <h2>📋 전체 목차 (30문제)</h2>
+  <h2>📋 전체 목차 (40문제)</h2>
   <div class="sub2">문제를 누르면 바로 그 문제로 이동해요 · Esc 로 닫기</div>
   <div class="tocgrid" id="tocgrid"></div>
   <button class="close" id="tocClose">닫기 (Esc)</button>
@@ -550,6 +551,106 @@ const QUESTIONS = [
   "cho": "ㅇㅎㅎ",
   "hint1": "소가 크게 웃는 소리는?",
   "explain": "소가 '우' 하고 웃으면 '우하하'! 소 울음소리 '음매' 대신 '우'를 붙였어요."
+ },
+ {
+  "no": 31,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "반달가슴곰",
+  "cho": "ㅂㄷㄱㅅㄱ",
+  "hint1": "가슴에 하얀 반달 모양 무늬가 있는 우리나라 곰.",
+  "explain": "지리산에서 복원 사업으로 다시 살게 된 멸종위기 야생생물 Ⅰ급이에요."
+ },
+ {
+  "no": 32,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "겨울잠",
+  "cho": "ㄱㅇㅈ",
+  "hint1": "곰이 추운 겨울 동안 굴속에서 거의 먹지 않고 지내는 것.",
+  "explain": "겨울잠을 자는 동안 가을에 몸에 쌓아 둔 지방으로 버텨요."
+ },
+ {
+  "no": 33,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "지리산",
+  "cho": "ㅈㄹㅅ",
+  "hint1": "반달가슴곰을 숲에 다시 풀어 준 복원 사업이 2004년에 시작된 국립공원.",
+  "explain": "처음 몇 마리에서 시작해 지금은 수십 마리로 늘어났어요."
+ },
+ {
+  "no": 34,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "맹꽁이",
+  "cho": "ㅁㄲㅇ",
+  "hint1": "장마철 밤에 '맹~ 꽁~' 하고 돌아가며 우는 작은 양서류.",
+  "explain": "도시 개발로 웅덩이와 습지가 사라지면서 멸종위기 야생생물 Ⅱ급이 되었어요."
+ },
+ {
+  "no": 35,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "양서류",
+  "cho": "ㅇㅅㄹ",
+  "hint1": "어릴 땐 물에서 아가미로, 커서는 폐와 피부로 숨 쉬는 동물 무리.",
+  "explain": "개구리, 맹꽁이, 도롱뇽이 모두 양서류예요. 피부가 얇아 오염에 아주 약해요."
+ },
+ {
+  "no": 36,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "습지",
+  "cho": "ㅅㅈ",
+  "hint1": "맹꽁이가 알을 낳는, 물이 고여 늘 축축한 땅.",
+  "explain": "습지는 물을 깨끗하게 걸러 주어 '자연의 콩팥'이라고 불려요."
+ },
+ {
+  "no": 37,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "수달",
+  "cho": "ㅅㄷ",
+  "hint1": "맑은 강에 살며 물고기를 잡아먹는 족제비과 동물.",
+  "explain": "천연기념물이자 멸종위기 야생생물 Ⅰ급이에요. 수달이 산다는 건 강이 건강하다는 뜻이에요."
+ },
+ {
+  "no": 38,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "꽃가루받이",
+  "cho": "ㄲㄱㄹㅂㅇ",
+  "hint1": "꿀벌이 꽃에서 꽃으로 꽃가루를 옮겨 열매가 맺히게 돕는 일.",
+  "explain": "사과, 딸기 같은 많은 과일과 채소가 꿀벌의 꽃가루받이 덕분에 열려요."
+ },
+ {
+  "no": 39,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "백화현상",
+  "cho": "ㅂㅎㅎㅅ",
+  "hint1": "바닷물이 너무 뜨거워져 산호가 하얗게 변하는 현상.",
+  "explain": "산호 속에 함께 사는 작은 조류가 빠져나가 하얘져요. 오래가면 산호가 죽어요."
+ },
+ {
+  "no": 40,
+  "round": 4,
+  "points": 20,
+  "cat": "bio",
+  "answer": "코주부원숭이",
+  "cho": "ㅋㅈㅂㅇㅅㅇ",
+  "hint1": "보르네오섬 강가 숲에 사는, 수컷의 코가 아주 큰 원숭이.",
+  "explain": "살 곳인 숲이 팜유 농장 등으로 줄어들어 멸종위기종이 되었어요."
  }
 ];
 const CATS = {
@@ -557,7 +658,7 @@ const CATS = {
   sci:{label:'과학 상식', emoji:'🔬'},
   fun:{label:'깜짝 넌센스', emoji:'🤣'}
 };
-const ROUND_NAMES = {1:'생물다양성 워밍업', 2:'재미있는 과학 상식', 3:'도전! 4~6글자'};
+const ROUND_NAMES = {1:'생물다양성 워밍업', 2:'재미있는 과학 상식', 3:'도전! 4~6글자', 4:'우리 모둠 생물'};
 const LS = 'chosung_quiz_bopyung_v1';
 
 const $ = id => document.getElementById(id);
@@ -579,7 +680,7 @@ function loadState(){
       if(o && Array.isArray(o.teams)){
         o.teams.forEach((t,i)=>{ if(S.teams[i] && t) { S.teams[i].name = String(t.name||S.teams[i].name); S.teams[i].score = Number(t.score)||0; }});
       }
-      if(typeof o.idx === 'number') S.idx = Math.min(29, Math.max(0, o.idx));
+      if(typeof o.idx === 'number') S.idx = Math.min(QUESTIONS.length-1, Math.max(0, o.idx));
       if(typeof o.count === 'number') S.count = Math.min(10, Math.max(2, o.count));
     }
   }catch(e){}
