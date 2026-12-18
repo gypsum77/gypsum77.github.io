@@ -217,7 +217,7 @@ footer{
 <header>
   <div class="brand">🌿 1학년 과학 초성퀴즈<small>보평중학교 · 자유학기 과학</small></div>
   <div class="roundbox">
-    <span class="rname" id="roundName">1라운드 · 생물다양성 워밍업</span>
+    <span class="rname" id="roundName">1라운드 · 우리 모둠 생물</span>
     <span class="cnt"><b id="curNo">1</b> / 40</span>
   </div>
   <div class="tools">
@@ -281,14 +281,114 @@ const QUESTIONS = [
   "round": 1,
   "points": 10,
   "cat": "bio",
+  "answer": "반달가슴곰",
+  "cho": "ㅂㄷㄱㅅㄱ",
+  "hint1": "가슴에 하얀 반달 모양 무늬가 있는 우리나라 곰.",
+  "explain": "지리산에서 복원 사업으로 다시 살게 된 멸종위기 야생생물 Ⅰ급이에요."
+ },
+ {
+  "no": 2,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "겨울잠",
+  "cho": "ㄱㅇㅈ",
+  "hint1": "곰이 추운 겨울 동안 굴속에서 거의 먹지 않고 지내는 것.",
+  "explain": "겨울잠을 자는 동안 가을에 몸에 쌓아 둔 지방으로 버텨요."
+ },
+ {
+  "no": 3,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "지리산",
+  "cho": "ㅈㄹㅅ",
+  "hint1": "반달가슴곰을 숲에 다시 풀어 준 복원 사업이 2004년에 시작된 국립공원.",
+  "explain": "처음 몇 마리에서 시작해 지금은 수십 마리로 늘어났어요."
+ },
+ {
+  "no": 4,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "맹꽁이",
+  "cho": "ㅁㄲㅇ",
+  "hint1": "장마철 밤에 '맹~ 꽁~' 하고 돌아가며 우는 작은 양서류.",
+  "explain": "도시 개발로 웅덩이와 습지가 사라지면서 멸종위기 야생생물 Ⅱ급이 되었어요."
+ },
+ {
+  "no": 5,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "양서류",
+  "cho": "ㅇㅅㄹ",
+  "hint1": "어릴 땐 물에서 아가미로, 커서는 폐와 피부로 숨 쉬는 동물 무리.",
+  "explain": "개구리, 맹꽁이, 도롱뇽이 모두 양서류예요. 피부가 얇아 오염에 아주 약해요."
+ },
+ {
+  "no": 6,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "습지",
+  "cho": "ㅅㅈ",
+  "hint1": "맹꽁이가 알을 낳는, 물이 고여 늘 축축한 땅.",
+  "explain": "습지는 물을 깨끗하게 걸러 주어 '자연의 콩팥'이라고 불려요."
+ },
+ {
+  "no": 7,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "수달",
+  "cho": "ㅅㄷ",
+  "hint1": "맑은 강에 살며 물고기를 잡아먹는 족제비과 동물.",
+  "explain": "천연기념물이자 멸종위기 야생생물 Ⅰ급이에요. 수달이 산다는 건 강이 건강하다는 뜻이에요."
+ },
+ {
+  "no": 8,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "꽃가루받이",
+  "cho": "ㄲㄱㄹㅂㅇ",
+  "hint1": "꿀벌이 꽃에서 꽃으로 꽃가루를 옮겨 열매가 맺히게 돕는 일.",
+  "explain": "사과, 딸기 같은 많은 과일과 채소가 꿀벌의 꽃가루받이 덕분에 열려요."
+ },
+ {
+  "no": 9,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "백화현상",
+  "cho": "ㅂㅎㅎㅅ",
+  "hint1": "바닷물이 너무 뜨거워져 산호가 하얗게 변하는 현상.",
+  "explain": "산호 속에 함께 사는 작은 조류가 빠져나가 하얘져요. 오래가면 산호가 죽어요."
+ },
+ {
+  "no": 10,
+  "round": 1,
+  "points": 10,
+  "cat": "bio",
+  "answer": "코주부원숭이",
+  "cho": "ㅋㅈㅂㅇㅅㅇ",
+  "hint1": "보르네오섬 강가 숲에 사는, 수컷의 코가 아주 큰 원숭이.",
+  "explain": "살 곳인 숲이 팜유 농장 등으로 줄어들어 멸종위기종이 되었어요."
+ },
+ {
+  "no": 11,
+  "round": 2,
+  "points": 10,
+  "cat": "bio",
   "answer": "생물다양성",
   "cho": "ㅅㅁㄷㅇㅅ",
   "hint1": "지구에 사는 생물의 '종류'가 얼마나 다양한지를 나타내는 말이에요.",
   "explain": "생물다양성은 종 다양성, 유전적 다양성, 생태계 다양성을 모두 아우르는 말이에요."
  },
  {
-  "no": 2,
-  "round": 1,
+  "no": 12,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "종다양성",
@@ -297,8 +397,8 @@ const QUESTIONS = [
   "explain": "같은 지역에 사는 생물의 종류가 많을수록 생태계는 튼튼해져요."
  },
  {
-  "no": 3,
-  "round": 1,
+  "no": 13,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "서식지",
@@ -307,8 +407,8 @@ const QUESTIONS = [
   "explain": "서식지가 사라지는 것이 생물다양성이 줄어드는 가장 큰 이유예요."
  },
  {
-  "no": 4,
-  "round": 1,
+  "no": 14,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "먹이사슬",
@@ -317,8 +417,8 @@ const QUESTIONS = [
   "explain": "먹이사슬의 한 고리가 끊기면 위아래 생물이 모두 영향을 받아요."
  },
  {
-  "no": 5,
-  "round": 1,
+  "no": 15,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "멸종위기",
@@ -327,8 +427,8 @@ const QUESTIONS = [
   "explain": "멸종위기종은 법으로 보호하며, 무엇보다 서식지를 지키는 것이 중요해요."
  },
  {
-  "no": 6,
-  "round": 1,
+  "no": 16,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "외래종",
@@ -337,8 +437,8 @@ const QUESTIONS = [
   "explain": "외래종 가운데 토종 생태계를 망치는 종을 '생태계 교란 생물'이라고 해요."
  },
  {
-  "no": 7,
-  "round": 1,
+  "no": 17,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "산호초",
@@ -347,8 +447,8 @@ const QUESTIONS = [
   "explain": "산호초는 바다 생물 네 마리 중 한 마리가 살아가는 보금자리예요."
  },
  {
-  "no": 8,
-  "round": 1,
+  "no": 18,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "열대우림",
@@ -357,8 +457,8 @@ const QUESTIONS = [
   "explain": "열대우림은 지구 생물 종의 절반 이상이 사는 '생물다양성의 보고'예요."
  },
  {
-  "no": 9,
-  "round": 1,
+  "no": 19,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "광합성",
@@ -367,8 +467,8 @@ const QUESTIONS = [
   "explain": "광합성으로 만들어진 산소 덕분에 우리가 숨을 쉴 수 있어요."
  },
  {
-  "no": 10,
-  "round": 1,
+  "no": 20,
+  "round": 2,
   "points": 10,
   "cat": "bio",
   "answer": "분해자",
@@ -377,8 +477,8 @@ const QUESTIONS = [
   "explain": "버섯, 세균 같은 분해자가 없으면 지구는 쓰레기로 가득 찰 거예요."
  },
  {
-  "no": 11,
-  "round": 2,
+  "no": 21,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "북극성",
@@ -387,8 +487,8 @@ const QUESTIONS = [
   "explain": "북쪽 하늘 늘 같은 자리에 보여서 옛사람들은 이 별로 방향을 찾았어요."
  },
  {
-  "no": 12,
-  "round": 2,
+  "no": 22,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "오로라",
@@ -397,8 +497,8 @@ const QUESTIONS = [
   "explain": "태양에서 온 입자가 지구 자기장을 따라 내려와 대기와 부딪히며 빛을 내요."
  },
  {
-  "no": 13,
-  "round": 2,
+  "no": 23,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "빙하기",
@@ -407,8 +507,8 @@ const QUESTIONS = [
   "explain": "지금 우리는 마지막 빙하기가 끝난 뒤의 따뜻한 '간빙기'에 살고 있어요."
  },
  {
-  "no": 14,
-  "round": 2,
+  "no": 24,
+  "round": 3,
   "points": 20,
   "cat": "fun",
   "answer": "로딩중",
@@ -417,8 +517,8 @@ const QUESTIONS = [
   "explain": "로딩... 중? 아무리 기다려도 끝나지 않는 그 화면, 바로 '로딩 중'이에요."
  },
  {
-  "no": 15,
-  "round": 2,
+  "no": 25,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "적혈구",
@@ -427,8 +527,8 @@ const QUESTIONS = [
   "explain": "적혈구 하나는 약 4개월 동안 온몸을 돌며 산소를 배달해요."
  },
  {
-  "no": 16,
-  "round": 2,
+  "no": 26,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "블랙홀",
@@ -437,8 +537,8 @@ const QUESTIONS = [
   "explain": "블랙홀의 경계, 즉 빛도 탈출하지 못하는 선을 '사건의 지평선'이라고 해요."
  },
  {
-  "no": 17,
-  "round": 2,
+  "no": 27,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "화석연료",
@@ -447,8 +547,8 @@ const QUESTIONS = [
   "explain": "화석연료를 태우면 이산화탄소가 나와 지구온난화를 빠르게 만들어요."
  },
  {
-  "no": 18,
-  "round": 2,
+  "no": 28,
+  "round": 3,
   "points": 20,
   "cat": "fun",
   "answer": "다이아몬드",
@@ -457,8 +557,8 @@ const QUESTIONS = [
   "explain": "다이(죽다) + 아몬드 = 다이아몬드! 반짝반짝 빛나는 그 보석이에요."
  },
  {
-  "no": 19,
-  "round": 2,
+  "no": 29,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "온실효과",
@@ -467,8 +567,8 @@ const QUESTIONS = [
   "explain": "온실효과 자체는 지구를 따뜻하게 지켜 주지만, 너무 강해지면 문제가 돼요."
  },
  {
-  "no": 20,
-  "round": 2,
+  "no": 30,
+  "round": 3,
   "points": 20,
   "cat": "sci",
   "answer": "지진해일",
@@ -477,8 +577,8 @@ const QUESTIONS = [
   "explain": "흔히 '쓰나미'라고 불러요. 바다 한가운데서는 파도가 낮아 배 위에서는 잘 모를 수 있어요."
  },
  {
-  "no": 21,
-  "round": 3,
+  "no": 31,
+  "round": 4,
   "points": 30,
   "cat": "bio",
   "answer": "생태계평형",
@@ -487,8 +587,8 @@ const QUESTIONS = [
   "explain": "한 종이 갑자기 늘거나 줄어도 시간이 지나면 다시 균형에 가까워져요."
  },
  {
-  "no": 22,
-  "round": 3,
+  "no": 32,
+  "round": 4,
   "points": 30,
   "cat": "sci",
   "answer": "탄소중립",
@@ -497,8 +597,8 @@ const QUESTIONS = [
   "explain": "나무 심기, 재생에너지 쓰기처럼 배출과 흡수를 같게 만드는 것이 목표예요."
  },
  {
-  "no": 23,
-  "round": 3,
+  "no": 33,
+  "round": 4,
   "points": 30,
   "cat": "sci",
   "answer": "지구온난화",
@@ -507,8 +607,8 @@ const QUESTIONS = [
   "explain": "산업화 이후 지구 평균 기온은 약 1℃ 넘게 올랐고, 오르는 속도가 점점 빨라지고 있어요."
  },
  {
-  "no": 24,
-  "round": 3,
+  "no": 34,
+  "round": 4,
   "points": 30,
   "cat": "bio",
   "answer": "천연기념물",
@@ -517,8 +617,8 @@ const QUESTIONS = [
   "explain": "천연기념물에는 나무와 동물뿐 아니라 동굴, 폭포 같은 지형도 들어갈 수 있어요."
  },
  {
-  "no": 25,
-  "round": 3,
+  "no": 35,
+  "round": 4,
   "points": 30,
   "cat": "sci",
   "answer": "미세플라스틱",
@@ -527,8 +627,8 @@ const QUESTIONS = [
   "explain": "플라스틱 빨대와 옷의 섬유에서도 나오고, 물고기 몸속에 쌓이기도 해요."
  },
  {
-  "no": 26,
-  "round": 3,
+  "no": 36,
+  "round": 4,
   "points": 30,
   "cat": "fun",
   "answer": "썰렁해",
@@ -537,8 +637,8 @@ const QUESTIONS = [
   "explain": "'더 썰렁한 바다'라는 말장난이에요. 넌센스가 나오면 모둠원끼리 눈을 마주쳐 보세요."
  },
  {
-  "no": 27,
-  "round": 3,
+  "no": 37,
+  "round": 4,
   "points": 30,
   "cat": "sci",
   "answer": "플랑크톤",
@@ -547,8 +647,8 @@ const QUESTIONS = [
   "explain": "플랑크톤은 광합성으로 바다 산소의 상당 부분을 만들어 내요."
  },
  {
-  "no": 28,
-  "round": 3,
+  "no": 38,
+  "round": 4,
   "points": 30,
   "cat": "sci",
   "answer": "인공위성",
@@ -557,8 +657,8 @@ const QUESTIONS = [
   "explain": "내비게이션 길 안내와 일기예보도 모두 인공위성 덕분이에요."
  },
  {
-  "no": 29,
-  "round": 3,
+  "no": 39,
+  "round": 4,
   "points": 30,
   "cat": "fun",
   "answer": "글로벌",
@@ -567,114 +667,14 @@ const QUESTIONS = [
   "explain": "반성문은 '글로 벌' 받는 거니까 글로벌(global)! 이라는 말장난이에요."
  },
  {
-  "no": 30,
-  "round": 3,
+  "no": 40,
+  "round": 4,
   "points": 30,
   "cat": "fun",
   "answer": "우하하",
   "cho": "ㅇㅎㅎ",
   "hint1": "소가 크게 웃는 소리는?",
   "explain": "소가 '우' 하고 웃으면 '우하하'! 소 울음소리 '음매' 대신 '우'를 붙였어요."
- },
- {
-  "no": 31,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "반달가슴곰",
-  "cho": "ㅂㄷㄱㅅㄱ",
-  "hint1": "가슴에 하얀 반달 모양 무늬가 있는 우리나라 곰.",
-  "explain": "지리산에서 복원 사업으로 다시 살게 된 멸종위기 야생생물 Ⅰ급이에요."
- },
- {
-  "no": 32,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "겨울잠",
-  "cho": "ㄱㅇㅈ",
-  "hint1": "곰이 추운 겨울 동안 굴속에서 거의 먹지 않고 지내는 것.",
-  "explain": "겨울잠을 자는 동안 가을에 몸에 쌓아 둔 지방으로 버텨요."
- },
- {
-  "no": 33,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "지리산",
-  "cho": "ㅈㄹㅅ",
-  "hint1": "반달가슴곰을 숲에 다시 풀어 준 복원 사업이 2004년에 시작된 국립공원.",
-  "explain": "처음 몇 마리에서 시작해 지금은 수십 마리로 늘어났어요."
- },
- {
-  "no": 34,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "맹꽁이",
-  "cho": "ㅁㄲㅇ",
-  "hint1": "장마철 밤에 '맹~ 꽁~' 하고 돌아가며 우는 작은 양서류.",
-  "explain": "도시 개발로 웅덩이와 습지가 사라지면서 멸종위기 야생생물 Ⅱ급이 되었어요."
- },
- {
-  "no": 35,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "양서류",
-  "cho": "ㅇㅅㄹ",
-  "hint1": "어릴 땐 물에서 아가미로, 커서는 폐와 피부로 숨 쉬는 동물 무리.",
-  "explain": "개구리, 맹꽁이, 도롱뇽이 모두 양서류예요. 피부가 얇아 오염에 아주 약해요."
- },
- {
-  "no": 36,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "습지",
-  "cho": "ㅅㅈ",
-  "hint1": "맹꽁이가 알을 낳는, 물이 고여 늘 축축한 땅.",
-  "explain": "습지는 물을 깨끗하게 걸러 주어 '자연의 콩팥'이라고 불려요."
- },
- {
-  "no": 37,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "수달",
-  "cho": "ㅅㄷ",
-  "hint1": "맑은 강에 살며 물고기를 잡아먹는 족제비과 동물.",
-  "explain": "천연기념물이자 멸종위기 야생생물 Ⅰ급이에요. 수달이 산다는 건 강이 건강하다는 뜻이에요."
- },
- {
-  "no": 38,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "꽃가루받이",
-  "cho": "ㄲㄱㄹㅂㅇ",
-  "hint1": "꿀벌이 꽃에서 꽃으로 꽃가루를 옮겨 열매가 맺히게 돕는 일.",
-  "explain": "사과, 딸기 같은 많은 과일과 채소가 꿀벌의 꽃가루받이 덕분에 열려요."
- },
- {
-  "no": 39,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "백화현상",
-  "cho": "ㅂㅎㅎㅅ",
-  "hint1": "바닷물이 너무 뜨거워져 산호가 하얗게 변하는 현상.",
-  "explain": "산호 속에 함께 사는 작은 조류가 빠져나가 하얘져요. 오래가면 산호가 죽어요."
- },
- {
-  "no": 40,
-  "round": 4,
-  "points": 20,
-  "cat": "bio",
-  "answer": "코주부원숭이",
-  "cho": "ㅋㅈㅂㅇㅅㅇ",
-  "hint1": "보르네오섬 강가 숲에 사는, 수컷의 코가 아주 큰 원숭이.",
-  "explain": "살 곳인 숲이 팜유 농장 등으로 줄어들어 멸종위기종이 되었어요."
  }
 ];
 const CATS = {
@@ -682,7 +682,7 @@ const CATS = {
   sci:{label:'과학 상식', emoji:'🔬'},
   fun:{label:'깜짝 넌센스', emoji:'🤣'}
 };
-const ROUND_NAMES = {1:'생물다양성 워밍업', 2:'재미있는 과학 상식', 3:'도전! 4~6글자', 4:'우리 모둠 생물'};
+const ROUND_NAMES = {1:'우리 모둠 생물', 2:'생물다양성 워밍업', 3:'재미있는 과학 상식', 4:'도전! 4~6글자'};
 const LS = 'chosung_quiz_bopyung_v1';
 
 const $ = id => document.getElementById(id);
