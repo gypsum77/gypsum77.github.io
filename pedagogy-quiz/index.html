@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>큐알교육학 클래스카드 · 퀴즈 — 1단원 교육심리</title>
-<meta name="description" content="큐알교육학 1단원 교육심리 38토픽 — 클래스카드 플래시카드, 4지선다 퀴즈, 비교표·장면 색인으로 틈틈이 복습">
+<title>큐알교육학 올인원 — 8단원 · 학자별 오디오 · 클래스카드 · 퀴즈</title>
+<meta name="description" content="큐알교육학 올인원 웹앱 — 8단원 허브, 1단원 교육심리 학자별 오디오 5편, 클래스카드 플래시카드, 4지선다 퀴즈, 비교표·장면 색인">
 <meta name="theme-color" content="#f4f2ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
 <style>
@@ -47,6 +47,7 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 html, body { margin: 0; padding: 0; }
 body {
@@ -64,6 +65,7 @@ body {
 }
 
 .app { max-width: 780px; margin: 0 auto; padding: 16px 13px 56px; }
+body.has-mini .app { padding-bottom: 92px; }
 
 /* ---------- header ---------- */
 .top { display: flex; align-items: center; gap: 11px; margin: 2px 2px 12px; }
@@ -77,36 +79,76 @@ body {
 .top h1 em { font-style: normal; color: var(--accent); }
 .top .sub { margin: 2px 0 0; font-size: .8rem; color: var(--muted); }
 
-/* ---------- chapter tabs ---------- */
-.chapters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: none; }
-.chapters::-webkit-scrollbar { display: none; }
-.chap {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
-  border: 1px solid var(--line); background: #fff; color: var(--ink2);
-  font-family: inherit; font-size: .8rem; padding: 8px 11px; border-radius: 12px; cursor: pointer;
-  box-shadow: 0 1px 2px rgba(38, 32, 78, .04); transition: .15s; white-space: nowrap;
+/* ---------- home hub (8단원) ---------- */
+.homeTip {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+  font-size: .8rem; color: var(--ink2); line-height: 1.55; margin-bottom: 11px;
+  box-shadow: 0 1px 2px rgba(38, 32, 78, .04);
 }
-.chap.on { background: #1f2933; color: #fff; border-color: #1f2933; font-weight: 700; }
-.chap .badge { font-size: .64rem; padding: 2px 5px; border-radius: 6px; background: #f1efe8; color: #8a8377; font-weight: 400; }
-.chap.on .badge { background: rgba(255, 255, 255, .18); color: #fff; }
-.chap:not(.on):not(.ready) { color: #9aa0ab; }
-.chap:not(.on):not(.ready) .badge { background: #f6f4ee; color: #a6a29a; }
+.homeTip b { color: var(--accent-dark); }
+.hubs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+.hub {
+  display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 3px;
+  font-family: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 20px; padding: 15px 13px 12px;
+  box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .12s, box-shadow .15s;
+  min-height: 176px; position: relative; overflow: hidden;
+}
+.hub:active { transform: scale(.985); }
+.hub.hub-on { border-color: #c9c6fa; box-shadow: var(--shadow); }
+.hub.hub-on::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 6px; background: var(--accent); }
+.hub.hub-lock { background: #fbfaf7; }
+.hub-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.hub-emoji { font-size: 1.5rem; line-height: 1; }
+.hub-no { font-size: .72rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 2px 7px; white-space: nowrap; }
+.hub-lock .hub-no { color: #8a8f98; background: #efede7; }
+.hub-locktag { margin-left: auto; font-size: .64rem; font-weight: 700; color: #8a8377; background: #f1efe8; border-radius: 7px; padding: 2px 6px; white-space: nowrap; }
+.hub-name { display: block; font-size: 1.06rem; font-weight: 700; line-height: 1.32; letter-spacing: -.3px; }
+.hub-lock .hub-name { color: #6f7681; }
+.hub-desc { display: block; font-size: .72rem; color: var(--muted); line-height: 1.45; }
+.hub-lock .hub-emoji { filter: grayscale(.75); opacity: .6; }
+.hub-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.hbadge { font-size: .66rem; font-weight: 700; padding: 2px 6px; border-radius: 7px; background: #f2f0fa; color: #4a4590; white-space: nowrap; }
+.hbadge.aud { background: #e3f7f1; color: #0b7a5c; }
+.hub-prog { margin-top: auto; padding-top: 8px; }
+.hub-prog .progline { margin: 0 0 4px; font-size: .68rem; }
+.hub-prog .prog { margin: 0; height: 7px; }
+.hub-go { display: block; font-size: .76rem; font-weight: 700; color: var(--accent); margin-top: 6px; }
+.hub-soon { display: block; font-size: .72rem; color: #a2a6ae; margin-top: auto; padding-top: 8px; }
 
-/* ---------- sticky mode tabs ---------- */
+/* ---------- chapter head ---------- */
+.chhead { margin: 2px 2px 10px; }
+.chhead .chrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.backbtn {
+  font-family: inherit; font-size: .82rem; font-weight: 700; color: var(--accent-dark);
+  background: #fff; border: 1px solid #d8d5f7; border-radius: 99px; padding: 7px 12px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(38, 32, 78, .05);
+}
+.backbtn:active { background: var(--accent-soft); }
+.ch-no { font-size: .72rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 3px 8px; }
+.chtitle { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.42rem; font-weight: 700; letter-spacing: -.5px; line-height: 1.25; }
+.chtitle .ce { font-size: 1.45rem; line-height: 1; }
+.chmeta { font-size: .78rem; color: var(--muted); margin: 3px 0 9px; }
+.chprog { margin-bottom: 5px; }
+
+/* ---------- sticky sub menu (4 buttons) ---------- */
 .sticky {
   position: sticky; top: 0; z-index: 30;
   padding: 6px 0 7px; margin: 0 -3px;
-  background: linear-gradient(180deg, rgba(246, 244, 239, .97) 78%, rgba(246, 244, 239, 0));
+  background: linear-gradient(180deg, rgba(246, 244, 239, .97) 82%, rgba(246, 244, 239, 0));
 }
-.modes {
-  display: grid; grid-template-columns: 1fr 1.1fr 1.05fr; gap: 5px; padding: 5px;
-  background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm);
+.subnav {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm);
 }
-.modes button {
-  border: 0; background: transparent; font-family: inherit; font-size: .84rem; color: var(--ink2);
-  padding: 10px 3px; border-radius: 11px; cursor: pointer; transition: .16s; font-weight: 400; white-space: nowrap;
+.subnav button {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  border: 0; background: transparent; font-family: inherit; font-size: .86rem; color: var(--ink2);
+  padding: 11px 4px; border-radius: 12px; cursor: pointer; transition: .16s; font-weight: 700; white-space: nowrap;
 }
-.modes button.on { background: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(79, 70, 200, .28); font-weight: 700; }
+.subnav button .sn-cnt { font-size: .68rem; font-weight: 700; opacity: .6; }
+.subnav button.on { background: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(79, 70, 200, .28); }
+.subnav button.on .sn-cnt { opacity: .85; }
 
 /* ---------- filter chips ---------- */
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 1px 12px; }
@@ -165,6 +207,88 @@ body {
 .empty h3 { margin: 8px 0 4px; font-size: 1.05rem; }
 .empty p { margin: 0 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
 
+/* ---------- audio tab ---------- */
+.audcard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 15px 14px 14px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.aud-head { display: flex; align-items: center; gap: 10px; }
+.aud-no { flex: 0 0 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: .95rem; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); }
+.aud-titlewrap { min-width: 0; flex: 1; }
+.aud-title { margin: 0; font-size: 1.16rem; font-weight: 700; letter-spacing: -.3px; line-height: 1.3; }
+.aud-sub { font-size: .76rem; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+
+.aud-seekrow { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+.aud-time { font-size: .74rem; color: var(--ink2); font-variant-numeric: tabular-nums; min-width: 36px; text-align: center; }
+.aud-seek { flex: 1; -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; cursor: pointer; }
+.aud-seek::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 0%), #e8e4da var(--pct, 0%), #e8e4da 100%); }
+.aud-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); margin-top: -7px; box-shadow: 0 2px 6px rgba(38, 32, 78, .22); }
+.aud-seek::-moz-range-track { height: 8px; border-radius: 99px; background: #e8e4da; }
+.aud-seek::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--accent); }
+.aud-seek::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+.aud-seek:focus-visible { outline: 3px solid #b8b4ff; outline-offset: 2px; border-radius: 99px; }
+
+.aud-ctrl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 2px; }
+.aud-skip { font-family: inherit; font-size: .78rem; font-weight: 700; color: var(--ink2); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 6px; cursor: pointer; white-space: nowrap; }
+.aud-skip:active { background: var(--accent-soft); }
+.aud-play { width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 8px 18px rgba(79, 70, 200, .32); display: grid; place-items: center; font-family: inherit; }
+.aud-play:active { transform: scale(.96); }
+
+.aud-rate { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.aud-ratelbl { font-size: .74rem; color: var(--muted); font-weight: 700; }
+.seg.aud-seg { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); }
+.seg.aud-seg button { font-size: .78rem; padding: 7px 2px; text-align: center; }
+
+.aud-tools { margin-top: 12px; }
+.aud-scriptbtn { width: 100%; font-family: inherit; font-size: .88rem; font-weight: 700; border-radius: 13px; padding: 11px 12px; border: 1.5px solid #d8d4f5; background: #fff; color: var(--accent-dark); cursor: pointer; }
+.aud-scriptbtn.on { background: var(--accent-soft); }
+
+.aud-cards { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 11px; }
+.aud-cardslbl { font-size: .74rem; color: var(--muted); margin-bottom: 7px; }
+.aud-cardchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.acard { font-family: inherit; font-size: .82rem; font-weight: 700; color: var(--ink); background: #f6f5fc; border: 1px solid #ddd9f7; border-radius: 11px; padding: 7px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.acard .acard-no { font-size: .66rem; font-weight: 700; color: var(--accent-dark); background: #fff; border-radius: 6px; padding: 1px 5px; }
+.acard:active { background: var(--accent-soft); }
+
+.scriptbox { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 13px 12px 5px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+.scripthead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 1px 8px; }
+.scripthead h3 { margin: 0; font-size: .92rem; }
+.scripthead span { font-size: .7rem; color: var(--muted); }
+.scr-p { margin: 0 0 9px; padding: 9px 11px; border-radius: 12px; background: #faf9f5; border: 1px solid var(--line2); }
+.scr-line { display: block; font-size: .9rem; line-height: 1.72; color: var(--ink2); }
+.scr-line.scr-h { font-weight: 700; color: var(--ink); font-size: .96rem; margin-bottom: 2px; }
+.scr-line.scr-ans { color: #0c6b50; font-weight: 700; }
+.scr-line.scr-key { color: var(--accent-dark); font-weight: 700; }
+
+.audlist-h { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 3px 8px; font-size: .95rem; font-weight: 700; }
+.audlist-h span { font-size: .72rem; color: var(--muted); font-weight: 400; }
+.ep {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font-family: inherit; color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 11px 12px; margin-top: 8px;
+  cursor: pointer; box-shadow: 0 1px 2px rgba(38, 32, 78, .04); transition: .14s;
+}
+.ep.on { border-color: var(--accent); background: #fbfaff; box-shadow: 0 5px 14px rgba(79, 70, 200, .12); }
+.ep-no { flex: 0 0 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: .8rem; font-weight: 700; background: #f1efe8; color: var(--ink2); }
+.ep.on .ep-no { background: var(--accent); color: #fff; }
+.ep-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ep-title { font-size: .95rem; font-weight: 700; line-height: 1.3; }
+.ep-sch { display: flex; flex-wrap: wrap; gap: 4px; }
+.epchip { font-size: .66rem; color: #4a4590; background: #f2f0fa; border: 1px solid #e3e0f6; border-radius: 7px; padding: 1px 5px; white-space: nowrap; }
+.ep-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.ep-dur { font-size: .76rem; color: var(--ink2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ep-ico { font-size: .7rem; color: var(--accent); white-space: nowrap; }
+
+/* ---------- mini player ---------- */
+.minibar {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 40;
+  width: calc(100% - 20px); max-width: 760px; display: flex; align-items: center; gap: 8px;
+  background: #1f2433; color: #fff; border-radius: 18px; padding: 8px 10px 8px 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+}
+.minibar-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; padding: 2px 0; }
+.mini-emoji { font-size: 1.15rem; }
+.mini-txt { min-width: 0; display: flex; flex-direction: column; }
+.mini-txt b { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-txt span { font-size: .68rem; opacity: .75; }
+.mini-play { flex: 0 0 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; font-family: inherit; }
+
 /* ---------- flashcard ---------- */
 .deckbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 2px 1px 8px; flex-wrap: wrap; }
 .deckpos { font-size: .82rem; color: var(--muted); }
@@ -195,7 +319,7 @@ body {
 .fc-scene { margin: 0; font-size: 1.08rem; line-height: 1.82; font-weight: 400; color: var(--ink); letter-spacing: -.1px; }
 .fc-short { margin: 0 0 4px; font-size: 1.12rem; font-weight: 700; color: var(--ink); line-height: 1.55; }
 .fc-tap { margin-top: auto; padding-top: 16px; text-align: center; font-size: .78rem; color: var(--muted); }
-.fc-answertag { display: inline-block; font-size: .76rem; font-weight: 700; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 8px; margin-bottom: 8px; }
+.fc-answertag { display: inline-block; font-size: .76rem; font-weight: 700; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 8px; margin-bottom: 8px; align-self: flex-start; }
 .fc-title { margin: 0 0 4px; font-size: 1.42rem; line-height: 1.35; letter-spacing: -.4px; color: var(--ink); }
 .fc-core { margin: 10px 0 0; font-size: .98rem; line-height: 1.76; color: var(--ink2); }
 .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
@@ -305,11 +429,14 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
   box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: .22s; z-index: 50; text-align: center;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.has-mini .toast { bottom: 78px; }
 
 @media (min-width: 560px) {
   .filters { grid-template-columns: repeat(4, 1fr); }
   .opt { font-size: 1.16rem; }
   .fc-scene { font-size: 1.1rem; }
+  .hubs { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .subnav { grid-template-columns: repeat(4, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -317,47 +444,74 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
 </style>
 </head>
 <body>
+<audio id="audioEl" preload="metadata"></audio>
 <div class="app">
-  <header class="top">
-    <div class="logo" aria-hidden="true">🃏</div>
-    <div class="ttl">
-      <h1>큐알교육학 <em>클래스카드 · 퀴즈</em></h1>
-      <p class="sub" id="subTitle">1단원 교육심리 · 38토픽 · 197문제</p>
+  <!-- ============ 홈: 8단원 허브 ============ -->
+  <section id="homeView">
+    <header class="top">
+      <div class="logo" aria-hidden="true">🎓</div>
+      <div class="ttl">
+        <h1>큐알교육학 <em>올인원</em></h1>
+        <p class="sub">8단원 · 학자별 오디오 · 클래스카드 · 퀴즈</p>
+      </div>
+    </header>
+    <div class="homeTip">🧠 <b>1단원 교육심리</b>가 열려 있어요. 단원 버튼을 누르면 <b>오디오 · 카드 · 퀴즈 · 비교표</b>가 한곳에!</div>
+    <div class="hubs" id="hubGrid" aria-label="단원 목록"></div>
+    <footer>
+      큐알교육학 키워드 암기서브노트 · 2026-12-25<br>
+      외운 카드 · 다시 볼래요 · 틀린 문제는 이 기기에만 저장돼요.
+    </footer>
+  </section>
+
+  <!-- ============ 단원 내부 ============ -->
+  <section id="chapterView" hidden>
+    <header class="chhead" id="chapterHead"></header>
+    <div class="sticky">
+      <nav class="subnav" id="subNav" aria-label="단원 학습 메뉴">
+        <button data-mode="audio" type="button">🎧 학자별 오디오 <span class="sn-cnt" data-cnt="audio">5</span></button>
+        <button data-mode="flash" type="button">🧑‍🏫 학자별 매칭 <span class="sn-cnt" data-cnt="flash">38</span></button>
+        <button data-mode="quiz" type="button">✏️ 개념·퀴즈 <span class="sn-cnt" data-cnt="quiz">197</span></button>
+        <button data-mode="ref" type="button">⚖️ 비교·색인 <span class="sn-cnt" data-cnt="ref">44</span></button>
+      </nav>
     </div>
-  </header>
-  <nav class="chapters" id="chapterTabs" aria-label="단원 선택"></nav>
-  <div class="sticky">
-    <nav class="modes" id="modeTabs" aria-label="학습 모드">
-      <button data-mode="flash">🃏 플래시카드</button>
-      <button data-mode="quiz">✏️ 4지선다 퀴즈</button>
-      <button data-mode="ref">⚖️ 비교·색인</button>
-    </nav>
-  </div>
-  <div class="filters" id="filterBar" aria-label="학습 범위 필터"></div>
-  <main id="view"></main>
-  <footer>
-    큐알교육학 키워드 암기서브노트 1단원 교육심리 · 2026-12-25<br>
-    외운 카드 · 다시 볼래요 · 틀린 문제는 이 기기에만 저장돼요.
-  </footer>
+    <div class="filters" id="filterBar" aria-label="학습 범위 필터"></div>
+    <main id="view"></main>
+    <footer>
+      큐알교육학 키워드 암기서브노트 1단원 교육심리 · 2026-12-25<br>
+      외운 카드 · 다시 볼래요 · 틀린 문제는 이 기기에만 저장돼요.
+    </footer>
+  </section>
+</div>
+
+<div class="minibar" id="miniPlayer" hidden>
+  <button class="minibar-main" id="miniGo" type="button" aria-label="오디오 탭 열기">
+    <span class="mini-emoji">🎧</span>
+    <span class="mini-txt"><b id="miniTitle">—</b><span id="miniTime">0:00 / 0:00</span></span>
+  </button>
+  <button class="mini-play" id="miniPlay" type="button" aria-label="재생/일시정지">▶</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/chapters.js"></script>
 <script src="data/ch1.js"></script>
+<script src="data/ch1_audio.js"></script>
 <script>
 (function () {
   'use strict';
 
   var CHAPTERS = window.QR_CHAPTERS || [];
   var CHDATA = window.QR_CHAPTER_DATA || {};
+  var AUDIO = window.QR_AUDIO || {};
   var KEY = 'qraledu.v1';
 
   // ---------- state ----------
   var store = loadStore();
+  var ui = (store && store.ui) || {};
+  var screen = (ui.screen === 'chapter') ? 'chapter' : 'home';
   var chId = 'ch1';
   var chapter = CHDATA.ch1 || null;
-  var ui = (store && store.ui) || {};
   var mode = ui.mode || 'flash';
+  if (mode !== 'audio' && mode !== 'flash' && mode !== 'quiz' && mode !== 'ref') mode = 'flash';
   var filterFlash = ui.filterFlash || 'all';
   var filterQuiz = ui.filterQuiz || 'all';
   var frontMode = ui.front || 'scene';
@@ -367,6 +521,15 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
   var quiz = null;
   var revealed = {};
   var toastTimer = null;
+
+  var audioEl = document.getElementById('audioEl');
+  var aState = {
+    id: ui.audioId || null,
+    rate: (typeof ui.rate === 'number' && ui.rate > 0) ? ui.rate : 1.0,
+    scriptOpen: !!ui.scriptOpen,
+    loadedId: null
+  };
+  var seeking = false;
 
   function loadStore() {
     try {
@@ -384,8 +547,20 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
     if (!Array.isArray(c.wrong)) c.wrong = [];
     return c;
   }
+  function chStore(cid) {
+    var c = store.ch && store.ch[cid];
+    return {
+      learned: (c && Array.isArray(c.learned)) ? c.learned : [],
+      review: (c && Array.isArray(c.review)) ? c.review : [],
+      wrong: (c && Array.isArray(c.wrong)) ? c.wrong : []
+    };
+  }
   function saveStore() {
-    store.ui = { mode: mode, filterFlash: filterFlash, filterQuiz: filterQuiz, front: frontMode, refTab: refTab, compareId: compareId };
+    store.ui = {
+      screen: screen, mode: mode, filterFlash: filterFlash, filterQuiz: filterQuiz,
+      front: frontMode, refTab: refTab, compareId: compareId,
+      audioId: aState.id, rate: aState.rate, scriptOpen: aState.scriptOpen
+    };
     try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
   }
 
@@ -399,31 +574,101 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
   function starClass(n) { return 'stars s' + Math.max(0, Math.min(3, n || 0)); }
   function byNo(no) { for (var i = 0; i < chapter.topics.length; i++) if (chapter.topics[i].no === no) return chapter.topics[i]; return null; }
   function topicByNo(no) { return byNo(no); }
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function chMeta(id) {
+    for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i];
+    return null;
+  }
   function toast(msg) {
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1900);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2100);
   }
 
-  // ---------- chapter tabs ----------
-  function renderChapterTabs() {
-    var el = document.getElementById('chapterTabs');
-    if (!el) return;
-    el.innerHTML = CHAPTERS.map(function (ch) {
-      var cls = 'chap' + (ch.id === chId ? ' on' : '') + (ch.ready ? ' ready' : '');
-      var badge = ch.ready ? ('<span class="badge">' + (ch.topics || '') + '토픽</span>') : '<span class="badge">준비 중</span>';
-      return '<button class="' + cls + '" data-ch="' + ch.id + '" type="button">' + esc(ch.label) + badge + '</button>';
+  // ---------- home hub ----------
+  function renderHome() {
+    var grid = document.getElementById('hubGrid');
+    if (!grid) return;
+    grid.innerHTML = CHAPTERS.map(function (ch) {
+      if (ch.ready) {
+        var data = CHDATA[ch.id];
+        var topics = (data && data.topics) ? data.topics.length : (ch.topics || 0);
+        var quizN = (data && data.quiz) ? data.quiz.length : (ch.quiz || 0);
+        var audN = (AUDIO[ch.id] && AUDIO[ch.id].episodes) ? AUDIO[ch.id].episodes.length : (ch.audio || 0);
+        var c = chStore(ch.id);
+        var learned = c.learned.length;
+        var pct = topics ? Math.round(learned / topics * 100) : 0;
+        return '<button class="hub hub-on" data-ch="' + ch.id + '" type="button">' +
+          '<span class="hub-top"><span class="hub-emoji">' + (ch.emoji || '📘') + '</span><span class="hub-no">' + ch.no + '단원</span></span>' +
+          '<span class="hub-name">' + esc(ch.name) + '</span>' +
+          '<span class="hub-desc">' + esc(ch.desc || '') + '</span>' +
+          '<span class="hub-badges">' +
+            '<span class="hbadge">' + topics + '토픽</span>' +
+            '<span class="hbadge">' + quizN + '문제</span>' +
+            '<span class="hbadge aud">🎧 오디오 ' + audN + '편</span>' +
+          '</span>' +
+          '<span class="hub-prog">' +
+            '<span class="progline"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '%</span></span>' +
+            '<span class="prog"><i style="width:' + pct + '%"></i></span>' +
+          '</span>' +
+          '<span class="hub-go">' + ((learned > 0 || c.wrong.length > 0) ? '이어서 공부하기 →' : '공부 시작하기 →') + '</span>' +
+        '</button>';
+      }
+      return '<button class="hub hub-lock" data-ch="' + ch.id + '" type="button">' +
+        '<span class="hub-top"><span class="hub-emoji">' + (ch.emoji || '📘') + '</span><span class="hub-no">' + ch.no + '단원</span><span class="hub-locktag">준비 중</span></span>' +
+        '<span class="hub-name">' + esc(ch.name) + '</span>' +
+        '<span class="hub-desc">' + esc(ch.desc || '') + '</span>' +
+        '<span class="hub-soon">곧 열려요 ✨</span>' +
+      '</button>';
     }).join('');
   }
 
-  // ---------- mode tabs / filters ----------
-  function renderModeTabs() {
-    var btns = document.querySelectorAll('#modeTabs button');
-    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-mode') === mode);
+  // ---------- chapter head / sub nav ----------
+  function renderChapterHead() {
+    var el = document.getElementById('chapterHead');
+    if (!el) return;
+    if (!chapter) { el.innerHTML = ''; return; }
+    var meta = chMeta(chId) || {};
+    var c = cs();
+    var topics = chapter.topics.length;
+    var learned = c.learned.length;
+    var pct = topics ? Math.round(learned / topics * 100) : 0;
+    var name = String(chapter.label || '').replace(/^\d+단원\s*/, '') || (meta.name || '');
+    el.innerHTML =
+      '<div class="chrow">' +
+        '<button class="backbtn" id="backHome" type="button">← 단원 목록</button>' +
+        '<span class="ch-no">' + (chapter.no || meta.no || 1) + '단원</span>' +
+      '</div>' +
+      '<h1 class="chtitle"><span class="ce" aria-hidden="true">' + (meta.emoji || '📘') + '</span>' + esc(name) + '</h1>' +
+      '<div class="chmeta">' + topics + '토픽 · ' + chapter.quiz.length + '문제 · 🎧 오디오 ' + episodeList().length + '편</div>' +
+      '<div class="progline chprog"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '% · 오답노트 ' + c.wrong.length + '</span></div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>';
   }
+  function renderSubNav() {
+    var btns = document.querySelectorAll('#subNav button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-mode') === mode);
+    var cnt = {
+      audio: episodeList().length,
+      flash: chapter ? chapter.topics.length : 0,
+      quiz: chapter ? chapter.quiz.length : 0,
+      ref: chapter ? (chapter.compare.length + chapter.scene_index.length) : 0
+    };
+    var els = document.querySelectorAll('#subNav [data-cnt]');
+    for (var k = 0; k < els.length; k++) {
+      var key = els[k].getAttribute('data-cnt');
+      if (cnt[key] != null) els[k].textContent = cnt[key];
+    }
+  }
+
+  // ---------- filters ----------
   function flashWrongDeck() {
     var c = cs();
     var wrongTopics = {};
@@ -456,7 +701,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
   function renderFilterBar() {
     var el = document.getElementById('filterBar');
     if (!el) return;
-    if (mode === 'ref') { el.style.display = 'none'; el.innerHTML = ''; return; }
+    if (mode !== 'flash' && mode !== 'quiz') { el.style.display = 'none'; el.innerHTML = ''; return; }
     el.style.display = '';
     var c = cs();
     var chips;
@@ -485,6 +730,287 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
     el.innerHTML = chips.map(function (ch) {
       return '<button class="fchip' + (ch[3] === ch[0] ? ' on' : '') + '" data-filter="' + ch[0] + '" type="button">' + ch[1] + ' <span class="cnt">' + ch[2] + '</span></button>';
     }).join('');
+  }
+
+  // ---------- audio ----------
+  function episodeList() {
+    var a = AUDIO[chId];
+    return (a && a.episodes) ? a.episodes : [];
+  }
+  function findEp(id) {
+    var list = episodeList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function currentEp() {
+    var list = episodeList();
+    if (!list.length) return null;
+    var ep = findEp(aState.id);
+    if (!ep) { ep = list[0]; aState.id = ep.id; }
+    return ep;
+  }
+  function ensureAudioSrc() {
+    var ep = currentEp();
+    if (!ep) return null;
+    if (aState.loadedId !== ep.id) {
+      aState.loadedId = ep.id;
+      audioEl.src = ep.file;
+      audioEl.preload = 'metadata';
+      audioEl.load();
+      audioEl.playbackRate = aState.rate;
+    }
+    return ep;
+  }
+  function audioDur(ep) {
+    var d = audioEl.duration;
+    if (isFinite(d) && d > 0) return d;
+    return ep ? ep.dur : 0;
+  }
+  function isPlaying() { return !audioEl.paused && !audioEl.ended; }
+
+  function togglePlay() {
+    var ep = ensureAudioSrc();
+    if (!ep) return;
+    if (audioEl.paused || audioEl.ended) {
+      if (audioEl.ended) audioEl.currentTime = 0;
+      audioEl.playbackRate = aState.rate;
+      var p = audioEl.play();
+      if (p && p.catch) p.catch(function () { toast('오디오를 재생할 수 없어요. 재생 버튼을 다시 눌러 주세요.'); });
+    } else {
+      audioEl.pause();
+    }
+  }
+  function skipBy(sec) {
+    var ep = currentEp(); if (!ep) return;
+    var d = audioDur(ep);
+    var t = (audioEl.currentTime || 0) + sec;
+    if (t < 0) t = 0;
+    if (d > 0 && t > d - 0.05) t = Math.max(0, d - 0.05);
+    audioEl.currentTime = t;
+    syncAudioUi();
+  }
+  function selectEpisode(id, autoplay) {
+    var ep = findEp(id);
+    if (!ep) return;
+    aState.id = id;
+    aState.loadedId = id;
+    audioEl.src = ep.file;
+    audioEl.preload = 'metadata';
+    audioEl.load();
+    audioEl.playbackRate = aState.rate;
+    saveStore();
+    render();
+    if (autoplay) {
+      var p = audioEl.play();
+      if (p && p.catch) p.catch(function () { toast('재생 버튼을 한 번 눌러 주세요.'); });
+    }
+  }
+  function scriptBodyHtml(ep) {
+    var paras = String(ep.script || '').split(/\n\s*\n/);
+    var out = [];
+    for (var p = 0; p < paras.length; p++) {
+      var lines = paras[p].split('\n');
+      var inner = [];
+      for (var l = 0; l < lines.length; l++) {
+        var line = lines[l].trim();
+        if (!line) continue;
+        var cls = 'scr-line';
+        if (/^(첫 번째|두 번째|세 번째|네 번째|다섯 번째|자, 오늘|오늘은 여기까지)/.test(line)) cls += ' scr-h';
+        else if (/^방금 이 장면이 바로/.test(line)) cls += ' scr-ans';
+        else if (/^기억할 단어는 딱 이것만/.test(line)) cls += ' scr-key';
+        inner.push('<span class="' + cls + '">' + esc(line) + '</span>');
+      }
+      out.push('<div class="scr-p">' + inner.join('') + '</div>');
+    }
+    return '<div class="scripthead"><h3>📜 ' + esc(pad2(ep.no) + ' ' + ep.title) + ' 대본</h3><span>보면서 들어 보세요</span></div>' + out.join('');
+  }
+  function renderAudio(view) {
+    var list = episodeList();
+    if (!list.length) {
+      view.innerHTML = emptyHtml('🎧', '아직 오디오가 없어요', '이 단원의 학자별 오디오는 준비 중이에요.', null);
+      return;
+    }
+    var cur = ensureAudioSrc();
+    var dur = audioDur(cur);
+    var curT = audioEl.currentTime || 0;
+    var pct = dur ? Math.min(100, Math.max(0, curT / dur * 100)) : 0;
+    var playing = isPlaying();
+    var rates = [0.8, 1.0, 1.2, 1.5];
+    var rateHtml = rates.map(function (r) {
+      return '<button data-rate="' + r + '" type="button" class="' + (Math.abs(aState.rate - r) < 0.001 ? 'on' : '') + '" aria-pressed="' + (Math.abs(aState.rate - r) < 0.001 ? 'true' : 'false') + '">' + r.toFixed(1) + 'x</button>';
+    }).join('');
+    var schChips = cur.scholars.map(function (s) {
+      return '<button class="acard" data-topic="' + s.topic + '" type="button" aria-label="' + esc(s.name) + ' 카드로 이동">' + esc(s.name) + ' <span class="acard-no">T' + s.topic + '</span></button>';
+    }).join('');
+    var scriptBlock = aState.scriptOpen ? '<div class="scriptbox" id="scriptBox">' + scriptBodyHtml(cur) + '</div>' : '';
+    var listHtml = list.map(function (e) {
+      var on = e.id === cur.id;
+      return '<button class="ep' + (on ? ' on' : '') + '" data-aid="' + e.id + '" type="button">' +
+        '<span class="ep-no">' + pad2(e.no) + '</span>' +
+        '<span class="ep-main">' +
+          '<span class="ep-title">' + esc(e.title) + '</span>' +
+          '<span class="ep-sch">' + e.scholars.map(function (s) { return '<span class="epchip">' + esc(s.name) + '</span>'; }).join('') + '</span>' +
+        '</span>' +
+        '<span class="ep-right"><span class="ep-dur">' + esc(e.durLabel) + '</span><span class="ep-ico">' + (on ? (playing ? '⏸ 재생 중' : '▶ 선택됨') : '▶') + '</span></span>' +
+      '</button>';
+    }).join('');
+
+    view.innerHTML =
+      '<div class="audcard" id="audCard" data-aid="' + cur.id + '">' +
+        '<div class="aud-head">' +
+          '<span class="aud-no">' + pad2(cur.no) + '</span>' +
+          '<div class="aud-titlewrap">' +
+            '<h2 class="aud-title">' + esc(cur.title) + '</h2>' +
+            '<div class="aud-sub">' + cur.scholars.map(function (s) { return esc(s.name); }).join(' · ') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="aud-seekrow">' +
+          '<span class="aud-time" id="audCur">' + fmt(curT) + '</span>' +
+          '<input class="aud-seek" id="audSeek" type="range" min="0" max="1000" step="1" value="' + Math.round(pct * 10) + '" style="--pct:' + pct.toFixed(1) + '%" aria-label="재생 위치">' +
+          '<span class="aud-time" id="audDur">' + fmt(dur) + '</span>' +
+        '</div>' +
+        '<div class="aud-ctrl">' +
+          '<button class="aud-skip" id="audBack10" type="button">↺ 10초</button>' +
+          '<button class="aud-play" id="audPlay" type="button" aria-label="' + (playing ? '일시정지' : '재생') + '">' + (playing ? '⏸' : '▶') + '</button>' +
+          '<button class="aud-skip" id="audFwd10" type="button">10초 ↻</button>' +
+        '</div>' +
+        '<div class="aud-rate">' +
+          '<span class="aud-ratelbl">배속</span>' +
+          '<div class="seg aud-seg" id="audRate" role="group" aria-label="재생 배속">' + rateHtml + '</div>' +
+        '</div>' +
+        '<div class="aud-tools">' +
+          '<button class="aud-scriptbtn' + (aState.scriptOpen ? ' on' : '') + '" id="audScriptBtn" type="button" aria-expanded="' + (aState.scriptOpen ? 'true' : 'false') + '">' + (aState.scriptOpen ? '📜 대본 접기' : '📜 대본 보기') + '</button>' +
+        '</div>' +
+        '<div class="aud-cards">' +
+          '<div class="aud-cardslbl">🧑‍🏫 이 편에 나온 학자 카드로 바로가기</div>' +
+          '<div class="aud-cardchips">' + schChips + '</div>' +
+        '</div>' +
+      '</div>' +
+      scriptBlock +
+      '<div class="audlist-h">' + list.length + '편 목록 <span>한 편 4~5분 · 천천히</span></div>' +
+      '<div class="audlist" id="audList">' + listHtml + '</div>';
+
+    var seek = document.getElementById('audSeek');
+    if (seek) {
+      seek.addEventListener('input', function () {
+        seeking = true;
+        var d = audioDur(cur);
+        var v = parseFloat(this.value);
+        audioEl.currentTime = (v / 1000) * d;
+        var cEl = document.getElementById('audCur');
+        if (cEl) cEl.textContent = fmt(audioEl.currentTime);
+        this.style.setProperty('--pct', (v / 10).toFixed(1) + '%');
+      });
+      seek.addEventListener('change', function () { seeking = false; });
+    }
+    var playBtn = document.getElementById('audPlay');
+    if (playBtn) playBtn.addEventListener('click', togglePlay);
+    var back10 = document.getElementById('audBack10');
+    if (back10) back10.addEventListener('click', function () { skipBy(-10); });
+    var fwd10 = document.getElementById('audFwd10');
+    if (fwd10) fwd10.addEventListener('click', function () { skipBy(10); });
+
+    var rbtns = view.querySelectorAll('#audRate button');
+    for (var r = 0; r < rbtns.length; r++) {
+      rbtns[r].addEventListener('click', function () {
+        var rate = parseFloat(this.getAttribute('data-rate'));
+        aState.rate = rate;
+        audioEl.playbackRate = rate;
+        saveStore();
+        var all = view.querySelectorAll('#audRate button');
+        for (var k = 0; k < all.length; k++) {
+          var on = parseFloat(all[k].getAttribute('data-rate')) === rate;
+          all[k].classList.toggle('on', on);
+          all[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      });
+    }
+    var sbtn = document.getElementById('audScriptBtn');
+    if (sbtn) sbtn.addEventListener('click', function () {
+      aState.scriptOpen = !aState.scriptOpen;
+      saveStore();
+      render();
+      if (aState.scriptOpen) {
+        setTimeout(function () {
+          var sb = document.getElementById('scriptBox');
+          if (!sb) return;
+          var st = document.querySelector('.sticky');
+          var off = (st ? st.getBoundingClientRect().height : 100) + 10;
+          var top = sb.getBoundingClientRect().top + (window.scrollY || 0) - off;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }, 40);
+      }
+    });
+    var acards = view.querySelectorAll('.acard');
+    for (var a = 0; a < acards.length; a++) {
+      acards[a].addEventListener('click', function () { goScholar(parseInt(this.getAttribute('data-topic'), 10)); });
+    }
+    var eps = view.querySelectorAll('.ep');
+    for (var e = 0; e < eps.length; e++) {
+      eps[e].addEventListener('click', function () {
+        var id = this.getAttribute('data-aid');
+        if (id === aState.id && aState.loadedId === id) { togglePlay(); return; }
+        selectEpisode(id, true);
+      });
+    }
+    syncAudioUi();
+  }
+  function syncAudioUi() {
+    var ep = currentEp();
+    if (!ep) { syncMini(); return; }
+    var dur = audioDur(ep);
+    var cur = audioEl.currentTime || 0;
+    var pct = dur ? Math.min(100, Math.max(0, cur / dur * 100)) : 0;
+    var playing = isPlaying();
+    var playBtn = document.getElementById('audPlay');
+    if (playBtn) {
+      playBtn.textContent = playing ? '⏸' : '▶';
+      playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    }
+    var seek = document.getElementById('audSeek');
+    if (seek) {
+      if (!seeking) seek.value = String(Math.round(pct * 10));
+      seek.style.setProperty('--pct', pct.toFixed(1) + '%');
+    }
+    var curEl = document.getElementById('audCur'); if (curEl) curEl.textContent = fmt(cur);
+    var durEl = document.getElementById('audDur'); if (durEl) durEl.textContent = fmt(dur);
+    var eps = document.querySelectorAll('#view .ep');
+    for (var i = 0; i < eps.length; i++) {
+      var on = eps[i].getAttribute('data-aid') === ep.id;
+      var ico = eps[i].querySelector('.ep-ico');
+      if (ico) ico.textContent = on ? (playing ? '⏸ 재생 중' : '▶ 선택됨') : '▶';
+    }
+    syncMini();
+  }
+  function syncMini() {
+    var bar = document.getElementById('miniPlayer');
+    if (!bar) return;
+    var ep = aState.loadedId ? findEp(aState.loadedId) : null;
+    var show = screen === 'chapter' && mode !== 'audio' && !!ep;
+    bar.hidden = !show;
+    document.body.classList.toggle('has-mini', show);
+    if (!show) return;
+    var playing = isPlaying();
+    var dur = audioDur(ep);
+    document.getElementById('miniTitle').textContent = pad2(ep.no) + ' ' + ep.title;
+    document.getElementById('miniTime').textContent = fmt(audioEl.currentTime || 0) + ' / ' + fmt(dur) + (playing ? ' · 재생 중' : ' · 일시정지');
+    document.getElementById('miniPlay').textContent = playing ? '⏸' : '▶';
+  }
+  function goScholar(tno) {
+    if (!chapter) return;
+    var t = topicByNo(tno);
+    if (!t) { toast('해당 토픽 카드를 찾지 못했어요.'); return; }
+    mode = 'flash';
+    filterFlash = 'all';
+    flash.shuffled = null;
+    flash.flipped = false;
+    var idx = 0;
+    for (var i = 0; i < chapter.topics.length; i++) if (chapter.topics[i].no === tno) { idx = i; break; }
+    flash.idx = idx;
+    saveStore();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('🎴 ' + t.title + ' 카드로 이동!');
   }
 
   // ---------- flashcard ----------
@@ -883,39 +1409,33 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
 
   // ---------- top-level render ----------
   function render() {
-    if (!chapter) {
-      document.getElementById('view').innerHTML = emptyHtml('😢', '데이터를 불러오지 못했어요', '인터넷 연결을 확인하고 다시 열어 주세요.', null);
+    var home = document.getElementById('homeView');
+    var chapV = document.getElementById('chapterView');
+    if (screen === 'home') {
+      home.hidden = false; chapV.hidden = true;
+      renderHome();
+      syncMini();
       return;
     }
-    renderChapterTabs();
-    renderModeTabs();
+    home.hidden = true; chapV.hidden = false;
+    if (!chapter) {
+      document.getElementById('view').innerHTML = emptyHtml('😢', '데이터를 불러오지 못했어요', '인터넷 연결을 확인하고 다시 열어 주세요.', null);
+      syncMini();
+      return;
+    }
+    if (mode === 'audio' && !episodeList().length) mode = 'flash';
+    renderChapterHead();
+    renderSubNav();
     renderFilterBar();
     var view = document.getElementById('view');
-    if (mode === 'flash') renderFlash(view);
+    if (mode === 'audio') renderAudio(view);
+    else if (mode === 'flash') renderFlash(view);
     else if (mode === 'quiz') renderQuiz(view);
     else renderRef(view);
+    syncMini();
   }
 
-  // ---------- chapter switching (2~8단원 확장용) ----------
-  function updateSubTitle() {
-    var el = document.getElementById('subTitle');
-    if (el && chapter) el.textContent = chapter.label + ' · ' + chapter.topics.length + '토픽 · ' + chapter.quiz.length + '문제';
-  }
-  function switchChapter(ch) {
-    chId = ch.id;
-    chapter = CHDATA[ch.id];
-    filterFlash = 'all';
-    filterQuiz = 'all';
-    flash = { idx: 0, flipped: false, shuffled: null, anim: false };
-    quiz = null;
-    revealed = {};
-    refTab = 'compare';
-    compareId = (chapter.compare && chapter.compare[0]) ? chapter.compare[0].id : '';
-    updateSubTitle();
-    saveStore();
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  // ---------- navigation ----------
   function loadChapterScript(id, cb) {
     var sc = document.createElement('script');
     sc.src = 'data/' + id + '.js';
@@ -923,28 +1443,67 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
     sc.onerror = function () { toast('단원 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); };
     document.body.appendChild(sc);
   }
-
-  // ---------- global events ----------
-  document.addEventListener('click', function (e) {
-    var chBtn = e.target.closest('.chap');
-    if (chBtn) {
-      var id = chBtn.getAttribute('data-ch');
-      var ch = null;
-      for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) ch = CHAPTERS[i];
-      if (!ch) return;
-      if (ch.id === chId) return;
-      if (!ch.ready) { toast(ch.label + '은 아직 준비 중이에요 😊 1단원부터 차근차근!'); return; }
-      if (CHDATA[ch.id]) { switchChapter(ch); return; }
+  function openChapter(ch) {
+    if (!ch.ready) { toast(ch.label + '은 아직 준비 중이에요 😊 1단원 교육심리부터 차근차근!'); return; }
+    if (!CHDATA[ch.id]) {
       toast(ch.label + ' 불러오는 중…');
       loadChapterScript(ch.id, function () {
         if (!CHDATA[ch.id]) { toast('단원 데이터를 불러오지 못했어요.'); return; }
-        switchChapter(ch);
+        enterChapter(ch);
       });
       return;
     }
-    var mBtn = e.target.closest('#modeTabs button');
-    if (mBtn) {
-      var m = mBtn.getAttribute('data-mode');
+    enterChapter(ch);
+  }
+  function enterChapter(ch) {
+    var same = (ch.id === chId && screen === 'chapter');
+    chId = ch.id;
+    chapter = CHDATA[ch.id];
+    screen = 'chapter';
+    if (!same) {
+      if (mode === 'audio' && !episodeList().length) mode = 'flash';
+      flash = { idx: 0, flipped: false, shuffled: null, anim: false };
+      quiz = null;
+      revealed = {};
+      refTab = 'compare';
+      compareId = (chapter.compare && chapter.compare[0]) ? chapter.compare[0].id : '';
+    }
+    saveStore();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function goHome() {
+    screen = 'home';
+    saveStore();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- audio element events ----------
+  audioEl.addEventListener('timeupdate', function () { syncAudioUi(); });
+  audioEl.addEventListener('loadedmetadata', function () { syncAudioUi(); });
+  audioEl.addEventListener('durationchange', function () { syncAudioUi(); });
+  audioEl.addEventListener('play', function () { syncAudioUi(); });
+  audioEl.addEventListener('pause', function () { syncAudioUi(); });
+  audioEl.addEventListener('ended', function () { syncAudioUi(); });
+  audioEl.addEventListener('error', function () {
+    if (aState.loadedId) toast('오디오를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+  });
+
+  // ---------- global events ----------
+  document.addEventListener('click', function (e) {
+    var hub = e.target.closest('.hub');
+    if (hub) {
+      var id = hub.getAttribute('data-ch');
+      var ch = chMeta(id);
+      if (ch) openChapter(ch);
+      return;
+    }
+    var back = e.target.closest('#backHome');
+    if (back) { goHome(); return; }
+    var sBtn = e.target.closest('#subNav button');
+    if (sBtn) {
+      var m = sBtn.getAttribute('data-mode');
       if (m === mode) return;
       mode = m;
       if (mode === 'quiz') startQuiz(filterQuiz);
@@ -953,6 +1512,16 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    var miniGo = e.target.closest('#miniGo');
+    if (miniGo) {
+      mode = 'audio';
+      saveStore();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var miniPlay = e.target.closest('#miniPlay');
+    if (miniPlay) { togglePlay(); return; }
     var fBtn = e.target.closest('.fchip');
     if (fBtn) {
       var f = fBtn.getAttribute('data-filter');
@@ -975,7 +1544,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
   });
 
   // ---------- boot ----------
-  updateSubTitle();
+  if (screen === 'chapter' && !chapter) screen = 'home';
   render();
 })();
 </script>
