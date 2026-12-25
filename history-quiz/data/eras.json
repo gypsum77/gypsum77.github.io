@@ -1,0 +1,76 @@
+[
+ {
+  "id": "e1",
+  "no": 1,
+  "label": "①권",
+  "name": "선사~고대",
+  "range": "2~9강",
+  "ready": true,
+  "file": "e1",
+  "emoji": "🏺",
+  "desc": "구석기·신석기 → 고조선 → 삼국 → 통일 신라·발해",
+  "topics": 84,
+  "quiz": 80,
+  "timeline": 20,
+  "check": 202
+ },
+ {
+  "id": "e2",
+  "no": 2,
+  "label": "②권",
+  "name": "고려",
+  "range": "10~15강",
+  "ready": true,
+  "file": "e2",
+  "emoji": "🪷",
+  "desc": "태조·광종·성종 → 무신 정변 → 거란·몽골 → 공민왕",
+  "topics": 71,
+  "quiz": 90,
+  "timeline": 17,
+  "check": 228
+ },
+ {
+  "id": "e3",
+  "no": 3,
+  "label": "③권",
+  "name": "조선 전기",
+  "range": "16~21강",
+  "ready": false,
+  "file": "e3",
+  "emoji": "👑",
+  "desc": "조선 건국 → 태종·세종·성종의 조선 전기"
+ },
+ {
+  "id": "e4",
+  "no": 4,
+  "label": "④권",
+  "name": "조선 후기",
+  "range": "22~27강",
+  "ready": false,
+  "file": "e4",
+  "emoji": "🏘️",
+  "desc": "임진왜란 → 조선 후기 사회·문화"
+ },
+ {
+  "id": "e5",
+  "no": 5,
+  "label": "⑤권",
+  "name": "개항기",
+  "range": "28~33강",
+  "ready": false,
+  "file": "e5",
+  "emoji": "⛵",
+  "desc": "개항 → 갑오개혁 → 대한제국 → 국권 피탈"
+ },
+ {
+  "id": "e6",
+  "no": 6,
+  "label": "⑥권",
+  "name": "일제·현대",
+  "range": "34~40강",
+  "ready": false,
+  "file": "e6",
+  "emoji": "🕊️",
+  "desc": "일제 강점기 → 광복 → 현대"
+ }
+]

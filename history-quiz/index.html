@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한능검 올인원 한국사 — 6권 허브 · 핵심 카드 · 기출형 퀴즈 · 연표</title>
+<meta name="description" content="한능검 올인원 한국사 웹앱 — 6권 시대별 허브, ①선사~고대·②고려 핵심 카드, 기출형 4지선다 퀴즈, 연표·비교표, 빈출 체크리스트">
+<meta name="theme-color" content="#f6f1e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: 'Maplestory';
+  src: url('fonts/MaplestoryOTFLight.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Maplestory';
+  src: url('fonts/MaplestoryOTFBold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6f1e6;
+  --bg2: #fbf8f0;
+  --card: #fffdf9;
+  --ink: #1f2735;
+  --ink2: #3f4a5c;
+  --muted: #857d6d;
+  --line: #e5dcc8;
+  --line2: #f0e9da;
+  --accent: #1f3b63;
+  --accent-dark: #142b4b;
+  --accent-soft: #e7eef8;
+  --gold: #b6882f;
+  --gold-soft: #fbf0d6;
+  --gold-line: #e2c37a;
+  --green: #0d8a63;
+  --green-soft: #e9f7f0;
+  --red: #c7493a;
+  --red-soft: #fdeeeb;
+  --amber: #a35f00;
+  --amber-soft: #fdf3df;
+  --shadow: 0 14px 36px rgba(60, 44, 12, .10), 0 2px 6px rgba(60, 44, 12, .06);
+  --shadow-sm: 0 4px 14px rgba(60, 44, 12, .07);
+  --r: 20px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Maplestory', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 480px at 6% -8%, #f6e5bd 0%, rgba(246, 229, 189, 0) 62%),
+    radial-gradient(760px 420px at 100% 0%, #d9e5f4 0%, rgba(217, 229, 244, 0) 58%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 46%, #f4eee0 100%);
+  background-attachment: fixed;
+  line-height: 1.62;
+  min-height: 100vh;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.app { max-width: 780px; margin: 0 auto; padding: 16px 13px 56px; }
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: center; gap: 11px; margin: 2px 2px 12px; }
+.logo {
+  width: 46px; height: 46px; flex: 0 0 46px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 24px;
+  background: linear-gradient(150deg, #ffffff, #f7e8c8);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #efe0bf;
+}
+.top h1 { margin: 0; font-size: 1.28rem; font-weight: 700; letter-spacing: -.5px; line-height: 1.25; }
+.top h1 em { font-style: normal; color: var(--accent); }
+.top .sub { margin: 2px 0 0; font-size: .8rem; color: var(--muted); }
+
+/* ---------- home hub (6권) ---------- */
+.homeTip {
+  background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+  font-size: .8rem; color: var(--ink2); line-height: 1.55; margin-bottom: 11px;
+  box-shadow: 0 1px 2px rgba(60, 44, 12, .04);
+}
+.homeTip b { color: var(--accent-dark); }
+.hubs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+.hub {
+  display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 3px;
+  font-family: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 20px; padding: 15px 13px 12px;
+  box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .12s, box-shadow .15s;
+  min-height: 188px; position: relative; overflow: hidden;
+}
+.hub:active { transform: scale(.985); }
+.hub.hub-on { border-color: #d9c48e; box-shadow: var(--shadow); }
+.hub.hub-on::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.hub.hub-lock { background: #fbf8f1; }
+.hub-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.hub-emoji { font-size: 1.5rem; line-height: 1; }
+.hub-no { font-size: .7rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 2px 6px; white-space: nowrap; }
+.hub-lock .hub-no { color: #8a8377; background: #efeadf; }
+.hub-locktag { margin-left: auto; font-size: .64rem; font-weight: 700; color: #8a8377; background: #f1ecdf; border-radius: 7px; padding: 2px 6px; white-space: nowrap; }
+.hub-name { display: block; font-size: 1.06rem; font-weight: 700; line-height: 1.32; letter-spacing: -.3px; }
+.hub-lock .hub-name { color: #737a85; }
+.hub-range { display: block; font-size: .7rem; color: var(--gold); font-weight: 700; }
+.hub-lock .hub-range { color: #a59c8a; }
+.hub-desc { display: block; font-size: .71rem; color: var(--muted); line-height: 1.45; }
+.hub-lock .hub-emoji { filter: grayscale(.75); opacity: .6; }
+.hub-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.hbadge { font-size: .65rem; font-weight: 700; padding: 2px 6px; border-radius: 7px; background: var(--gold-soft); color: #7a5a12; white-space: nowrap; }
+.hbadge.q { background: var(--accent-soft); color: var(--accent-dark); }
+.hbadge.tl { background: #e3f4ee; color: #0b6e54; }
+.hub-prog { margin-top: auto; padding-top: 8px; }
+.hub-prog .progline { margin: 0 0 4px; font-size: .66rem; }
+.hub-prog .prog { margin: 0; height: 7px; }
+.hub-go { display: block; font-size: .76rem; font-weight: 700; color: var(--accent); margin-top: 6px; }
+.hub-soon { display: block; font-size: .72rem; color: #a59c8a; margin-top: auto; padding-top: 8px; }
+
+/* ---------- chapter head ---------- */
+.chhead { margin: 2px 2px 10px; }
+.chhead .chrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.backbtn {
+  font-family: inherit; font-size: .82rem; font-weight: 700; color: var(--accent-dark);
+  background: #fffdf8; border: 1px solid #d9c48e; border-radius: 99px; padding: 7px 12px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(60, 44, 12, .05);
+}
+.backbtn:active { background: var(--gold-soft); }
+.ch-no { font-size: .7rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 3px 8px; }
+.chtitle { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.42rem; font-weight: 700; letter-spacing: -.5px; line-height: 1.25; }
+.chtitle .ce { font-size: 1.45rem; line-height: 1; }
+.chmeta { font-size: .77rem; color: var(--muted); margin: 3px 0 9px; }
+.chprog { margin-bottom: 5px; }
+
+/* ---------- sticky sub menu (4 buttons) ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 30;
+  padding: 6px 0 7px; margin: 0 -3px;
+  background: linear-gradient(180deg, rgba(247, 242, 231, .97) 82%, rgba(247, 242, 231, 0));
+}
+.subnav {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+  background: #fffdf8; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm);
+}
+.subnav button {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  border: 0; background: transparent; font-family: inherit; font-size: .84rem; color: var(--ink2);
+  padding: 11px 2px; border-radius: 12px; cursor: pointer; transition: .16s; font-weight: 700; white-space: nowrap;
+}
+.subnav button .sn-cnt { font-size: .66rem; font-weight: 700; opacity: .6; }
+.subnav button.on { background: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(31, 59, 99, .28); }
+.subnav button.on .sn-cnt { opacity: .85; }
+
+/* ---------- filter chips ---------- */
+.filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 6px 1px 12px; }
+.fchip {
+  display: flex; justify-content: center; align-items: center; gap: 3px; border: 1px solid var(--line); background: #fffdf8;
+  color: var(--ink2); font-family: inherit; font-size: .76rem; padding: 8px 4px; border-radius: 99px;
+  cursor: pointer; transition: .15s; box-shadow: 0 1px 2px rgba(60, 44, 12, .04); white-space: nowrap;
+}
+.fchip .cnt { font-size: .68rem; opacity: .68; }
+.fchip.on { background: var(--gold-soft); border-color: var(--gold-line); color: #6f5210; font-weight: 700; }
+
+/* ---------- common ---------- */
+.prog { height: 8px; border-radius: 99px; background: #e8e1d2; overflow: hidden; margin: 0 2px 12px; }
+.prog > i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #c9a352, var(--gold)); transition: width .35s ease; }
+.progline { display: flex; justify-content: space-between; align-items: baseline; font-size: .78rem; color: var(--muted); margin: 0 3px 5px; }
+.progline b { color: var(--accent); font-weight: 700; }
+
+.pill { display: inline-flex; align-items: center; font-size: .7rem; padding: 3px 7px; border-radius: 8px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; }
+.pill.p1 { background: #e2edf8; color: #20507a; }
+.pill.p2 { background: #f7e5ee; color: #82334f; }
+.pill.p3 { background: #dff2ed; color: #1f655c; }
+.pill.p4 { background: #f6eedb; color: #70561f; }
+.pill.p5 { background: #ece6f7; color: #593e8c; }
+.lecpill { display: inline-flex; align-items: center; font-size: .68rem; padding: 3px 6px; border-radius: 8px; font-weight: 700; background: #fff; border: 1px solid var(--line); color: var(--ink2); white-space: nowrap; }
+.stars { font-size: .82rem; letter-spacing: 1px; color: #c98a1c; white-space: nowrap; }
+.stars.s0 { color: #c9c3b6; }
+.stars.s1 { color: #c9a04a; }
+.stars.s2 { color: #cf8420; }
+.partname { font-size: .7rem; color: var(--muted); }
+
+.kwchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kw { display: inline-block; font-size: .78rem; line-height: 1.45; padding: 5px 9px; border-radius: 10px; background: #f4eee0; color: #5a4a2a; border: 1px solid #e7dcc4; }
+
+.trap { margin-top: 12px; background: var(--amber-soft); border: 1px dashed #e0bb7c; border-radius: 13px; padding: 10px 12px; font-size: .86rem; line-height: 1.62; color: #5c4413; }
+.trap b { display: block; color: var(--amber); margin-bottom: 2px; font-size: .82rem; }
+
+.btn {
+  font-family: inherit; font-size: .95rem; font-weight: 700; border-radius: 14px; padding: 12px 14px;
+  border: 1.5px solid var(--line); background: #fffdf8; color: var(--ink); cursor: pointer; transition: .15s;
+  box-shadow: 0 2px 0 rgba(60, 44, 12, .05);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(31, 59, 99, .26); }
+.btn.yes { background: var(--green-soft); border-color: #9fdfc4; color: #086b4b; }
+.btn.again { background: #fff4dd; border-color: #f0cf8d; color: #935600; }
+.btn.retry { width: 100%; background: #fffdf8; border-color: #d9c48e; color: var(--accent-dark); }
+
+.mini {
+  font-family: inherit; font-size: .76rem; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: #fffdf8; color: var(--ink2); cursor: pointer; white-space: nowrap;
+}
+.mini:disabled { opacity: .45; }
+
+.empty { background: #fffdf8; border: 1px dashed #d8cdb6; border-radius: 22px; padding: 34px 18px; text-align: center; box-shadow: var(--shadow-sm); }
+.empty-emoji { font-size: 40px; }
+.empty h3 { margin: 8px 0 4px; font-size: 1.05rem; }
+.empty p { margin: 0 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+
+/* ---------- flashcard ---------- */
+.deckbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 2px 1px 8px; flex-wrap: wrap; }
+.deckpos { font-size: .82rem; color: var(--muted); }
+.deckpos b { font-size: 1rem; color: var(--accent); }
+.seg { display: inline-flex; background: #e9e2d2; border-radius: 11px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; font-family: inherit; font-size: .74rem; padding: 6px 9px; border-radius: 9px; color: #5e5847; cursor: pointer; white-space: nowrap; }
+.seg button.on { background: #fffdf8; color: var(--accent-dark); font-weight: 700; box-shadow: 0 1px 3px rgba(60, 44, 12, .12); }
+
+.flashcard {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; width: 100%; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  padding: 20px 16px 16px; margin-top: 2px; box-shadow: var(--shadow); cursor: pointer;
+  min-height: 380px; user-select: none;
+}
+.flashcard::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 7px; background: var(--accent); }
+.flashcard[data-part="1"]::before { background: #2c5d86; }
+.flashcard[data-part="2"]::before { background: #8a3a55; }
+.flashcard[data-part="3"]::before { background: #2e6e66; }
+.flashcard[data-part="4"]::before { background: #7a5f2a; }
+.flashcard[data-part="5"]::before { background: #6a4c93; }
+.flashcard:focus-visible { outline: 3px solid #c9b077; outline-offset: 2px; }
+.fc-inner { animation: flipy .2s ease; display: flex; flex-direction: column; flex: 1; }
+@keyframes flipy { 0% { transform: rotateY(-32deg); opacity: .25; } 100% { transform: rotateY(0); opacity: 1; } }
+.fc-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.seen { font-size: .68rem; padding: 3px 7px; border-radius: 8px; background: var(--green-soft); color: #0a7452; font-weight: 700; }
+.seen.rev { background: #fff1d8; color: #925700; }
+.fc-tag { font-size: .8rem; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.fc-scene { margin: 0; font-size: 1.12rem; line-height: 1.86; font-weight: 400; color: var(--ink); letter-spacing: -.1px; }
+.fc-short { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1.55; }
+.fc-tap { margin-top: auto; padding-top: 16px; text-align: center; font-size: .78rem; color: var(--muted); }
+.fc-answertag { display: inline-block; font-size: .76rem; font-weight: 700; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 8px; margin-bottom: 8px; align-self: flex-start; }
+.fc-title { margin: 0 0 4px; font-size: 1.4rem; line-height: 1.35; letter-spacing: -.4px; color: var(--ink); }
+.fc-when { align-self: flex-start; margin: 2px 0 2px; font-size: .82rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 3px 9px; }
+.fc-core { margin: 10px 0 0; font-size: .98rem; line-height: 1.78; color: var(--ink2); }
+.fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+.cardnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin-top: 12px; align-items: center; }
+.navbtn { font-family: inherit; font-size: .88rem; padding: 11px 8px; border-radius: 13px; border: 1px solid var(--line); background: #fffdf8; color: var(--ink2); cursor: pointer; box-shadow: 0 1px 2px rgba(60, 44, 12, .05); }
+.navbtn.mid { font-size: .8rem; padding: 11px 12px; }
+.navbtn:disabled { opacity: .4; }
+
+/* ---------- quiz ---------- */
+.quizbar { display: flex; align-items: center; gap: 8px; margin: 2px 1px 8px; }
+.qpos { font-size: .82rem; color: var(--muted); }
+.qpos b { font-size: 1rem; color: var(--accent); }
+.qscore { margin-left: auto; font-size: .82rem; color: var(--ink2); }
+.qscore b { font-weight: 700; }
+.qcard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px 14px 16px; box-shadow: var(--shadow); }
+.qhead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.qtype { font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: #2f3b4d; color: #fff; }
+.qlead { margin: 0 0 10px; font-size: 1.08rem; font-weight: 700; line-height: 1.55; letter-spacing: -.2px; }
+.qprompt {
+  background: #f8f4ea; border: 1px solid var(--line); border-left: 5px solid var(--gold);
+  border-radius: 14px; padding: 13px 14px; font-size: 1rem; line-height: 1.78; color: var(--ink); white-space: pre-wrap;
+}
+.opts { margin-top: 12px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  font-family: inherit; font-size: 1.12rem; font-weight: 700; line-height: 1.55; color: var(--ink);
+  background: #fffdf8; border: 2px solid var(--line); border-radius: 16px; padding: 13px 12px; margin-top: 9px;
+  cursor: pointer; transition: .14s; box-shadow: 0 2px 0 rgba(60, 44, 12, .04);
+}
+.opt .onum { flex: 0 0 30px; height: 30px; border-radius: 9px; background: #efe8d8; display: grid; place-items: center; font-size: .92rem; color: var(--ink2); margin-top: 1px; }
+.opt .otxt { flex: 1; }
+.opt .mark { color: var(--green); font-size: 1.1rem; }
+.opt:not(:disabled):active { transform: scale(.992); }
+.opt.correct { border-color: var(--green); background: var(--green-soft); }
+.opt.correct .onum { background: var(--green); color: #fff; }
+.opt.wrong { border-color: var(--red); background: var(--red-soft); }
+.opt.wrong .onum { background: var(--red); color: #fff; }
+.opt.dim { opacity: .55; }
+.opt:disabled { cursor: default; }
+
+.resbox { margin-top: 14px; border-radius: 16px; padding: 13px 13px 14px; border: 1px solid var(--line); background: #fbf8f0; }
+.resbox.ok { background: #f1fbf5; border-color: #bfe9d4; }
+.resbox.ng { background: #fff4f1; border-color: #f4c8bc; }
+.reshead { font-size: 1.04rem; font-weight: 700; line-height: 1.5; margin-bottom: 6px; }
+.reshead .ans-txt { display: inline; font-weight: 700; }
+.resbox.ng .reshead { color: #b3362a; }
+.resbox.ok .reshead { color: #0a7452; }
+.resbody { font-size: .95rem; line-height: 1.76; color: var(--ink2); }
+.resnote { margin-top: 9px; font-size: .8rem; color: var(--muted); }
+.nextbtn { width: 100%; margin-top: 12px; }
+.quizfoot { margin-top: 12px; }
+
+.summary { background: #fffdf8; border: 1px solid var(--line); border-radius: 22px; padding: 24px 16px; text-align: center; box-shadow: var(--shadow); }
+.sumtop { font-size: 40px; }
+.summary h2 { margin: 4px 0 4px; font-size: 1.15rem; }
+.sumbig { font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+.sumbig span { font-size: 1.2rem; color: var(--muted); font-weight: 400; }
+.sumpct { font-size: .88rem; color: var(--ink2); margin-top: 2px; }
+.summsg { font-size: .9rem; color: var(--muted); margin: 10px 0 14px; line-height: 1.7; }
+.sumbtns { display: grid; gap: 8px; }
+.wronglist { text-align: left; margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.wronglist h3 { margin: 0 0 8px; font-size: .95rem; }
+.witem { background: #faf6ec; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; margin-top: 7px; }
+.wq { font-size: .84rem; color: var(--ink2); line-height: 1.55; }
+.wq-p { color: var(--muted); }
+.wa { font-size: .82rem; color: #0a7452; margin-top: 3px; font-weight: 700; }
+
+/* ---------- reference (timeline · compare) ---------- */
+.subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; background: #e9e2d2; border-radius: 14px; margin: 2px 0 12px; }
+.subtabs button { border: 0; background: transparent; font-family: inherit; font-size: .86rem; padding: 10px 4px; border-radius: 10px; color: #5e5847; cursor: pointer; font-weight: 700; }
+.subtabs button.on { background: #fffdf8; color: var(--accent-dark); box-shadow: 0 1px 4px rgba(60, 44, 12, .12); }
+.tltip { font-size: .78rem; color: var(--muted); margin: 2px 2px 9px; line-height: 1.55; }
+.tlist { display: flex; flex-direction: column; gap: 0; }
+.titem { display: grid; grid-template-columns: 66px 1fr; gap: 8px; position: relative; padding-bottom: 9px; }
+.titem::before { content: ''; position: absolute; left: 71px; top: 20px; bottom: -4px; width: 2px; background: linear-gradient(180deg, var(--gold-line), rgba(226, 195, 122, .15)); }
+.titem:last-child::before { display: none; }
+.twhen { padding-top: 2px; }
+.tyear { display: block; font-size: .7rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 4px 4px; text-align: center; line-height: 1.35; }
+.tbody { background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px 10px; box-shadow: 0 1px 2px rgba(60, 44, 12, .04); }
+.ttitle { font-size: .95rem; font-weight: 700; line-height: 1.42; }
+.ttag { display: inline-block; font-size: .63rem; font-weight: 700; color: #7a5a12; background: var(--gold-soft); border-radius: 6px; padding: 1px 5px; margin-left: 4px; vertical-align: 2px; white-space: nowrap; }
+.tdesc { font-size: .84rem; color: var(--ink2); line-height: 1.62; margin-top: 3px; }
+
+.cchips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.cchip { border: 1px solid var(--line); background: #fffdf8; border-radius: 99px; padding: 7px 11px; font-family: inherit; font-size: .76rem; color: var(--ink2); cursor: pointer; }
+.cchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; box-shadow: 0 4px 10px rgba(31, 59, 99, .22); }
+.cmpcard { background: #fffdf8; border: 1px solid var(--line); border-radius: 20px; padding: 15px 13px 14px; box-shadow: var(--shadow-sm); }
+.cmpcard h2 { margin: 0; font-size: 1.08rem; letter-spacing: -.2px; }
+.cmpmeta { font-size: .72rem; color: var(--muted); margin-bottom: 4px; }
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 9px; border: 1px solid var(--line); border-radius: 12px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: .86rem; line-height: 1.6; }
+table.cmp.wide { min-width: 560px; font-size: .84rem; }
+table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 8px 9px; text-align: left; vertical-align: top; }
+table.cmp thead th { background: #eef2f8; color: #2c3f5e; font-weight: 700; white-space: nowrap; }
+table.cmp tbody th { background: #faf6ec; font-weight: 700; color: var(--ink2); white-space: nowrap; }
+.swipehint { font-size: .72rem; color: var(--muted); margin-top: 5px; text-align: right; }
+.note { margin-top: 10px; background: var(--gold-soft); border: 1px solid #ecd6a4; border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.65; color: #6a5017; }
+
+/* ---------- checklist ---------- */
+.chksum { margin: 2px 1px 6px; }
+.chktip { background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; font-size: .78rem; color: var(--ink2); line-height: 1.55; margin-bottom: 10px; }
+.chktip b { color: var(--gold); }
+.chkgroup { margin-top: 13px; }
+.chkhead { display: flex; align-items: baseline; gap: 6px; margin: 2px 2px 6px; flex-wrap: wrap; }
+.chkhead b { font-size: .95rem; letter-spacing: -.2px; }
+.chklec { font-size: .66rem; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); border-radius: 7px; padding: 1px 6px; white-space: nowrap; }
+.chkcnt { margin-left: auto; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chkitems { display: grid; grid-template-columns: 1fr; gap: 5px; }
+.chkitem {
+  display: flex; align-items: flex-start; gap: 9px; width: 100%; text-align: left;
+  font-family: inherit; font-size: .94rem; line-height: 1.5; color: var(--ink);
+  background: #fffdf8; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px;
+  cursor: pointer; transition: .12s; box-shadow: 0 1px 2px rgba(60, 44, 12, .03);
+}
+.chkitem:active { transform: scale(.995); }
+.chkbox { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 2px solid #cfc4ad; background: #fff; display: grid; place-items: center; font-size: .86rem; color: transparent; line-height: 1; }
+.chktxt { flex: 1; min-width: 0; }
+.chkstar { color: var(--gold); font-size: .78rem; margin-left: 3px; font-weight: 700; }
+.chkitem.on { background: var(--gold-soft); border-color: var(--gold-line); }
+.chkitem.on .chkbox { background: var(--gold); border-color: var(--gold); color: #fff; }
+.chkitem.on .chkbox::after { content: '✓'; }
+.chkitem.on .chktxt { color: #6a5017; font-weight: 700; }
+
+/* ---------- footer / toast ---------- */
+footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e; line-height: 1.7; }
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px); max-width: 88vw;
+  background: #23303f; color: #fff; font-size: .86rem; padding: 11px 16px; border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: .22s; z-index: 50; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 560px) {
+  .opt { font-size: 1.16rem; }
+  .fc-scene { font-size: 1.14rem; }
+  .hubs { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .subnav { grid-template-columns: repeat(4, 1fr); }
+  .chkitems { grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ============ 홈: 6권 허브 ============ -->
+  <section id="homeView">
+    <header class="top">
+      <div class="logo" aria-hidden="true">🃏</div>
+      <div class="ttl">
+        <h1>한능검 <em>올인원</em> 한국사</h1>
+        <p class="sub">6권 시대별 허브 · 핵심 카드 · 기출형 퀴즈 · 연표</p>
+      </div>
+    </header>
+    <div class="homeTip">📜 <b>①권 선사~고대</b>와 <b>②권 고려</b>가 열려 있어요. 권을 누르면 <b>핵심 카드 · 기출형 퀴즈 · 연표·비교 · 빈출 체크</b>가 한곳에!</div>
+    <div class="hubs" id="hubGrid" aria-label="시대별 권 목록"></div>
+    <footer>
+      최태성TV [심화별개념1] 한능검 심화 강별 노트·요약 기반 · 2026-12-25<br>
+      외운 카드 · 다시 볼래요 · 틀린 문제 · 빈출 체크는 이 기기에만 저장돼요.
+    </footer>
+  </section>
+
+  <!-- ============ 시대 내부 ============ -->
+  <section id="eraView" hidden>
+    <header class="chhead" id="eraHead"></header>
+    <div class="sticky">
+      <nav class="subnav" id="subNav" aria-label="시대 학습 메뉴">
+        <button data-mode="flash" type="button">🃏 핵심 카드 <span class="sn-cnt" data-cnt="flash">0</span></button>
+        <button data-mode="quiz" type="button">✏️ 기출형 퀴즈 <span class="sn-cnt" data-cnt="quiz">0</span></button>
+        <button data-mode="ref" type="button">📅 연표·비교 <span class="sn-cnt" data-cnt="ref">0</span></button>
+        <button data-mode="check" type="button">✅ 빈출 체크 <span class="sn-cnt" data-cnt="check">0</span></button>
+      </nav>
+    </div>
+    <div class="filters" id="filterBar" aria-label="학습 범위 필터"></div>
+    <main id="view"></main>
+    <footer>
+      한능검 심화 강별 노트·요약 기반 · 2026-12-25<br>
+      외운 카드 · 다시 볼래요 · 틀린 문제 · 빈출 체크는 이 기기에만 저장돼요.
+    </footer>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/eras.js"></script>
+<script src="data/e1.js"></script>
+<script src="data/e2.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ERAS = window.HQ_ERAS || [];
+  var ERADATA = window.HQ_DATA || {};
+  var KEY = 'historyquiz.v1';
+
+  // ---------- state ----------
+  var store = loadStore();
+  var ui = (store && store.ui) || {};
+  var screen = (ui.screen === 'era') ? 'era' : 'home';
+  var eraId = ui.eraId || 'e1';
+  var era = ERADATA[eraId] || ERADATA.e1 || null;
+  if (!era) { eraId = 'e1'; era = ERADATA.e1 || null; }
+  var mode = ui.mode || 'flash';
+  if (mode !== 'flash' && mode !== 'quiz' && mode !== 'ref' && mode !== 'check') mode = 'flash';
+  var filterFlash = ui.filterFlash || 'all';
+  var filterQuiz = ui.filterQuiz || 'all';
+  if (filterFlash !== 'all' && filterFlash !== 'star3' && filterFlash !== 'wrong') filterFlash = 'all';
+  if (filterQuiz !== 'all' && filterQuiz !== 'star3' && filterQuiz !== 'wrong') filterQuiz = 'all';
+  var refTab = ui.refTab || 'timeline';
+  if (refTab !== 'timeline' && refTab !== 'compare') refTab = 'timeline';
+  var compareId = ui.compareId || '';
+  var flash = { idx: 0, flipped: false, shuffled: null };
+  var quiz = null;
+  var toastTimer = null;
+
+  function loadStore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && typeof s === 'object') return s;
+    } catch (e) {}
+    return {};
+  }
+  function cs() {
+    if (!store.er) store.er = {};
+    if (!store.er[eraId]) store.er[eraId] = {};
+    var c = store.er[eraId];
+    if (!Array.isArray(c.learned)) c.learned = [];
+    if (!Array.isArray(c.review)) c.review = [];
+    if (!Array.isArray(c.wrong)) c.wrong = [];
+    if (!Array.isArray(c.checks)) c.checks = [];
+    return c;
+  }
+  function erStore(eid) {
+    var c = store.er && store.er[eid];
+    return {
+      learned: (c && Array.isArray(c.learned)) ? c.learned : [],
+      review: (c && Array.isArray(c.review)) ? c.review : [],
+      wrong: (c && Array.isArray(c.wrong)) ? c.wrong : [],
+      checks: (c && Array.isArray(c.checks)) ? c.checks : []
+    };
+  }
+  function saveStore() {
+    store.ui = {
+      screen: screen, eraId: eraId, mode: mode, filterFlash: filterFlash,
+      filterQuiz: filterQuiz, refTab: refTab, compareId: compareId
+    };
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function starStr(n) { n = Math.max(0, Math.min(3, n || 0)); return '★'.repeat(n) + '☆'.repeat(3 - n); }
+  function starClass(n) { return 'stars s' + Math.max(0, Math.min(3, n || 0)); }
+  function byNo(no) { for (var i = 0; i < era.topics.length; i++) if (era.topics[i].no === no) return era.topics[i]; return null; }
+  function chkTotal() {
+    var n = 0;
+    for (var g = 0; g < era.checklist.length; g++) n += era.checklist[g].items.length;
+    return n;
+  }
+  function chkDoneCount() {
+    var c = cs(), n = 0;
+    for (var g = 0; g < era.checklist.length; g++) {
+      for (var i = 0; i < era.checklist[g].items.length; i++) {
+        if (c.checks.indexOf((g + 1) + '-' + i) >= 0) n++;
+      }
+    }
+    return n;
+  }
+  function eraMeta(id) {
+    for (var i = 0; i < ERAS.length; i++) if (ERAS[i].id === id) return ERAS[i];
+    return null;
+  }
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  // ---------- home hub ----------
+  function renderHome() {
+    var grid = document.getElementById('hubGrid');
+    if (!grid) return;
+    grid.innerHTML = ERAS.map(function (ch) {
+      if (ch.ready) {
+        var data = ERADATA[ch.id];
+        var topics = (data && data.topics) ? data.topics.length : (ch.topics || 0);
+        var quizN = (data && data.quiz) ? data.quiz.length : (ch.quiz || 0);
+        var tlN = (data && data.timeline) ? data.timeline.length : (ch.timeline || 0);
+        var c = erStore(ch.id);
+        var learned = 0;
+        if (data && data.topics) {
+          for (var i = 0; i < data.topics.length; i++) if (c.learned.indexOf(data.topics[i].no) >= 0) learned++;
+        } else learned = c.learned.length;
+        var pct = topics ? Math.round(learned / topics * 100) : 0;
+        return '<button class="hub hub-on" data-era="' + ch.id + '" type="button">' +
+          '<span class="hub-top"><span class="hub-emoji">' + (ch.emoji || '📘') + '</span><span class="hub-no">' + esc(ch.label) + '</span></span>' +
+          '<span class="hub-name">' + esc(ch.name) + '</span>' +
+          '<span class="hub-range">' + esc(ch.range) + '</span>' +
+          '<span class="hub-desc">' + esc(ch.desc || '') + '</span>' +
+          '<span class="hub-badges">' +
+            '<span class="hbadge">🃏 카드 ' + topics + '</span>' +
+            '<span class="hbadge q">✏️ 퀴즈 ' + quizN + '</span>' +
+            '<span class="hbadge tl">📅 연표 ' + tlN + '</span>' +
+          '</span>' +
+          '<span class="hub-prog">' +
+            '<span class="progline"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '%</span></span>' +
+            '<span class="prog"><i style="width:' + pct + '%"></i></span>' +
+          '</span>' +
+          '<span class="hub-go">' + ((learned > 0 || c.wrong.length > 0) ? '이어서 공부하기 →' : '공부 시작하기 →') + '</span>' +
+        '</button>';
+      }
+      return '<button class="hub hub-lock" data-era="' + ch.id + '" type="button">' +
+        '<span class="hub-top"><span class="hub-emoji">' + (ch.emoji || '📘') + '</span><span class="hub-no">' + esc(ch.label) + '</span><span class="hub-locktag">준비 중</span></span>' +
+        '<span class="hub-name">' + esc(ch.name) + '</span>' +
+        '<span class="hub-range">' + esc(ch.range) + '</span>' +
+        '<span class="hub-desc">' + esc(ch.desc || '') + '</span>' +
+        '<span class="hub-soon">곧 열려요 ✨</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  // ---------- era head / sub nav ----------
+  function renderEraHead() {
+    var el = document.getElementById('eraHead');
+    if (!el) return;
+    if (!era) { el.innerHTML = ''; return; }
+    var meta = eraMeta(eraId) || {};
+    var c = cs();
+    var topics = era.topics.length;
+    var learned = 0;
+    for (var i = 0; i < era.topics.length; i++) if (c.learned.indexOf(era.topics[i].no) >= 0) learned++;
+    var pct = topics ? Math.round(learned / topics * 100) : 0;
+    el.innerHTML =
+      '<div class="chrow">' +
+        '<button class="backbtn" id="backHome" type="button">← 시대 목록</button>' +
+        '<span class="ch-no">' + esc(meta.label || '') + ' · ' + esc(era.range || meta.range || '') + '</span>' +
+      '</div>' +
+      '<h1 class="chtitle"><span class="ce" aria-hidden="true">' + (meta.emoji || era.emoji || '📘') + '</span>' + esc(era.name || '') + '</h1>' +
+      '<div class="chmeta">🃏 카드 ' + topics + ' · ✏️ 퀴즈 ' + era.quiz.length + ' · 📅 연표 ' + era.timeline.length + ' · ⚖️ 비교표 ' + era.compare.length + ' · ✅ 체크 ' + chkTotal() + '</div>' +
+      '<div class="progline chprog"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '% · 오답노트 ' + c.wrong.length + '</span></div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>';
+  }
+  function renderSubNav() {
+    var btns = document.querySelectorAll('#subNav button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-mode') === mode);
+    var cnt = {
+      flash: era ? era.topics.length : 0,
+      quiz: era ? era.quiz.length : 0,
+      ref: era ? (era.timeline.length + era.compare.length) : 0,
+      check: era ? chkTotal() : 0
+    };
+    var els = document.querySelectorAll('#subNav [data-cnt]');
+    for (var k = 0; k < els.length; k++) {
+      var key = els[k].getAttribute('data-cnt');
+      if (cnt[key] != null) els[k].textContent = cnt[key];
+    }
+  }
+
+  // ---------- filters ----------
+  function flashWrongDeck() {
+    var c = cs();
+    var wrongTopics = {};
+    era.quiz.forEach(function (q) { if (c.wrong.indexOf(q.id) >= 0) wrongTopics[q.topicNo] = true; });
+    return era.topics.filter(function (t) { return c.review.indexOf(t.no) >= 0 || !!wrongTopics[t.no]; });
+  }
+  function flashDeck() {
+    var base;
+    if (filterFlash === 'star3') base = era.topics.filter(function (t) { return t.stars === 3; });
+    else if (filterFlash === 'wrong') base = flashWrongDeck();
+    else base = era.topics.slice();
+    if (flash.shuffled && filterFlash !== 'wrong') {
+      var map = {};
+      base.forEach(function (t) { map[t.no] = t; });
+      var out = [];
+      flash.shuffled.forEach(function (no) { if (map[no]) { out.push(map[no]); delete map[no]; } });
+      base.forEach(function (t) { if (map[t.no]) out.push(t); });
+      return out;
+    }
+    return base;
+  }
+  function quizPool(flt) {
+    var c = cs();
+    if (flt === 'star3') return era.quiz.filter(function (q) { return q.stars === 3; });
+    if (flt === 'wrong') return era.quiz.filter(function (q) { return c.wrong.indexOf(q.id) >= 0; });
+    return era.quiz.slice();
+  }
+  function renderFilterBar() {
+    var el = document.getElementById('filterBar');
+    if (!el) return;
+    if (mode !== 'flash' && mode !== 'quiz') { el.style.display = 'none'; el.innerHTML = ''; return; }
+    el.style.display = '';
+    var c = cs();
+    var chips;
+    if (mode === 'flash') {
+      var all = era.topics;
+      var n3 = all.filter(function (t) { return t.stars === 3; }).length;
+      var nw = flashWrongDeck().length;
+      chips = [
+        ['all', '전체', '(' + all.length + ')', filterFlash],
+        ['star3', '★ 핵심', '(' + n3 + ')', filterFlash],
+        ['wrong', '헷갈림', '(' + nw + ')', filterFlash]
+      ];
+    } else {
+      var nq = era.quiz.length;
+      var q3 = era.quiz.filter(function (q) { return q.stars === 3; }).length;
+      chips = [
+        ['all', '전체', '(' + nq + ')', filterQuiz],
+        ['star3', '★ 핵심', '(' + q3 + ')', filterQuiz],
+        ['wrong', '헷갈림', '(오답노트 ' + c.wrong.length + ')', filterQuiz]
+      ];
+    }
+    el.innerHTML = chips.map(function (ch) {
+      return '<button class="fchip' + (ch[3] === ch[0] ? ' on' : '') + '" data-filter="' + ch[0] + '" type="button">' + ch[1] + ' <span class="cnt">' + ch[2] + '</span></button>';
+    }).join('');
+  }
+
+  // ---------- flashcard ----------
+  function fcTopHtml(t, c) {
+    var learned = c.learned.indexOf(t.no) >= 0;
+    var review = c.review.indexOf(t.no) >= 0;
+    return '<div class="fc-top">' +
+      '<span class="pill p' + t.part_no + '">' + esc(t.part) + '</span>' +
+      '<span class="lecpill">' + esc(t.lec) + '</span>' +
+      '<span class="' + starClass(t.stars) + '">' + starStr(t.stars) + '</span>' +
+      '<span class="partname">NO.' + t.no + '</span>' +
+      (learned ? '<span class="seen">✅ 외움</span>' : '') +
+      (review ? '<span class="seen rev">🔁 복습</span>' : '') +
+      '</div>';
+  }
+  function frontHtml(t, c) {
+    return fcTopHtml(t, c) +
+      '<div class="fc-tag">❓ 이 시대·사건·인물은?</div>' +
+      '<p class="fc-scene">' + esc(t.hint) + '</p>' +
+      '<div class="fc-tap">👆 카드를 탭하면 정답이 보여요</div>';
+  }
+  function backHtml(t, c) {
+    return fcTopHtml(t, c) +
+      '<div class="fc-answertag">정답</div>' +
+      '<h2 class="fc-title">' + esc(t.title) + '</h2>' +
+      '<span class="fc-when">시기 · ' + esc(t.when) + '</span>' +
+      '<p class="fc-core">' + esc(t.core) + '</p>' +
+      '<div class="kwchips">' + t.keywords.map(function (k) { return '<span class="kw">' + esc(k) + '</span>'; }).join('') + '</div>' +
+      '<div class="trap"><b>⚠️ 오답 함정</b>' + esc(t.trap) + '</div>' +
+      '<div class="fc-actions">' +
+        '<button class="btn yes" data-mark="learned" type="button">외웠어요 ✅</button>' +
+        '<button class="btn again" data-mark="review" type="button">다시 볼래요 🔁</button>' +
+      '</div>' +
+      '<div class="fc-tap">카드를 다시 탭하면 앞면으로</div>';
+  }
+  function emptyHtml(emoji, title, body, btnLabel) {
+    return '<div class="empty"><div class="empty-emoji">' + emoji + '</div><h3>' + title + '</h3><p>' + body + '</p>' +
+      (btnLabel ? '<button class="btn primary" data-empty-all="1" type="button">' + btnLabel + '</button>' : '') + '</div>';
+  }
+  function renderFlash(view) {
+    var deck = flashDeck();
+    if (flash.idx >= deck.length) flash.idx = Math.max(0, deck.length - 1);
+    if (flash.idx < 0) flash.idx = 0;
+    if (!deck.length) {
+      view.innerHTML = emptyHtml('🫧', '아직 헷갈린 카드가 없어요', '카드에서 <b>다시 볼래요 🔁</b>를 누르거나<br>퀴즈에서 틀리면 여기에 모여요.', '전체 카드 보기');
+      return;
+    }
+    var t = deck[flash.idx];
+    var c = cs();
+    var learnedInDeck = deck.filter(function (x) { return c.learned.indexOf(x.no) >= 0; }).length;
+    var reviewInDeck = deck.filter(function (x) { return c.review.indexOf(x.no) >= 0; }).length;
+    var pct = Math.round(learnedInDeck / deck.length * 100);
+    view.innerHTML =
+      '<div class="deckbar">' +
+        '<div class="deckpos">카드 <b>' + (flash.idx + 1) + '</b> / ' + deck.length + '</div>' +
+        '<button class="mini" id="shuffleDeck" type="button">' + (flash.shuffled && filterFlash !== 'wrong' ? '↩️ 순서대로' : '🔀 순서 섞기') + '</button>' +
+      '</div>' +
+      '<div class="progline"><span>외운 카드 <b>' + learnedInDeck + '</b> / ' + deck.length + '</span><span>다시 볼래요 ' + reviewInDeck + '</span></div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="flashcard" id="flashcard" role="button" tabindex="0" data-flipped="' + (flash.flipped ? '1' : '0') + '" data-part="' + t.part_no + '" data-topic="' + t.no + '" aria-label="카드를 눌러 ' + (flash.flipped ? '앞면' : '정답') + ' 보기">' +
+        '<div class="fc-inner">' + (flash.flipped ? backHtml(t, c) : frontHtml(t, c)) + '</div>' +
+      '</div>' +
+      '<div class="cardnav">' +
+        '<button class="navbtn" id="prevCard" type="button"' + (flash.idx === 0 ? ' disabled' : '') + '>← 이전</button>' +
+        '<span class="partname">' + esc(t.lec) + ' · ' + deck.length + '장</span>' +
+        '<button class="navbtn" id="nextCard" type="button"' + (flash.idx === deck.length - 1 ? ' disabled' : '') + '>다음 →</button>' +
+      '</div>';
+
+    var card = document.getElementById('flashcard');
+    function flip() { flash.flipped = !flash.flipped; render(); }
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('[data-mark]')) return;
+      flip();
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
+    var marks = card.querySelectorAll('[data-mark]');
+    for (var i = 0; i < marks.length; i++) {
+      marks[i].addEventListener('click', function (e) {
+        e.stopPropagation();
+        markCard(this.getAttribute('data-mark'));
+      });
+    }
+    var prev = document.getElementById('prevCard');
+    var next = document.getElementById('nextCard');
+    if (prev) prev.addEventListener('click', function () { if (flash.idx > 0) { flash.idx--; flash.flipped = false; render(); } });
+    if (next) next.addEventListener('click', function () { if (flash.idx < flashDeck().length - 1) { flash.idx++; flash.flipped = false; render(); } });
+    var sh = document.getElementById('shuffleDeck');
+    if (sh) sh.addEventListener('click', function () {
+      if (flash.shuffled && filterFlash !== 'wrong') { flash.shuffled = null; }
+      else {
+        var ids = flashDeck().map(function (x) { return x.no; });
+        for (var k = ids.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var tmp = ids[k]; ids[k] = ids[j]; ids[j] = tmp; }
+        flash.shuffled = ids;
+      }
+      flash.idx = 0; flash.flipped = false; render();
+    });
+  }
+  function markCard(kind) {
+    var deck = flashDeck();
+    var t = deck[flash.idx];
+    if (!t) return;
+    var c = cs();
+    if (kind === 'learned') {
+      if (c.learned.indexOf(t.no) < 0) c.learned.push(t.no);
+      c.review = c.review.filter(function (x) { return x !== t.no; });
+      toast('외웠어요! ✅ 다음 카드로 넘어가요');
+    } else {
+      if (c.review.indexOf(t.no) < 0) c.review.push(t.no);
+      c.learned = c.learned.filter(function (x) { return x !== t.no; });
+      toast('다시 볼래요 🔁 로 담았어요');
+    }
+    saveStore();
+    var nd = flashDeck();
+    flash.flipped = false;
+    if (!nd.length) { flash.idx = 0; render(); return; }
+    var pos = -1;
+    for (var i = 0; i < nd.length; i++) if (nd[i].no === t.no) { pos = i; break; }
+    if (pos >= 0) flash.idx = Math.min(pos + 1, nd.length - 1);
+    else flash.idx = Math.min(flash.idx, nd.length - 1);
+    render();
+  }
+
+  // ---------- quiz ----------
+  function startQuiz(flt) {
+    var pool = quizPool(flt);
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    quiz = { order: pool, idx: 0, answered: false, selected: null, correct: 0, wrong: 0, done: false, sessionWrong: [], note: '', flt: flt };
+  }
+  function currentQ() { return quiz && quiz.order && quiz.order.length ? quiz.order[quiz.idx] : null; }
+  function optionHtml(q, i) {
+    var cls = 'opt';
+    if (quiz.answered) {
+      if (i === q.answer) cls += ' correct';
+      else if (i === quiz.selected) cls += ' wrong';
+      else cls += ' dim';
+    }
+    var mark = (quiz.answered && i === q.answer) ? '<span class="mark">✔</span>' : '';
+    return '<button class="' + cls + '" data-opt="' + i + '" type="button"' + (quiz.answered ? ' disabled' : '') + '>' +
+      '<span class="onum">' + '①②③④'[i] + '</span><span class="otxt">' + esc(q.options[i]) + '</span>' + mark + '</button>';
+  }
+  function resultHtml(q) {
+    var ok = quiz.selected === q.answer;
+    var t = byNo(q.topicNo);
+    var kw = '';
+    if (t) kw = '<div class="kwchips">' + t.keywords.map(function (k) { return '<span class="kw">' + esc(k) + '</span>'; }).join('') + '</div>';
+    var trapTxt = q.trap || (t ? t.trap : '');
+    return '<div class="resbox ' + (ok ? 'ok' : 'ng') + '" id="resbox" data-result="' + (ok ? 'ok' : 'ng') + '">' +
+      '<div class="reshead">' + (ok ? '✅ 정답이에요!' : '❌ 아쉬워요! 정답은 ' + '①②③④'[q.answer] + ' <span class="ans-txt">' + esc(q.options[q.answer]) + '</span>') + '</div>' +
+      '<div class="resbody">' + esc(q.explain) + '</div>' +
+      kw +
+      (trapTxt ? '<div class="trap"><b>⚠️ 오답 함정</b>' + esc(trapTxt) + '</div>' : '') +
+      (quiz.note ? '<div class="resnote">' + esc(quiz.note) + '</div>' : '') +
+      '<button class="btn primary nextbtn" id="nextQ" type="button">' + (quiz.idx === quiz.order.length - 1 ? '결과 보기 🏁' : '다음 문제 →') + '</button>' +
+      '</div>';
+  }
+  function renderQuiz(view) {
+    var c = cs();
+    if (!quiz) startQuiz(filterQuiz);
+    if (quiz && !quiz.order.length) {
+      view.innerHTML = emptyHtml('📝', '오답노트가 비어 있어요', '퀴즈에서 <b>틀린 문제</b>가 생기면<br>여기에 자동으로 모여요.', '전체 문제 보기');
+      return;
+    }
+    if (quiz.done) { renderQuizSummary(view); return; }
+    var q = currentQ();
+    var t = byNo(q.topicNo);
+    var pct = Math.round((quiz.idx + (quiz.answered ? 1 : 0)) / quiz.order.length * 100);
+    view.innerHTML =
+      '<div class="quizbar">' +
+        '<div class="qpos">문제 <b>' + (quiz.idx + 1) + '</b> / ' + quiz.order.length + '</div>' +
+        '<div class="qscore">✅ <b>' + quiz.correct + '</b> · ❌ <b>' + quiz.wrong + '</b></div>' +
+        '<button class="mini" id="restartQuiz" type="button">🔄 처음부터</button>' +
+      '</div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="qcard">' +
+        '<div class="qhead">' +
+          '<span class="qtype">' + esc(q.typeLabel) + '</span>' +
+          (t ? '<span class="pill p' + t.part_no + '">' + esc(t.part) + '</span><span class="lecpill">' + esc(t.lec) + '</span>' : '') +
+          '<span class="' + starClass(q.stars) + '">' + starStr(q.stars) + '</span>' +
+        '</div>' +
+        '<h2 class="qlead">' + esc(q.lead) + '</h2>' +
+        (q.prompt ? '<div class="qprompt">' + esc(q.prompt) + '</div>' : '') +
+        '<div class="opts" id="opts">' + q.options.map(function (o, i) { return optionHtml(q, i); }).join('') + '</div>' +
+        '<div id="result">' + (quiz.answered ? resultHtml(q) : '') + '</div>' +
+      '</div>' +
+      '<div class="quizfoot">' +
+        '<button class="btn retry" id="retryWrong" type="button"' + (c.wrong.length ? '' : ' disabled') + '>🔁 틀린 것만 다시 풀기 (' + c.wrong.length + '문제)</button>' +
+      '</div>';
+
+    var opts = view.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].addEventListener('click', function () { answerQuiz(parseInt(this.getAttribute('data-opt'), 10)); });
+    }
+    var nextBtn = document.getElementById('nextQ');
+    if (nextBtn) nextBtn.addEventListener('click', nextQuiz);
+    var restart = document.getElementById('restartQuiz');
+    if (restart) restart.addEventListener('click', function () { startQuiz(filterQuiz); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    var retry = document.getElementById('retryWrong');
+    if (retry) retry.addEventListener('click', retryWrong);
+    if (quiz.answered) {
+      setTimeout(function () {
+        var qc = document.querySelector('.qcard');
+        if (!qc) return;
+        var st = document.querySelector('.sticky');
+        var off = (st ? st.getBoundingClientRect().height : 100) + 10;
+        var top = qc.getBoundingClientRect().top + (window.scrollY || 0) - off;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }, 40);
+    }
+  }
+  function answerQuiz(i) {
+    if (!quiz || quiz.answered) return;
+    var q = currentQ();
+    if (!q) return;
+    var c = cs();
+    quiz.answered = true;
+    quiz.selected = i;
+    if (i === q.answer) {
+      quiz.correct++;
+      if (c.wrong.indexOf(q.id) >= 0) {
+        c.wrong = c.wrong.filter(function (x) { return x !== q.id; });
+        quiz.note = '오답노트에서 지웠어요 🧹';
+      } else {
+        quiz.note = '';
+      }
+    } else {
+      quiz.wrong++;
+      if (c.wrong.indexOf(q.id) < 0) c.wrong.push(q.id);
+      if (quiz.sessionWrong.indexOf(q.id) < 0) quiz.sessionWrong.push(q.id);
+      quiz.note = '헷갈림(오답노트)에 자동 저장했어요.';
+    }
+    saveStore();
+    render();
+  }
+  function nextQuiz() {
+    if (!quiz) return;
+    if (quiz.idx >= quiz.order.length - 1) {
+      quiz.done = true;
+    } else {
+      quiz.idx++;
+      quiz.answered = false;
+      quiz.selected = null;
+      quiz.note = '';
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function retryWrong() {
+    filterQuiz = 'wrong';
+    startQuiz('wrong');
+    saveStore();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function renderQuizSummary(view) {
+    var c = cs();
+    var total = quiz.order.length;
+    var pct = total ? Math.round(quiz.correct / total * 100) : 0;
+    var wrongList = quiz.order.filter(function (q) { return quiz.sessionWrong.indexOf(q.id) >= 0; });
+    view.innerHTML =
+      '<div class="summary" id="quizSummary">' +
+        '<div class="sumtop">🏁</div>' +
+        '<h2>' + (quiz.flt === 'wrong' ? '오답노트 다시 풀기 결과' : '퀴즈 결과') + '</h2>' +
+        '<div class="sumbig">' + quiz.correct + '<span> / ' + total + '</span></div>' +
+        '<div class="sumpct">정답률 ' + pct + '%</div>' +
+        '<p class="summsg">' + (quiz.wrong ? '틀린 ' + quiz.wrong + '문제는 헷갈림(오답노트)에 담겨 있어요.' : '전부 맞혔어요! 완벽해요 🎉') + '</p>' +
+        '<div class="sumbtns">' +
+          '<button class="btn primary" id="retryWrong2" type="button"' + (c.wrong.length ? '' : ' disabled') + '>🔁 틀린 것만 다시 풀기 (' + c.wrong.length + '문제)</button>' +
+          '<button class="btn" id="restartQuiz2" type="button">🔄 처음부터 다시 풀기</button>' +
+        '</div>' +
+        (wrongList.length ? '<div class="wronglist"><h3>이번에 틀린 문제 ' + wrongList.length + '</h3>' + wrongList.map(function (q) {
+          var p = q.prompt ? ' <span class="wq-p">' + esc(q.prompt.length > 70 ? q.prompt.slice(0, 70) + '…' : q.prompt) + '</span>' : '';
+          return '<div class="witem"><div class="wq">' + esc(q.lead) + p + '</div><div class="wa">정답: ' + esc(q.options[q.answer]) + '</div></div>';
+        }).join('') + '</div>' : '') +
+      '</div>';
+    var rw = document.getElementById('retryWrong2');
+    if (rw) rw.addEventListener('click', retryWrong);
+    var rs = document.getElementById('restartQuiz2');
+    if (rs) rs.addEventListener('click', function () { startQuiz(filterQuiz); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  // ---------- reference: timeline / compare ----------
+  function renderRef(view) {
+    view.innerHTML =
+      '<div class="subtabs" id="refTabs" role="tablist">' +
+        '<button data-reftab="timeline" class="' + (refTab === 'timeline' ? 'on' : '') + '" type="button">📅 연표 ' + era.timeline.length + '</button>' +
+        '<button data-reftab="compare" class="' + (refTab === 'compare' ? 'on' : '') + '" type="button">⚖️ 비교표 ' + era.compare.length + '</button>' +
+      '</div>' +
+      '<div id="refBody"></div>';
+    var tabs = view.querySelectorAll('#refTabs button');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () {
+        refTab = this.getAttribute('data-reftab'); saveStore(); render();
+      });
+    }
+    if (refTab === 'timeline') renderTimeline(); else renderCompare();
+  }
+  function renderTimeline() {
+    var el = document.getElementById('refBody');
+    if (!el) return;
+    el.innerHTML =
+      '<div class="tltip">🕰 시기 순으로 한눈에 — <b>' + esc(era.name) + '</b> ' + esc(era.range) + ' 핵심 연표 ' + era.timeline.length + '개</div>' +
+      '<div class="tlist" id="tlList">' +
+        era.timeline.map(function (t) {
+          return '<div class="titem">' +
+            '<div class="twhen"><span class="tyear">' + esc(t.when) + '</span></div>' +
+            '<div class="tbody"><div class="ttitle">' + esc(t.title) + '<span class="ttag">' + esc(t.tag) + '</span></div>' +
+            '<div class="tdesc">' + esc(t.desc) + '</div></div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+  }
+  function cmpTableHtml(c) {
+    var wide = c.cols.length >= 5;
+    var head = '<tr>' + c.cols.map(function (h) { return '<th scope="col">' + esc(h || '구분') + '</th>'; }).join('') + '</tr>';
+    var body = c.rows.map(function (r, ri) {
+      return '<tr>' + r.map(function (cell, ci) {
+        return ci === 0 ? '<th scope="row">' + esc(cell) + '</th>' : '<td>' + esc(cell) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var idx = -1;
+    for (var i = 0; i < era.compare.length; i++) if (era.compare[i].id === c.id) idx = i;
+    return '<div class="cmpcard" id="cmpCard" data-cid="' + c.id + '">' +
+      '<h2>' + esc(c.title) + '</h2>' +
+      '<div class="cmpmeta">비교표 ' + (idx + 1) + ' / ' + era.compare.length + '</div>' +
+      '<div class="tablewrap"><table class="cmp' + (wide ? ' wide' : '') + '"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+      (wide ? '<div class="swipehint">← 표를 좌우로 밀어서 전체를 볼 수 있어요 →</div>' : '') +
+      (c.note ? '<div class="note">💡 ' + esc(c.note) + '</div>' : '') +
+      '</div>';
+  }
+  function renderCompare() {
+    var el = document.getElementById('refBody');
+    if (!el) return;
+    var cur = null;
+    for (var i = 0; i < era.compare.length; i++) if (era.compare[i].id === compareId) cur = era.compare[i];
+    if (!cur) { cur = era.compare[0]; compareId = cur.id; }
+    el.innerHTML =
+      '<div class="cchips" id="cmpChips">' +
+        era.compare.map(function (c) { return '<button class="cchip' + (c.id === cur.id ? ' on' : '') + '" data-cid="' + c.id + '" type="button">' + esc(c.title) + '</button>'; }).join('') +
+      '</div>' + cmpTableHtml(cur);
+    var chips = el.querySelectorAll('.cchip');
+    for (var k = 0; k < chips.length; k++) {
+      chips[k].addEventListener('click', function () { compareId = this.getAttribute('data-cid'); saveStore(); render(); });
+    }
+  }
+
+  // ---------- checklist ----------
+  function renderCheck(view) {
+    var c = cs();
+    var total = chkTotal();
+    var done = chkDoneCount();
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var groups = era.checklist.map(function (g, gi) {
+      var gd = 0;
+      var items = g.items.map(function (it, ii) {
+        var id = (gi + 1) + '-' + ii;
+        var on = c.checks.indexOf(id) >= 0;
+        if (on) gd++;
+        return '<button class="chkitem' + (on ? ' on' : '') + '" data-ck="' + id + '" type="button" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="chkbox" aria-hidden="true"></span>' +
+          '<span class="chktxt">' + esc(it.text) + (it.star ? '<span class="chkstar">★</span>' : '') + '</span>' +
+          '</button>';
+      }).join('');
+      return '<div class="chkgroup" data-g="' + (gi + 1) + '">' +
+        '<div class="chkhead"><b>' + esc(g.group) + '</b><span class="chklec">' + esc(g.lec) + '</span><span class="chkcnt">' + gd + '/' + g.items.length + '</span></div>' +
+        '<div class="chkitems">' + items + '</div>' +
+      '</div>';
+    }).join('');
+    view.innerHTML =
+      '<div class="chktip">✅ <b>★ 표시 핵심 키워드</b>부터 입으로 말하면서 체크! 체크 상태는 이 기기에 저장돼요.</div>' +
+      '<div class="chksum">' +
+        '<div class="progline"><span>외운 키워드 <b id="chkDone">' + done + '</b> / ' + total + '</span><span id="chkPct">' + pct + '%</span></div>' +
+        '<div class="prog"><i id="chkBar" style="width:' + pct + '%"></i></div>' +
+      '</div>' +
+      '<div id="chkGroups">' + groups + '</div>';
+  }
+  function toggleCheck(id) {
+    var c = cs();
+    var i = c.checks.indexOf(id);
+    if (i >= 0) c.checks.splice(i, 1); else c.checks.push(id);
+    saveStore();
+    var btn = document.querySelector('.chkitem[data-ck="' + id + '"]');
+    if (btn) {
+      var on = c.checks.indexOf(id) >= 0;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    syncCheckCounts();
+  }
+  function syncCheckCounts() {
+    var c = cs();
+    var total = 0, done = 0;
+    for (var g = 0; g < era.checklist.length; g++) {
+      var gd = 0, gn = era.checklist[g].items.length;
+      for (var i = 0; i < gn; i++) if (c.checks.indexOf((g + 1) + '-' + i) >= 0) gd++;
+      done += gd; total += gn;
+      var cnt = document.querySelector('.chkgroup[data-g="' + (g + 1) + '"] .chkcnt');
+      if (cnt) cnt.textContent = gd + '/' + gn;
+    }
+    var dEl = document.getElementById('chkDone'); if (dEl) dEl.textContent = done;
+    var pEl = document.getElementById('chkPct'); if (pEl) pEl.textContent = (total ? Math.round(done / total * 100) : 0) + '%';
+    var bEl = document.getElementById('chkBar'); if (bEl) bEl.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  }
+
+  // ---------- top-level render ----------
+  function render() {
+    var home = document.getElementById('homeView');
+    var eraV = document.getElementById('eraView');
+    if (screen === 'home') {
+      home.hidden = false; eraV.hidden = true;
+      renderHome();
+      return;
+    }
+    home.hidden = true; eraV.hidden = false;
+    if (!era) {
+      document.getElementById('view').innerHTML = emptyHtml('😢', '데이터를 불러오지 못했어요', '인터넷 연결을 확인하고 다시 열어 주세요.', null);
+      return;
+    }
+    renderEraHead();
+    renderSubNav();
+    renderFilterBar();
+    var view = document.getElementById('view');
+    if (mode === 'flash') renderFlash(view);
+    else if (mode === 'quiz') renderQuiz(view);
+    else if (mode === 'ref') renderRef(view);
+    else renderCheck(view);
+  }
+
+  // ---------- navigation ----------
+  function loadEraScript(id, cb) {
+    var sc = document.createElement('script');
+    sc.src = 'data/' + id + '.js';
+    sc.onload = function () { cb(); };
+    sc.onerror = function () { toast('시대 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); };
+    document.body.appendChild(sc);
+  }
+  function openEra(ch) {
+    if (!ch.ready) { toast(ch.label + ' ' + ch.name + '는 아직 준비 중이에요 😊 ' + '①권 선사~고대부터 차근차근!'); return; }
+    if (!ERADATA[ch.id]) {
+      toast(ch.label + ' ' + ch.name + ' 불러오는 중…');
+      loadEraScript(ch.file, function () {
+        if (!ERADATA[ch.id]) { toast('시대 데이터를 불러오지 못했어요.'); return; }
+        enterEra(ch);
+      });
+      return;
+    }
+    enterEra(ch);
+  }
+  function enterEra(ch) {
+    var same = (ch.id === eraId && screen === 'era');
+    eraId = ch.id;
+    era = ERADATA[ch.id];
+    screen = 'era';
+    if (!same) {
+      flash = { idx: 0, flipped: false, shuffled: null };
+      quiz = null;
+      refTab = 'timeline';
+      compareId = (era.compare && era.compare[0]) ? era.compare[0].id : '';
+    }
+    saveStore();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function goHome() {
+    screen = 'home';
+    saveStore();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- global events ----------
+  document.addEventListener('click', function (e) {
+    var hub = e.target.closest('.hub');
+    if (hub) {
+      var id = hub.getAttribute('data-era');
+      var ch = eraMeta(id);
+      if (ch) openEra(ch);
+      return;
+    }
+    var back = e.target.closest('#backHome');
+    if (back) { goHome(); return; }
+    var sBtn = e.target.closest('#subNav button');
+    if (sBtn) {
+      var m = sBtn.getAttribute('data-mode');
+      if (m === mode) return;
+      mode = m;
+      if (mode === 'quiz') startQuiz(filterQuiz);
+      saveStore();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var fBtn = e.target.closest('.fchip');
+    if (fBtn) {
+      var f = fBtn.getAttribute('data-filter');
+      if (mode === 'flash') {
+        filterFlash = f; flash.idx = 0; flash.flipped = false; flash.shuffled = null;
+      } else if (mode === 'quiz') {
+        filterQuiz = f; startQuiz(f);
+      } else return;
+      saveStore(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var allBtn = e.target.closest('[data-empty-all]');
+    if (allBtn) {
+      if (mode === 'flash') { filterFlash = 'all'; flash.idx = 0; flash.flipped = false; flash.shuffled = null; }
+      else if (mode === 'quiz') { filterQuiz = 'all'; startQuiz('all'); }
+      saveStore(); render();
+      return;
+    }
+    var ck = e.target.closest('.chkitem');
+    if (ck) { toggleCheck(ck.getAttribute('data-ck')); return; }
+  });
+
+  // ---------- boot ----------
+  if (screen === 'era' && !era) screen = 'home';
+  if (screen === 'era') {
+    if (compareId === '' && era && era.compare && era.compare[0]) compareId = era.compare[0].id;
+    if (mode === 'quiz' && !quiz) startQuiz(filterQuiz);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
