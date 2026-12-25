@@ -896,6 +896,34 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
     else renderRef(view);
   }
 
+  // ---------- chapter switching (2~8단원 확장용) ----------
+  function updateSubTitle() {
+    var el = document.getElementById('subTitle');
+    if (el && chapter) el.textContent = chapter.label + ' · ' + chapter.topics.length + '토픽 · ' + chapter.quiz.length + '문제';
+  }
+  function switchChapter(ch) {
+    chId = ch.id;
+    chapter = CHDATA[ch.id];
+    filterFlash = 'all';
+    filterQuiz = 'all';
+    flash = { idx: 0, flipped: false, shuffled: null, anim: false };
+    quiz = null;
+    revealed = {};
+    refTab = 'compare';
+    compareId = (chapter.compare && chapter.compare[0]) ? chapter.compare[0].id : '';
+    updateSubTitle();
+    saveStore();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function loadChapterScript(id, cb) {
+    var sc = document.createElement('script');
+    sc.src = 'data/' + id + '.js';
+    sc.onload = function () { cb(); };
+    sc.onerror = function () { toast('단원 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); };
+    document.body.appendChild(sc);
+  }
+
   // ---------- global events ----------
   document.addEventListener('click', function (e) {
     var chBtn = e.target.closest('.chap');
@@ -906,7 +934,12 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
       if (!ch) return;
       if (ch.id === chId) return;
       if (!ch.ready) { toast(ch.label + '은 아직 준비 중이에요 😊 1단원부터 차근차근!'); return; }
-      toast(ch.label + ' 준비 중이에요');
+      if (CHDATA[ch.id]) { switchChapter(ch); return; }
+      toast(ch.label + ' 불러오는 중…');
+      loadChapterScript(ch.id, function () {
+        if (!CHDATA[ch.id]) { toast('단원 데이터를 불러오지 못했어요.'); return; }
+        switchChapter(ch);
+      });
       return;
     }
     var mBtn = e.target.closest('#modeTabs button');
@@ -942,6 +975,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab
   });
 
   // ---------- boot ----------
+  updateSubTitle();
   render();
 })();
 </script>
