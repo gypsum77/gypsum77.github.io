@@ -35,10 +35,14 @@
   "label": "③권",
   "name": "조선 전기",
   "range": "16~21강",
-  "ready": false,
+  "ready": true,
   "file": "e3",
   "emoji": "👑",
-  "desc": "조선 건국 → 태종·세종·성종의 조선 전기"
+  "desc": "조선 건국 → 태종·세종·성종 → 사화·붕당 → 임진왜란",
+  "topics": 83,
+  "quiz": 83,
+  "timeline": 18,
+  "check": 216
  },
  {
   "id": "e4",
@@ -46,10 +50,14 @@
   "label": "④권",
   "name": "조선 후기",
   "range": "22~27강",
-  "ready": false,
+  "ready": true,
   "file": "e4",
   "emoji": "🏘️",
-  "desc": "임진왜란 → 조선 후기 사회·문화"
+  "desc": "붕당·예송·환국 → 영·정조 탕평 → 세도 정치 → 실학·서민 문화",
+  "topics": 82,
+  "quiz": 80,
+  "timeline": 19,
+  "check": 223
  },
  {
   "id": "e5",
@@ -57,10 +65,14 @@
   "label": "⑤권",
   "name": "개항기",
   "range": "28~33강",
-  "ready": false,
+  "ready": true,
   "file": "e5",
   "emoji": "⛵",
-  "desc": "개항 → 갑오개혁 → 대한제국 → 국권 피탈"
+  "desc": "흥선 대원군 → 개항 → 동학·갑오개혁 → 대한 제국 → 국권 피탈",
+  "topics": 74,
+  "quiz": 76,
+  "timeline": 20,
+  "check": 212
  },
  {
   "id": "e6",
@@ -68,9 +80,13 @@
   "label": "⑥권",
   "name": "일제·현대",
   "range": "34~40강",
-  "ready": false,
+  "ready": true,
   "file": "e6",
   "emoji": "🕊️",
-  "desc": "일제 강점기 → 광복 → 현대"
+  "desc": "식민 통치 → 3·1 운동·임시 정부 → 광복 → 민주화·경제·통일",
+  "topics": 79,
+  "quiz": 80,
+  "timeline": 26,
+  "check": 242
  }
 ]
