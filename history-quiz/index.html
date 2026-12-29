@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>한능검 올인원 한국사 — 6권 허브 · 핵심 카드 · 기출형 퀴즈 · 연표</title>
-<meta name="description" content="한능검 올인원 한국사 웹앱 — 6권 시대별 허브, ①선사~고대·②고려·③조선 전기·④조선 후기·⑤개항기·⑥일제·현대 핵심 카드, 기출형 4지선다 퀴즈, 연표·비교표, 빈출 체크리스트">
+<title>한능검 올인원 한국사 — 6권 허브 · 핵심 카드 · 기출형 퀴즈 · 연표 · ①권 오디오북</title>
+<meta name="description" content="한능검 올인원 한국사 웹앱 — 6권 시대별 허브, ①권 오디오북 2편(남자·여성 목소리 · 대본 같이 보기 · A–B 구간 반복), 핵심 카드, 기출형 4지선다 퀴즈, 연표·비교표, 빈출 체크리스트">
 <meta name="theme-color" content="#f6f1e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
@@ -117,6 +117,7 @@ body {
 .hbadge { font-size: .65rem; font-weight: 700; padding: 2px 6px; border-radius: 7px; background: var(--gold-soft); color: #7a5a12; white-space: nowrap; }
 .hbadge.q { background: var(--accent-soft); color: var(--accent-dark); }
 .hbadge.tl { background: #e3f4ee; color: #0b6e54; }
+.hbadge.au { background: #1f3b63; color: #fff; }
 .hub-prog { margin-top: auto; padding-top: 8px; }
 .hub-prog .progline { margin: 0 0 4px; font-size: .66rem; }
 .hub-prog .prog { margin: 0; height: 7px; }
@@ -371,6 +372,171 @@ table.cmp tbody th { background: #faf6ec; font-weight: 700; color: var(--ink2); 
 .chkitem.on .chkbox::after { content: '✓'; }
 .chkitem.on .chktxt { color: #6a5017; font-weight: 700; }
 
+/* ---------- home audio banner ---------- */
+.homeAudio {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+  background: linear-gradient(135deg, #1f3b63, #33619c); color: #fff; border: 0; border-radius: 18px;
+  padding: 12px 13px; margin: 0 0 12px; box-shadow: 0 10px 24px rgba(31, 59, 99, .26);
+}
+.homeAudio:active { transform: scale(.99); }
+.homeAudio .ha-emoji { flex: 0 0 auto; font-size: 1.7rem; line-height: 1; }
+.homeAudio .ha-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.homeAudio .ha-txt b { font-size: 1.02rem; font-weight: 700; letter-spacing: -.2px; line-height: 1.3; }
+.homeAudio .ha-txt span { font-size: .76rem; opacity: .92; line-height: 1.4; }
+.homeAudio .ha-go { flex: 0 0 auto; margin-left: auto; font-size: .8rem; font-weight: 700; background: rgba(255, 255, 255, .2); padding: 7px 10px; border-radius: 99px; white-space: nowrap; }
+
+/* ---------- subnav audio button (full width, 눈에 띄게) ---------- */
+.subnav button.sn-audio {
+  grid-column: 1 / -1; gap: 6px; padding: 10px 4px; font-size: .95rem;
+  background: linear-gradient(135deg, #1f3b63, #33619c); color: #fff;
+  box-shadow: 0 6px 14px rgba(31, 59, 99, .26);
+}
+.subnav button.sn-audio .sn-cnt { opacity: .9; font-size: .72rem; }
+.subnav button.sn-audio.on { background: linear-gradient(135deg, #142b4b, #24486f); color: #fff; box-shadow: 0 6px 14px rgba(20, 43, 75, .34), 0 0 0 2px #d9c48e inset; }
+.subnav button.sn-audio.soon { background: #ece7db; color: #6f6a5d; box-shadow: none; }
+.subnav button.sn-audio.soon.on { background: #ded7c6; color: #4d4a40; box-shadow: none; }
+
+/* ---------- audio tab ---------- */
+.audcard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 15px 14px 14px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.aud-head { display: flex; align-items: center; gap: 10px; }
+.aud-no { flex: 0 0 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: .98rem; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); }
+.aud-titlewrap { min-width: 0; flex: 1; }
+.aud-title { margin: 0; font-size: 1.18rem; font-weight: 700; letter-spacing: -.3px; line-height: 1.3; }
+.aud-sub { font-size: .76rem; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+.aud-seekrow { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+.aud-time { font-size: .78rem; color: var(--ink2); font-variant-numeric: tabular-nums; min-width: 38px; text-align: center; font-weight: 700; }
+.aud-seek { flex: 1; -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; margin: 0; cursor: pointer; }
+.aud-seek::-webkit-slider-runnable-track { height: 9px; border-radius: 99px; background: linear-gradient(90deg, transparent 0%, transparent var(--a, 0%), #ffb020 var(--a, 0%), #ffb020 var(--b, 0%), transparent var(--b, 0%), transparent 100%), linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 0%), #e8e1d2 var(--pct, 0%), #e8e1d2 100%); }
+.aud-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); margin-top: -7.5px; box-shadow: 0 2px 6px rgba(38, 32, 78, .22); }
+.aud-seek::-moz-range-track { height: 9px; border-radius: 99px; background: #e8e1d2; }
+.aud-seek::-moz-range-progress { height: 9px; border-radius: 99px; background: var(--accent); }
+.aud-seek::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+.aud-seek:focus-visible { outline: 3px solid #c9b077; outline-offset: 2px; border-radius: 99px; }
+
+.aud-ctrl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 2px; }
+.aud-skip { font-family: inherit; font-size: .84rem; font-weight: 700; color: var(--ink2); background: #fffdf8; border: 1.5px solid var(--line); border-radius: 13px; padding: 12px 6px; cursor: pointer; white-space: nowrap; }
+.aud-skip:active { background: var(--accent-soft); }
+.aud-play { width: 70px; height: 70px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 8px 18px rgba(31, 59, 99, .32); display: grid; place-items: center; font-family: inherit; }
+.aud-play:active { transform: scale(.96); }
+
+.aud-rate { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.aud-ratelbl { font-size: .78rem; color: var(--muted); font-weight: 700; }
+.seg.aud-seg { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); }
+.seg.aud-seg button { font-size: .84rem; padding: 8px 2px; text-align: center; }
+
+.aud-tools { margin-top: 13px; }
+.aud-scriptbtn {
+  width: 100%; min-height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-family: inherit; font-size: 1.16rem; font-weight: 700; letter-spacing: -.2px; line-height: 1.3;
+  border-radius: 17px; padding: 11px 14px; border: 2px solid var(--accent); background: var(--accent); color: #fff;
+  cursor: pointer; box-shadow: 0 8px 20px rgba(31, 59, 99, .30);
+}
+.aud-scriptbtn .scrbtn-sub { font-size: .78rem; font-weight: 400; opacity: .92; }
+.aud-scriptbtn:active { transform: scale(.985); }
+.aud-scriptbtn.on { background: #fffdf8; color: var(--accent-dark); border-color: var(--accent); box-shadow: none; }
+.aud-scriptbtn.on .scrbtn-sub { color: var(--ink2); opacity: 1; }
+
+/* ---------- script (대본 같이 보기) ---------- */
+.scriptbox { background: #fffdf8; border: 1.5px solid var(--gold-line); border-radius: 20px; box-shadow: var(--shadow-sm); margin-bottom: 12px; overflow: hidden; --scr-fs: 16.5px; }
+.scriptbox.scr-fs-1 { --scr-fs: 19.5px; }
+.scriptbox.scr-fs-2 { --scr-fs: 23px; }
+.scriptscroll { position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; max-height: clamp(240px, 46vh, 520px); overscroll-behavior: contain; }
+.scriptbar { position: sticky; top: 0; z-index: 4; background: #fffdf8; padding: 11px 11px 9px; border-bottom: 1px solid var(--line); box-shadow: 0 4px 10px rgba(60, 44, 12, .06); }
+.scripthead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 1px 8px; }
+.scripthead h3 { margin: 0; min-width: 0; font-size: 1rem; font-weight: 700; letter-spacing: -.2px; line-height: 1.35; }
+.scripthead span { flex: 0 0 auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.scriptctl { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.scr-fs { display: inline-flex; align-items: center; gap: 4px; }
+.scr-fbtn { font-family: inherit; font-size: 1.02rem; font-weight: 700; min-width: 54px; height: 46px; padding: 0 6px; border-radius: 12px; border: 1.5px solid #d9c48e; background: #fff; color: var(--accent-dark); cursor: pointer; }
+.scr-fbtn:active { background: var(--gold-soft); }
+.scr-fbtn:disabled { opacity: .35; cursor: default; }
+.scr-fslbl { font-size: .82rem; font-weight: 700; color: var(--ink2); min-width: 62px; text-align: center; white-space: nowrap; }
+.scr-note { font-size: .76rem; color: var(--muted); line-height: 1.5; margin: 0 1px; }
+.scr-body { padding: 10px 11px 4px; }
+.scr-p { margin: 0 0 10px; padding: 11px 12px; border-radius: 13px; background: #f8f4ea; border: 1px solid var(--line2); }
+.scr-line { display: block; font-size: var(--scr-fs); line-height: 1.8; color: #222a36; letter-spacing: -.1px; }
+.scr-line.scr-h { font-weight: 700; color: #101722; font-size: calc(var(--scr-fs) + 1px); margin-bottom: 2px; }
+.scr-kw { color: #142b4b; font-weight: 700; }
+.scr-key { background: #fde8b3; color: #7a4600; font-weight: 700; padding: 1px 5px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.scr-ans { color: #0a5c45; font-weight: 700; }
+.scr-pause { display: inline-block; font-size: .78em; font-weight: 700; color: #6b6455; background: #ece5d4; border-radius: 6px; padding: 0 6px; margin: 0 2px; vertical-align: 1px; }
+
+/* ---------- voice toggle + episode list ---------- */
+.voicebox { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px 12px 11px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+.voice-lbl { font-size: .9rem; font-weight: 700; color: var(--ink2); margin: 0 2px 8px; }
+.voice-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.voice-seg button { font-family: inherit; font-size: 1rem; font-weight: 700; padding: 12px 6px; border-radius: 15px; line-height: 1.3; border: 2px solid var(--line); background: #fffdf8; color: var(--ink2); cursor: pointer; }
+.voice-seg button .vrec { display: block; font-size: .68rem; font-weight: 700; opacity: .82; margin-top: 3px; }
+.voice-seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(31, 59, 99, .28); }
+
+.audlist-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 3px 8px; font-size: 1rem; font-weight: 700; }
+.audlist-h span { font-size: .74rem; color: var(--muted); font-weight: 400; white-space: nowrap; }
+.ep {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font-family: inherit; color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 12px; margin-top: 8px;
+  cursor: pointer; box-shadow: 0 1px 2px rgba(60, 44, 12, .05); transition: .14s;
+}
+.ep.on { border-color: var(--accent); background: #f6f9fe; box-shadow: 0 5px 14px rgba(31, 59, 99, .14); }
+.ep-no { flex: 0 0 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: .88rem; font-weight: 700; background: #efe8d8; color: var(--ink2); }
+.ep.on .ep-no { background: var(--accent); color: #fff; }
+.ep-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ep-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+.ep-sch { display: flex; flex-wrap: wrap; gap: 4px; }
+.epchip { font-size: .68rem; color: #28507d; background: var(--accent-soft); border: 1px solid #c9d8ee; border-radius: 7px; padding: 1px 6px; white-space: nowrap; }
+.ep-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.ep-dur { font-size: .82rem; color: var(--ink2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ep-ico { font-size: .72rem; color: var(--accent); white-space: nowrap; font-weight: 700; }
+
+.aud-soon-note { background: #fbf8f0; border: 1px dashed #d8cdb6; border-radius: 16px; padding: 11px 13px; font-size: .84rem; color: var(--ink2); line-height: 1.6; }
+.aud-soon-note b { color: var(--accent-dark); }
+.aud-soon .btn { width: 100%; }
+
+/* ---------- A-B repeat ---------- */
+.repbox { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 14px 13px 14px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+.rep-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 3px; }
+.rep-head h3 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: -.2px; }
+.rep-head .rep-sub { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.rep-tip { font-size: .84rem; color: var(--ink2); line-height: 1.6; margin: 2px 2px 10px; }
+.rep-tip b { color: var(--accent-dark); }
+.ab-read { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f8f4ea; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; margin: 2px 0 10px; }
+.ab-range { font-size: 1.14rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .2px; }
+.ab-state { font-size: .78rem; font-weight: 700; border-radius: 99px; padding: 5px 10px; white-space: nowrap; background: #efede7; color: #6f7681; }
+.ab-state.on { background: var(--green); color: #fff; }
+.ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ab-btn { font-family: inherit; font-size: 1rem; font-weight: 700; border-radius: 14px; padding: 13px 8px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.ab-btn:active { transform: scale(.98); }
+.ab-btn.a { border-color: #7aa2ff; color: #1a3e9c; background: #eef3ff; }
+.ab-btn.b { border-color: #f0a24a; color: #8a4a00; background: #fff5e6; }
+.ab-btn:disabled { opacity: .45; }
+.ab-fine { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.ab-fine button { font-family: inherit; font-size: .86rem; font-weight: 700; padding: 10px 2px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff; color: var(--ink2); cursor: pointer; white-space: nowrap; }
+.ab-fine button:disabled { opacity: .4; }
+.ab-fine .af-a { border-color: #c7d6ff; color: #1a3e9c; }
+.ab-fine .af-b { border-color: #f6d3a6; color: #8a4a00; }
+.ab-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+.ab-toggle { font-family: inherit; font-size: 1.04rem; font-weight: 700; padding: 14px 10px; border-radius: 15px; border: 0; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 6px 14px rgba(31, 59, 99, .26); }
+.ab-toggle.on { background: var(--green); box-shadow: 0 6px 14px rgba(13, 138, 99, .28); }
+.ab-clear { font-family: inherit; font-size: .92rem; font-weight: 700; padding: 14px 14px; border-radius: 15px; border: 2px solid #f0c4bc; background: #fff4f1; color: #b3362a; cursor: pointer; white-space: nowrap; }
+
+/* ---------- mini player ---------- */
+.minibar {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 40;
+  width: calc(100% - 20px); max-width: 760px; display: flex; align-items: center; gap: 8px;
+  background: #1c2940; color: #fff; border-radius: 18px; padding: 8px 10px 8px 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+}
+.minibar-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; padding: 2px 0; }
+.mini-emoji { font-size: 1.15rem; }
+.mini-txt { min-width: 0; display: flex; flex-direction: column; }
+.mini-txt b { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-txt span { font-size: .68rem; opacity: .75; }
+.mini-play { flex: 0 0 42px; height: 42px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; font-family: inherit; }
+.mini-scr { flex: 0 0 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.05rem; line-height: 1; padding: 0; cursor: pointer; font-family: inherit; }
+.mini-scr:active { background: rgba(255, 255, 255, .3); }
+body.has-mini .app { padding-bottom: 112px; }
+body.has-mini .toast { bottom: 80px; }
+
 /* ---------- footer / toast ---------- */
 footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e; line-height: 1.7; }
 .toast {
@@ -393,6 +559,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
 </style>
 </head>
 <body>
+<audio id="audioEl" preload="metadata"></audio>
 <div class="app">
   <!-- ============ 홈: 6권 허브 ============ -->
   <section id="homeView">
@@ -400,10 +567,15 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
       <div class="logo" aria-hidden="true">🃏</div>
       <div class="ttl">
         <h1>한능검 <em>올인원</em> 한국사</h1>
-        <p class="sub">6권 시대별 허브 · 핵심 카드 · 기출형 퀴즈 · 연표</p>
+        <p class="sub">6권 시대별 허브 · 핵심 카드 · 기출형 퀴즈 · 연표 · 오디오북</p>
       </div>
     </header>
-    <div class="homeTip">📜 <b>①선사~고대</b>부터 <b>⑥일제·현대</b>까지 <b>6권 전권</b>이 열려 있어요. 권을 누르면 <b>핵심 카드 · 기출형 퀴즈 · 연표·비교 · 빈출 체크</b>가 한곳에!</div>
+    <div class="homeTip">📜 <b>①선사~고대</b>부터 <b>⑥일제·현대</b>까지 <b>6권 전권</b>이 열려 있어요. 권을 누르면 <b>핵심 카드 · 기출형 퀴즈 · 연표·비교 · 빈출 체크</b>가 한곳에! 🎧 <b>①권 오디오북 2편</b>도 바로 들을 수 있어요.</div>
+    <button class="homeAudio" id="homeAudioBtn" type="button">
+      <span class="ha-emoji" aria-hidden="true">🎧</span>
+      <span class="ha-txt"><b>한능검 ①권 오디오북 — 지금 듣기</b><span>01 선사부터 삼국 전성기 · 02 남북국과 고대 문화 (남자 목소리 2편 + 대본)</span></span>
+      <span class="ha-go">열기 →</span>
+    </button>
     <div class="hubs" id="hubGrid" aria-label="시대별 권 목록"></div>
     <footer>
       최태성TV [심화별개념1] 한능검 심화 강별 노트·요약 기반 · 2026-12-25<br>
@@ -416,6 +588,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     <header class="chhead" id="eraHead"></header>
     <div class="sticky">
       <nav class="subnav" id="subNav" aria-label="시대 학습 메뉴">
+        <button data-mode="audio" type="button" class="sn-audio">🎧 오디오북 <span class="sn-cnt">2편</span></button>
         <button data-mode="flash" type="button">🃏 핵심 카드 <span class="sn-cnt" data-cnt="flash">0</span></button>
         <button data-mode="quiz" type="button">✏️ 기출형 퀴즈 <span class="sn-cnt" data-cnt="quiz">0</span></button>
         <button data-mode="ref" type="button">📅 연표·비교 <span class="sn-cnt" data-cnt="ref">0</span></button>
@@ -431,6 +604,14 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
   </section>
 </div>
 
+<div class="minibar" id="miniPlayer" hidden>
+  <button class="minibar-main" id="miniGo" type="button" aria-label="오디오북 탭 열기">
+    <span class="mini-emoji">🎧</span>
+    <span class="mini-txt"><b id="miniTitle">—</b><span id="miniTime">0:00 / 0:00</span></span>
+  </button>
+  <button class="mini-scr" id="miniScript" type="button" aria-label="대본 같이 보기" title="대본 같이 보기">📜</button>
+  <button class="mini-play" id="miniPlay" type="button" aria-label="재생/일시정지">▶</button>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/eras.js"></script>
@@ -440,12 +621,14 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
 <script src="data/e4.js"></script>
 <script src="data/e5.js"></script>
 <script src="data/e6.js"></script>
+<script src="data/audio.js"></script>
 <script>
 (function () {
   'use strict';
 
   var ERAS = window.HQ_ERAS || [];
   var ERADATA = window.HQ_DATA || {};
+  var AUDIO = window.HQ_AUDIO || {};
   var KEY = 'historyquiz.v1';
 
   // ---------- state ----------
@@ -456,7 +639,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
   var era = ERADATA[eraId] || ERADATA.e1 || null;
   if (!era) { eraId = 'e1'; era = ERADATA.e1 || null; }
   var mode = ui.mode || 'flash';
-  if (mode !== 'flash' && mode !== 'quiz' && mode !== 'ref' && mode !== 'check') mode = 'flash';
+  if (mode !== 'audio' && mode !== 'flash' && mode !== 'quiz' && mode !== 'ref' && mode !== 'check') mode = 'flash';
   var filterFlash = ui.filterFlash || 'all';
   var filterQuiz = ui.filterQuiz || 'all';
   if (filterFlash !== 'all' && filterFlash !== 'star3' && filterFlash !== 'wrong') filterFlash = 'all';
@@ -467,6 +650,22 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
   var flash = { idx: 0, flipped: false, shuffled: null };
   var quiz = null;
   var toastTimer = null;
+
+  var audioEl = document.getElementById('audioEl');
+  var aState = {
+    era: (ui.audioEra && AUDIO[ui.audioEra]) ? ui.audioEra : 'e1',
+    id: ui.audioId || null,
+    rate: (typeof ui.rate === 'number' && ui.rate > 0) ? ui.rate : 1.0,
+    scriptOpen: !!ui.scriptOpen,
+    scriptFont: ui.scriptFont === 2 ? 2 : (ui.scriptFont === 1 ? 1 : 0),
+    voice: ui.voice === 'female' ? 'female' : 'male',
+    loadedId: null,
+    loop: { on: false, start: null, end: null },
+    pendingSeekAbs: null,
+    pendingSeekRatio: null,
+    pendingPlay: false
+  };
+  var seeking = false;
 
   function loadStore() {
     try {
@@ -497,7 +696,9 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
   function saveStore() {
     store.ui = {
       screen: screen, eraId: eraId, mode: mode, filterFlash: filterFlash,
-      filterQuiz: filterQuiz, refTab: refTab, compareId: compareId
+      filterQuiz: filterQuiz, refTab: refTab, compareId: compareId,
+      audioId: aState.id, audioEra: aState.era, rate: aState.rate, scriptOpen: aState.scriptOpen,
+      voice: aState.voice, scriptFont: aState.scriptFont
     };
     try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
   }
@@ -563,6 +764,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
             '<span class="hbadge">🃏 카드 ' + topics + '</span>' +
             '<span class="hbadge q">✏️ 퀴즈 ' + quizN + '</span>' +
             '<span class="hbadge tl">📅 연표 ' + tlN + '</span>' +
+            (audioListFor(ch.id).length ? '<span class="hbadge au">🎧 오디오 ' + audioListFor(ch.id).length + '편</span>' : '') +
           '</span>' +
           '<span class="hub-prog">' +
             '<span class="progline"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '%</span></span>' +
@@ -592,19 +794,26 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     var learned = 0;
     for (var i = 0; i < era.topics.length; i++) if (c.learned.indexOf(era.topics[i].no) >= 0) learned++;
     var pct = topics ? Math.round(learned / topics * 100) : 0;
+    var audN = audioListFor(eraId).length;
     el.innerHTML =
       '<div class="chrow">' +
         '<button class="backbtn" id="backHome" type="button">← 시대 목록</button>' +
         '<span class="ch-no">' + esc(meta.label || '') + ' · ' + esc(era.range || meta.range || '') + '</span>' +
       '</div>' +
       '<h1 class="chtitle"><span class="ce" aria-hidden="true">' + (meta.emoji || era.emoji || '📘') + '</span>' + esc(era.name || '') + '</h1>' +
-      '<div class="chmeta">🃏 카드 ' + topics + ' · ✏️ 퀴즈 ' + era.quiz.length + ' · 📅 연표 ' + era.timeline.length + ' · ⚖️ 비교표 ' + era.compare.length + ' · ✅ 체크 ' + chkTotal() + '</div>' +
+      '<div class="chmeta">🃏 카드 ' + topics + ' · ✏️ 퀴즈 ' + era.quiz.length + ' · 📅 연표 ' + era.timeline.length + ' · ⚖️ 비교표 ' + era.compare.length + ' · ✅ 체크 ' + chkTotal() + (audN ? ' · 🎧 오디오 ' + audN + '편' : ' · 🎧 오디오 준비 중') + '</div>' +
       '<div class="progline chprog"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '% · 오답노트 ' + c.wrong.length + '</span></div>' +
       '<div class="prog"><i style="width:' + pct + '%"></i></div>';
   }
   function renderSubNav() {
     var btns = document.querySelectorAll('#subNav button');
     for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-mode') === mode);
+    var aBtn = document.querySelector('#subNav .sn-audio');
+    if (aBtn) {
+      var an = audioListFor(eraId).length;
+      aBtn.classList.toggle('soon', an === 0);
+      aBtn.innerHTML = an ? '🎧 오디오북 <span class="sn-cnt">' + an + '편</span>' : '🎧 오디오북 <span class="sn-cnt">준비 중</span>';
+    }
     var cnt = {
       flash: era ? era.topics.length : 0,
       quiz: era ? era.quiz.length : 0,
@@ -674,6 +883,575 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     el.innerHTML = chips.map(function (ch) {
       return '<button class="fchip' + (ch[3] === ch[0] ? ' on' : '') + '" data-filter="' + ch[0] + '" type="button">' + ch[1] + ' <span class="cnt">' + ch[2] + '</span></button>';
     }).join('');
+  }
+
+  // ---------- audio (한능검 ①권 오디오북) ----------
+  function audioListFor(eid) {
+    var a = AUDIO[eid];
+    return (a && a.episodes) ? a.episodes : [];
+  }
+  function episodeList() { return audioListFor(aState.era || 'e1'); }
+  function findEp(id) {
+    var list = episodeList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function currentEp() {
+    var list = episodeList();
+    if (!list.length) return null;
+    var ep = findEp(aState.id);
+    if (!ep) { ep = list[0]; aState.id = ep.id; }
+    return ep;
+  }
+  // voice: 'male' (남자 버전, 기본) | 'female' (기존 여성 버전)
+  function isMale() { return aState.voice !== 'female'; }
+  function epFile(ep) { return isMale() ? (ep.file_m || ep.file) : ep.file; }
+  function epDur(ep) { return isMale() ? (ep.dur_m || ep.dur) : ep.dur; }
+  function epDurLabel(ep) { return isMale() ? (ep.durLabel_m || ep.durLabel) : ep.durLabel; }
+  function epScript(ep) { return ep.script || ''; }
+  function epKey(ep) { return ep.id + '|' + (isMale() ? 'm' : 'f'); }
+  function hasVoice(ep) { return !!(ep && ep.file && ep.file_m); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function fmtT(sec) {
+    sec = Math.max(0, sec || 0);
+    var m = Math.floor(sec / 60), s = sec - m * 60;
+    var whole = Math.floor(s), tenth = Math.floor((s - whole) * 10 + 1e-6);
+    if (tenth > 9) tenth = 9;
+    return pad2(m) + ':' + pad2(whole) + '.' + tenth;
+  }
+  function resetLoop() { aState.loop = { on: false, start: null, end: null }; }
+  function applySrc(ep) {
+    aState.loadedId = epKey(ep);
+    audioEl.src = epFile(ep);
+    audioEl.preload = 'metadata';
+    audioEl.load();
+    audioEl.playbackRate = aState.rate;
+  }
+  function ensureAudioSrc() {
+    var ep = currentEp();
+    if (!ep) return null;
+    if (aState.loadedId !== epKey(ep)) applySrc(ep);
+    return ep;
+  }
+  function audioDur(ep) {
+    var d = audioEl.duration;
+    if (isFinite(d) && d > 0) return d;
+    return ep ? epDur(ep) : 0;
+  }
+  function isPlaying() { return !audioEl.paused && !audioEl.ended; }
+  function tryPlay() {
+    audioEl.playbackRate = aState.rate;
+    var p = audioEl.play();
+    if (p && p.catch) p.catch(function () { toast('재생 버튼을 한 번 눌러 주세요.'); });
+  }
+  function seekTo(t, play) {
+    var ep = currentEp(); if (!ep) return;
+    ensureAudioSrc();
+    var d = audioDur(ep);
+    if (d > 0) t = Math.min(Math.max(0, t), Math.max(0, d - 0.05));
+    if (audioEl.readyState < 1) {
+      aState.pendingSeekAbs = t;
+    } else {
+      try { audioEl.currentTime = t; } catch (e) { aState.pendingSeekAbs = t; }
+    }
+    if (play) tryPlay();
+    syncAudioUi();
+  }
+  function enforceLoop() {
+    if (seeking) return;
+    var L = aState.loop;
+    if (!L.on || L.start == null || L.end == null) return;
+    if (audioEl.paused || audioEl.ended) return;
+    var t = audioEl.currentTime || 0;
+    if (t >= L.end - 0.02) {
+      try { audioEl.currentTime = L.start; } catch (e) {}
+    }
+  }
+  function togglePlay() {
+    var ep = ensureAudioSrc();
+    if (!ep) return;
+    if (audioEl.paused || audioEl.ended) {
+      if (audioEl.ended) audioEl.currentTime = (aState.loop.on && aState.loop.start != null) ? aState.loop.start : 0;
+      tryPlay();
+    } else {
+      audioEl.pause();
+    }
+  }
+  function skipBy(sec) {
+    var ep = currentEp(); if (!ep) return;
+    var d = audioDur(ep);
+    var t = (audioEl.currentTime || 0) + sec;
+    if (t < 0) t = 0;
+    if (d > 0 && t > d - 0.05) t = Math.max(0, d - 0.05);
+    audioEl.currentTime = t;
+    syncAudioUi();
+  }
+  function selectEpisode(id, autoplay) {
+    var ep = findEp(id);
+    if (!ep) return;
+    aState.id = id;
+    resetLoop();
+    aState.pendingSeekAbs = null;
+    aState.pendingSeekRatio = null;
+    applySrc(ep);
+    saveStore();
+    render();
+    if (autoplay) tryPlay();
+  }
+  function switchVoice(v) {
+    if (v !== 'male' && v !== 'female') return;
+    if (v === aState.voice) return;
+    var ep = currentEp();
+    var wasPlaying = isPlaying();
+    var prevT = audioEl.currentTime || 0;
+    var prevDur = ep ? audioDur(ep) : 0;
+    var ratio = (prevDur > 0) ? Math.min(1, Math.max(0, prevT / prevDur)) : 0;
+    resetLoop();
+    aState.voice = v;
+    aState.pendingSeekAbs = null;
+    aState.pendingSeekRatio = (prevT > 0.3 && ratio > 0) ? ratio : null;
+    saveStore();
+    if (ep) {
+      applySrc(ep);
+      if (wasPlaying) tryPlay();
+    }
+    render();
+    toast(v === 'male' ? '👨 남자 버전 (추천)' : '👩 기존 버전 (여성 목소리)');
+  }
+
+  // ---------- script (대본 같이 보기) ----------
+  var SCR_FS_LABELS = ['보통', '크게', '아주 크게'];
+  var scrReCache = {};
+  function scrSplitRe(ep) {
+    if (scrReCache[ep.id]) return scrReCache[ep.id];
+    var kws = (ep.keywords || []).slice().sort(function (a, b) { return b.length - a.length; });
+    var kwAlt = kws.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|');
+    var special = '<short pause>|시험에 나오면 이겁니다!?|시험 중요도 별 (?:다섯|네|세) 개(?: 중 (?:다섯|네|세) 개)?!?|중요도 별 (?:다섯|네|세) 개!?|정답은[^!]{1,40}!';
+    var src = '(' + special + (kwAlt ? '|' + kwAlt : '') + ')';
+    scrReCache[ep.id] = new RegExp(src, 'g');
+    return scrReCache[ep.id];
+  }
+  function scrLineHtml(raw, ep) {
+    var line = String(raw).trim();
+    if (!line) return '';
+    var cls = 'scr-line';
+    if (/^(자, 오늘|자, 미니 퀴즈|오늘은 여기까지|오늘도 수고하셨습니다)/.test(line)) cls += ' scr-h';
+    var re = scrSplitRe(ep);
+    re.lastIndex = 0;
+    var html = '', last = 0, m;
+    while ((m = re.exec(line))) {
+      if (m.index < last) continue;
+      html += esc(line.slice(last, m.index));
+      var t = m[0];
+      if (t === '<short pause>') html += '<span class="scr-pause" aria-label="잠깐 쉼">⏸ 잠깐</span>';
+      else if (t.indexOf('정답은') === 0) html += '<span class="scr-ans">' + esc(t) + '</span>';
+      else if (t.indexOf('이겁니다') >= 0 || t.indexOf('중요도 별') >= 0) html += '<mark class="scr-key">' + esc(t) + '</mark>';
+      else html += '<b class="scr-kw">' + esc(t) + '</b>';
+      last = m.index + t.length;
+    }
+    html += esc(line.slice(last));
+    return '<span class="' + cls + '">' + html + '</span>';
+  }
+  function scrParaHtml(para, ep) {
+    var lines = String(para).split('\n');
+    var inner = [];
+    for (var l = 0; l < lines.length; l++) {
+      var h = scrLineHtml(lines[l], ep);
+      if (h) inner.push(h);
+    }
+    if (!inner.length) return '';
+    return '<div class="scr-p">' + inner.join('') + '</div>';
+  }
+  function scriptBodyHtml(ep) {
+    var paras = String(epScript(ep)).split(/\n\s*\n/);
+    var fs = Math.max(0, Math.min(2, aState.scriptFont || 0));
+    var title = '📜 ' + pad2(ep.no) + ' ' + ep.title + ' 대본';
+    var bar =
+      '<div class="scriptbar" id="scriptBar">' +
+        '<div class="scripthead"><h3>' + esc(title) + '</h3><span>보면서 들어 보세요</span></div>' +
+        '<div class="scriptctl">' +
+          '<div class="scr-fs" role="group" aria-label="대본 글자 크기">' +
+            '<button class="scr-fbtn" id="scrFontMinus" type="button" aria-label="글자 작게"' + (fs <= 0 ? ' disabled' : '') + '>가−</button>' +
+            '<span class="scr-fslbl" id="scrFsLbl">' + SCR_FS_LABELS[fs] + '</span>' +
+            '<button class="scr-fbtn" id="scrFontPlus" type="button" aria-label="글자 크게"' + (fs >= 2 ? ' disabled' : '') + '>가+</button>' +
+          '</div>' +
+        '</div>' +
+        (isMale() ? '' : '<div class="scr-note">👩 기존(여성) 버전은 내용 흐름은 같고 문구가 조금 달라요. 아래 대본은 남자 버전 기준이에요.</div>') +
+      '</div>';
+    var body = '';
+    for (var p = 0; p < paras.length; p++) body += scrParaHtml(paras[p], ep);
+    return '<div class="scriptscroll" id="scriptScroll">' + bar + '<div class="scr-body" id="scrBody">' + body + '</div></div>';
+  }
+
+  // ---------- A-B repeat ----------
+  function setABPoint(which) {
+    var ep = currentEp(); if (!ep) return;
+    var t = audioEl.currentTime || 0;
+    var L = aState.loop;
+    if (which === 'a') {
+      if (L.end != null && t >= L.end - 0.3) L.end = null;
+      L.start = t;
+      toast('A 시작: ' + fmtT(t));
+    } else {
+      if (L.start == null) { toast('먼저 A 시작을 찍어 주세요'); return; }
+      if (t <= L.start + 0.3) { toast('B 끝은 A 시작보다 뒤여야 해요'); return; }
+      L.end = t;
+      toast('B 끝: ' + fmtT(t));
+    }
+    if (L.on && L.start != null && L.end != null) {
+      var now = audioEl.currentTime || 0;
+      if (now < L.start - 0.05 || now >= L.end) seekTo(L.start, false);
+    }
+    syncLoopUi();
+  }
+  function toggleAbLoop() {
+    var L = aState.loop;
+    if (L.start == null || L.end == null) { toast('A 시작과 B 끝을 먼저 찍어 주세요'); return; }
+    if (L.on) {
+      L.on = false;
+      syncLoopUi();
+      toast('🔁 반복을 껐어요');
+      return;
+    }
+    L.on = true;
+    var t = audioEl.currentTime || 0;
+    if (t < L.start || t >= L.end) seekTo(L.start, true);
+    else tryPlay();
+    syncLoopUi();
+    toast('🔁 ' + fmtT(L.start) + ' ~ ' + fmtT(L.end) + ' 반복해요');
+  }
+  function adjustAb(which, delta) {
+    var L = aState.loop;
+    var ep = currentEp(); if (!ep) return;
+    var d = audioDur(ep);
+    if (which === 'a') {
+      if (L.start == null) { toast('먼저 A 시작을 찍어 주세요'); return; }
+      var ns = Math.max(0, L.start + delta);
+      if (L.end != null && ns > L.end - 0.2) ns = Math.max(0, L.end - 0.2);
+      L.start = ns;
+    } else {
+      if (L.end == null) { toast('먼저 B 끝을 찍어 주세요'); return; }
+      var ne = L.end + delta;
+      if (L.start != null && ne < L.start + 0.2) ne = L.start + 0.2;
+      if (d > 0) ne = Math.min(ne, d);
+      L.end = Math.max(0, ne);
+    }
+    if (L.on && L.start != null && L.end != null) {
+      var now = audioEl.currentTime || 0;
+      if (now < L.start || now >= L.end) seekTo(L.start, false);
+    }
+    syncLoopUi();
+  }
+  function clearAb() {
+    resetLoop();
+    syncLoopUi();
+    toast('구간 반복을 해제했어요');
+  }
+  function syncLoopUi() {
+    var ep = currentEp();
+    if (!ep) return;
+    var L = aState.loop;
+    var dur = audioDur(ep);
+    var seek = document.getElementById('audSeek');
+    if (seek && dur > 0) {
+      var aPct = (L.start != null) ? Math.max(0, Math.min(100, L.start / dur * 100)) : 0;
+      var bPct = (L.end != null) ? Math.max(0, Math.min(100, L.end / dur * 100)) : 0;
+      if (bPct < aPct) bPct = aPct;
+      seek.style.setProperty('--a', aPct.toFixed(2) + '%');
+      seek.style.setProperty('--b', bPct.toFixed(2) + '%');
+    }
+    var rEl = document.getElementById('abRange');
+    if (rEl) rEl.textContent = (L.start != null ? fmtT(L.start) : 'A —') + ' ~ ' + (L.end != null ? fmtT(L.end) : 'B —');
+    var stEl = document.getElementById('abState');
+    if (stEl) {
+      stEl.textContent = L.on ? '🔁 반복 중' : '반복 꺼짐';
+      stEl.classList.toggle('on', !!L.on);
+    }
+    var tg = document.getElementById('abToggle');
+    if (tg) {
+      tg.textContent = L.on ? '⏹ 반복 끄기' : '🔁 반복 켜기';
+      tg.classList.toggle('on', !!L.on);
+    }
+    var fine = document.querySelectorAll('#abBox [data-abadj]');
+    for (var f = 0; f < fine.length; f++) {
+      var w = fine[f].getAttribute('data-abadj').charAt(0);
+      fine[f].disabled = (w === 'a') ? (L.start == null) : (L.end == null);
+    }
+  }
+  function scrollPlayerIntoView() {
+    var card = document.getElementById('audCard');
+    if (!card) return;
+    var st = document.querySelector('.sticky');
+    var off = (st ? st.getBoundingClientRect().height : 100) + 8;
+    var top = card.getBoundingClientRect().top + (window.scrollY || 0) - off;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+  function syncAudioUi() {
+    var ep = currentEp();
+    if (!ep) { syncMini(); return; }
+    var dur = audioDur(ep);
+    var cur = audioEl.currentTime || 0;
+    var pct = dur ? Math.min(100, Math.max(0, cur / dur * 100)) : 0;
+    var playing = isPlaying();
+    var playBtn = document.getElementById('audPlay');
+    if (playBtn) {
+      playBtn.textContent = playing ? '⏸' : '▶';
+      playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    }
+    var seek = document.getElementById('audSeek');
+    if (seek) {
+      if (!seeking) seek.value = String(Math.round(pct * 10));
+      seek.style.setProperty('--pct', pct.toFixed(1) + '%');
+    }
+    var curEl = document.getElementById('audCur'); if (curEl) curEl.textContent = fmt(cur);
+    var durEl = document.getElementById('audDur'); if (durEl) durEl.textContent = fmt(dur);
+    var eps = document.querySelectorAll('#view .ep');
+    for (var i = 0; i < eps.length; i++) {
+      var on = eps[i].getAttribute('data-aid') === ep.id;
+      var ico = eps[i].querySelector('.ep-ico');
+      if (ico) ico.textContent = on ? (playing ? '⏸ 재생 중' : '▶ 선택됨') : '▶';
+    }
+    syncLoopUi();
+    syncMini();
+  }
+  function syncMini() {
+    var bar = document.getElementById('miniPlayer');
+    if (!bar) return;
+    var ep = aState.loadedId ? currentEp() : null;
+    var onAudioTab = (screen === 'era' && mode === 'audio' && audioListFor(eraId).length > 0);
+    var show = !!ep && !onAudioTab;
+    bar.hidden = !show;
+    document.body.classList.toggle('has-mini', show);
+    if (!show) return;
+    var playing = isPlaying();
+    var dur = audioDur(ep);
+    document.getElementById('miniTitle').textContent = pad2(ep.no) + ' ' + ep.title + (isMale() ? '' : ' (여성)');
+    document.getElementById('miniTime').textContent = fmt(audioEl.currentTime || 0) + ' / ' + fmt(dur) + (playing ? ' · 재생 중' : ' · 일시정지');
+    document.getElementById('miniPlay').textContent = playing ? '⏸' : '▶';
+  }
+  function renderAudioSoon(view) {
+    var meta = eraMeta(eraId) || {};
+    view.innerHTML =
+      '<div class="empty aud-soon" id="audioSoon">' +
+        '<div class="empty-emoji">🎧</div>' +
+        '<h3>' + esc((meta.label || '') + ' ' + (meta.name || '') + ' 오디오북은 아직 준비 중이에요') + '</h3>' +
+        '<p>지금은 <b>①권 선사~고대</b> 오디오북 2편(남자·여성 목소리)을 바로 들을 수 있어요.<br>②~⑥권 오디오북은 차례로 만들어 올릴게요.</p>' +
+        '<button class="btn primary" id="gotoE1Audio" type="button">🎧 ①권 오디오북 바로 듣기</button>' +
+      '</div>';
+    var go = document.getElementById('gotoE1Audio');
+    if (go) go.addEventListener('click', function () {
+      var ch = eraMeta('e1');
+      if (ch) { mode = 'audio'; openEra(ch); }
+    });
+    syncMini();
+  }
+  function renderAudio(view) {
+    var list = episodeList();
+    var cur = ensureAudioSrc();
+    var dur = audioDur(cur);
+    var curT = audioEl.currentTime || 0;
+    var pct = dur ? Math.min(100, Math.max(0, curT / dur * 100)) : 0;
+    var playing = isPlaying();
+    var male = isMale();
+    var rates = [0.8, 1.0, 1.2, 1.5];
+    var rateHtml = rates.map(function (r) {
+      return '<button data-rate="' + r + '" type="button" class="' + (Math.abs(aState.rate - r) < 0.001 ? 'on' : '') + '" aria-pressed="' + (Math.abs(aState.rate - r) < 0.001 ? 'true' : 'false') + '">' + r.toFixed(1) + 'x</button>';
+    }).join('');
+    var voiceHtml = hasVoice(cur) ?
+      '<div class="voicebox" id="voiceBox">' +
+        '<div class="voice-lbl">🎙️ 목소리 버전</div>' +
+        '<div class="voice-seg" id="voiceSeg" role="group" aria-label="목소리 버전">' +
+          '<button data-voice="male" type="button" class="' + (male ? 'on' : '') + '" aria-pressed="' + (male ? 'true' : 'false') + '">👨 남자 버전<span class="vrec">추천 · 기본</span></button>' +
+          '<button data-voice="female" type="button" class="' + (!male ? 'on' : '') + '" aria-pressed="' + (!male ? 'true' : 'false') + '">👩 기존 버전<span class="vrec">여성 목소리</span></button>' +
+        '</div>' +
+      '</div>' : '';
+    var listHtml = list.map(function (e) {
+      var on = e.id === cur.id;
+      return '<button class="ep' + (on ? ' on' : '') + '" data-aid="' + e.id + '" type="button">' +
+        '<span class="ep-no">' + pad2(e.no) + '</span>' +
+        '<span class="ep-main">' +
+          '<span class="ep-title">' + esc(e.title) + '</span>' +
+          '<span class="ep-sch">' + (e.chips || []).map(function (c) { return '<span class="epchip">' + esc(c) + '</span>'; }).join('') + '</span>' +
+        '</span>' +
+        '<span class="ep-right"><span class="ep-dur">' + esc(epDurLabel(e)) + '</span><span class="ep-ico">' + (on ? (playing ? '⏸ 재생 중' : '▶ 선택됨') : '▶') + '</span></span>' +
+      '</button>';
+    }).join('');
+    var scriptBlock = aState.scriptOpen ? '<div class="scriptbox scr-fs-' + aState.scriptFont + '" id="scriptBox">' + scriptBodyHtml(cur) + '</div>' : '';
+    var scriptBtnHtml =
+      '<div class="aud-tools">' +
+        '<button class="aud-scriptbtn' + (aState.scriptOpen ? ' on' : '') + '" id="audScriptBtn" type="button" aria-expanded="' + (aState.scriptOpen ? 'true' : 'false') + '">' +
+          '<span>' + (aState.scriptOpen ? '📜 대본 접기' : '📜 대본 같이 보기') + '</span>' +
+          '<span class="scrbtn-sub">' + (aState.scriptOpen ? '누르면 대본을 접어요' : '오디오와 나란히 보며 따라 읽기 · 글자 크기 조절') + '</span>' +
+        '</button>' +
+      '</div>';
+    var abHtml =
+      '<div class="repbox" id="abBox">' +
+        '<div class="rep-head"><h3>✂️ 직접 구간 반복 (A–B)</h3><span class="rep-sub">내가 찍은 구간</span></div>' +
+        '<div class="rep-tip">다시 들을 부분의 시작에서 <b>A 시작 찍기</b>, 끝에서 <b>B 끝 찍기</b>를 누르고 <b>🔁 반복 켜기</b>! 시크바에 노란 띠로 표시돼요.</div>' +
+        '<div class="ab-read"><span class="ab-range" id="abRange">— ~ —</span><span class="ab-state" id="abState">반복 꺼짐</span></div>' +
+        '<div class="ab-grid">' +
+          '<button class="ab-btn a" id="abSetA" type="button">A 시작 찍기</button>' +
+          '<button class="ab-btn b" id="abSetB" type="button">B 끝 찍기</button>' +
+        '</div>' +
+        '<div class="ab-fine">' +
+          '<button class="af-a" data-abadj="a-2" type="button">A −2초</button>' +
+          '<button class="af-a" data-abadj="a+2" type="button">A +2초</button>' +
+          '<button class="af-b" data-abadj="b-2" type="button">B −2초</button>' +
+          '<button class="af-b" data-abadj="b+2" type="button">B +2초</button>' +
+        '</div>' +
+        '<div class="ab-actions">' +
+          '<button class="ab-toggle" id="abToggle" type="button">🔁 반복 켜기</button>' +
+          '<button class="ab-clear" id="abClear" type="button">✕ 해제</button>' +
+        '</div>' +
+      '</div>';
+    var soonNote =
+      '<div class="aud-soon-note">🎧 <b>②~⑥권 오디오북은 아직 준비 중</b>이에요. 지금은 ①권 선사~고대 2편(남자·여성 목소리)을 들을 수 있고, 다음 권은 차례로 올릴게요.</div>';
+
+    view.innerHTML =
+      voiceHtml +
+      '<div class="audlist-h">📚 ①권 오디오북 <span>' + list.length + '편 · 한 편 7~8분</span></div>' +
+      '<div class="audlist" id="audList">' + listHtml + '</div>' +
+      '<div class="audcard" id="audCard" data-aid="' + cur.id + '" style="margin-top:12px">' +
+        '<div class="aud-head">' +
+          '<span class="aud-no">' + pad2(cur.no) + '</span>' +
+          '<div class="aud-titlewrap">' +
+            '<h2 class="aud-title">' + esc(cur.title) + '</h2>' +
+            '<div class="aud-sub"><span class="pill p1">' + (male ? '👨 남자 버전' : '👩 기존 버전') + '</span> ' + esc(cur.sub || '한능검 심화 ①권 선사~고대 (2~9강)') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="aud-seekrow">' +
+          '<span class="aud-time" id="audCur">' + fmt(curT) + '</span>' +
+          '<input class="aud-seek" id="audSeek" type="range" min="0" max="1000" step="1" value="' + Math.round(pct * 10) + '" style="--pct:' + pct.toFixed(1) + '%;--a:0%;--b:0%" aria-label="재생 위치">' +
+          '<span class="aud-time" id="audDur">' + fmt(dur) + '</span>' +
+        '</div>' +
+        '<div class="aud-ctrl">' +
+          '<button class="aud-skip" id="audBack10" type="button">↺ 10초</button>' +
+          '<button class="aud-play" id="audPlay" type="button" aria-label="' + (playing ? '일시정지' : '재생') + '">' + (playing ? '⏸' : '▶') + '</button>' +
+          '<button class="aud-skip" id="audFwd10" type="button">10초 ↻</button>' +
+        '</div>' +
+        '<div class="aud-rate">' +
+          '<span class="aud-ratelbl">배속</span>' +
+          '<div class="seg aud-seg" id="audRate" role="group" aria-label="재생 배속">' + rateHtml + '</div>' +
+        '</div>' +
+        scriptBtnHtml +
+      '</div>' +
+      scriptBlock +
+      abHtml +
+      soonNote;
+
+    var seek = document.getElementById('audSeek');
+    if (seek) {
+      seek.addEventListener('input', function () {
+        seeking = true;
+        var d = audioDur(currentEp());
+        var v = parseFloat(this.value);
+        audioEl.currentTime = (v / 1000) * d;
+        var cEl = document.getElementById('audCur');
+        if (cEl) cEl.textContent = fmt(audioEl.currentTime);
+        this.style.setProperty('--pct', (v / 10).toFixed(1) + '%');
+      });
+      seek.addEventListener('change', function () {
+        seeking = false;
+        var L = aState.loop;
+        if (L.on && L.start != null && L.end != null) {
+          var t = audioEl.currentTime || 0;
+          if (t < L.start - 0.15 || t > L.end + 0.15) {
+            L.on = false;
+            toast('반복 구간 밖으로 이동해서 반복을 껐어요');
+            syncLoopUi();
+          }
+        }
+      });
+    }
+    var vbtns = view.querySelectorAll('#voiceSeg button');
+    for (var vb = 0; vb < vbtns.length; vb++) {
+      vbtns[vb].addEventListener('click', function () { switchVoice(this.getAttribute('data-voice')); });
+    }
+    var abA = document.getElementById('abSetA');
+    if (abA) abA.addEventListener('click', function () { setABPoint('a'); });
+    var abB = document.getElementById('abSetB');
+    if (abB) abB.addEventListener('click', function () { setABPoint('b'); });
+    var abT = document.getElementById('abToggle');
+    if (abT) abT.addEventListener('click', toggleAbLoop);
+    var abC = document.getElementById('abClear');
+    if (abC) abC.addEventListener('click', clearAb);
+    var abAdjs = view.querySelectorAll('[data-abadj]');
+    for (var aa = 0; aa < abAdjs.length; aa++) {
+      abAdjs[aa].addEventListener('click', function () {
+        var v = this.getAttribute('data-abadj');
+        adjustAb(v.charAt(0), parseInt(v.slice(1), 10));
+      });
+    }
+    var playBtn = document.getElementById('audPlay');
+    if (playBtn) playBtn.addEventListener('click', togglePlay);
+    var back10 = document.getElementById('audBack10');
+    if (back10) back10.addEventListener('click', function () { skipBy(-10); });
+    var fwd10 = document.getElementById('audFwd10');
+    if (fwd10) fwd10.addEventListener('click', function () { skipBy(10); });
+    var rbtns = view.querySelectorAll('#audRate button');
+    for (var r = 0; r < rbtns.length; r++) {
+      rbtns[r].addEventListener('click', function () {
+        var rate = parseFloat(this.getAttribute('data-rate'));
+        aState.rate = rate;
+        audioEl.playbackRate = rate;
+        saveStore();
+        var all = view.querySelectorAll('#audRate button');
+        for (var k = 0; k < all.length; k++) {
+          var on = parseFloat(all[k].getAttribute('data-rate')) === rate;
+          all[k].classList.toggle('on', on);
+          all[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      });
+    }
+    var sbtn = document.getElementById('audScriptBtn');
+    if (sbtn) sbtn.addEventListener('click', function () {
+      aState.scriptOpen = !aState.scriptOpen;
+      saveStore();
+      render();
+      if (aState.scriptOpen) setTimeout(function () { scrollPlayerIntoView(); }, 40);
+    });
+    function applyScriptFont() {
+      var sb = document.getElementById('scriptBox');
+      if (!sb) return;
+      sb.classList.remove('scr-fs-0', 'scr-fs-1', 'scr-fs-2');
+      sb.classList.add('scr-fs-' + aState.scriptFont);
+      var lbl = document.getElementById('scrFsLbl');
+      if (lbl) lbl.textContent = SCR_FS_LABELS[aState.scriptFont];
+      var mn = document.getElementById('scrFontMinus');
+      var pl = document.getElementById('scrFontPlus');
+      if (mn) mn.disabled = aState.scriptFont <= 0;
+      if (pl) pl.disabled = aState.scriptFont >= 2;
+    }
+    var fm = document.getElementById('scrFontMinus');
+    if (fm) fm.addEventListener('click', function () {
+      if (aState.scriptFont <= 0) return;
+      aState.scriptFont--;
+      saveStore();
+      applyScriptFont();
+    });
+    var fp = document.getElementById('scrFontPlus');
+    if (fp) fp.addEventListener('click', function () {
+      if (aState.scriptFont >= 2) return;
+      aState.scriptFont++;
+      saveStore();
+      applyScriptFont();
+    });
+    var eps = view.querySelectorAll('.ep');
+    for (var e = 0; e < eps.length; e++) {
+      eps[e].addEventListener('click', function () {
+        var id = this.getAttribute('data-aid');
+        var epNow = currentEp();
+        if (id === aState.id && epNow && aState.loadedId === epKey(epNow)) { togglePlay(); return; }
+        selectEpisode(id, true);
+      });
+    }
+    syncLoopUi();
+    syncAudioUi();
   }
 
   // ---------- flashcard ----------
@@ -1089,21 +1867,28 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     if (screen === 'home') {
       home.hidden = false; eraV.hidden = true;
       renderHome();
+      syncMini();
       return;
     }
     home.hidden = true; eraV.hidden = false;
     if (!era) {
       document.getElementById('view').innerHTML = emptyHtml('😢', '데이터를 불러오지 못했어요', '인터넷 연결을 확인하고 다시 열어 주세요.', null);
+      syncMini();
       return;
     }
     renderEraHead();
     renderSubNav();
     renderFilterBar();
     var view = document.getElementById('view');
-    if (mode === 'flash') renderFlash(view);
+    if (mode === 'audio') {
+      if (audioListFor(eraId).length) renderAudio(view);
+      else renderAudioSoon(view);
+    }
+    else if (mode === 'flash') renderFlash(view);
     else if (mode === 'quiz') renderQuiz(view);
     else if (mode === 'ref') renderRef(view);
     else renderCheck(view);
+    syncMini();
   }
 
   // ---------- navigation ----------
@@ -1131,11 +1916,13 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     eraId = ch.id;
     era = ERADATA[ch.id];
     screen = 'era';
+    if (audioListFor(ch.id).length) aState.era = ch.id;
     if (!same) {
       flash = { idx: 0, flipped: false, shuffled: null };
       quiz = null;
       refTab = 'timeline';
       compareId = (era.compare && era.compare[0]) ? era.compare[0].id : '';
+      if (mode === 'audio' && !audioListFor(ch.id).length) mode = 'flash';
     }
     saveStore();
     render();
@@ -1148,6 +1935,48 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // ---------- audio element events ----------
+  if (audioEl) {
+    audioEl.addEventListener('timeupdate', function () { enforceLoop(); syncAudioUi(); });
+    audioEl.addEventListener('loadedmetadata', function () {
+      var ep = currentEp();
+      var d = ep ? audioDur(ep) : 0;
+      if (aState.pendingSeekAbs != null) {
+        var ta = aState.pendingSeekAbs;
+        aState.pendingSeekAbs = null;
+        aState.pendingSeekRatio = null;
+        if (d > 0) ta = Math.min(Math.max(0, ta), Math.max(0, d - 0.05));
+        try { audioEl.currentTime = ta; } catch (e) {}
+      } else if (aState.pendingSeekRatio != null) {
+        var r = aState.pendingSeekRatio;
+        aState.pendingSeekRatio = null;
+        if (d > 0) { try { audioEl.currentTime = Math.min(Math.max(0, r * d), Math.max(0, d - 0.1)); } catch (e) {} }
+      }
+      if (aState.pendingPlay) {
+        aState.pendingPlay = false;
+        tryPlay();
+      }
+      syncAudioUi();
+    });
+    audioEl.addEventListener('durationchange', function () { syncAudioUi(); });
+    audioEl.addEventListener('play', function () { syncAudioUi(); });
+    audioEl.addEventListener('pause', function () { syncAudioUi(); });
+    audioEl.addEventListener('ended', function () {
+      var L = aState.loop;
+      if (L.on && L.start != null && L.end != null) {
+        try { audioEl.currentTime = L.start; } catch (e) {}
+        tryPlay();
+        return;
+      }
+      syncAudioUi();
+    });
+    // iOS Safari는 timeupdate가 ~4Hz라 짧은 간격으로 한 번 더 챙겨요.
+    setInterval(function () { enforceLoop(); }, 80);
+    audioEl.addEventListener('error', function () {
+      if (aState.loadedId) toast('오디오를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
   // ---------- global events ----------
   document.addEventListener('click', function (e) {
     var hub = e.target.closest('.hub');
@@ -1155,6 +1984,12 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
       var id = hub.getAttribute('data-era');
       var ch = eraMeta(id);
       if (ch) openEra(ch);
+      return;
+    }
+    var haBtn = e.target.closest('#homeAudioBtn');
+    if (haBtn) {
+      var e1m = eraMeta('e1');
+      if (e1m) { mode = 'audio'; openEra(e1m); }
       return;
     }
     var back = e.target.closest('#backHome');
@@ -1170,6 +2005,30 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    var miniGo = e.target.closest('#miniGo');
+    if (miniGo) {
+      if (screen === 'era' && audioListFor(eraId).length) {
+        mode = 'audio'; saveStore(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+      }
+      var e1g = eraMeta('e1');
+      if (e1g) { mode = 'audio'; openEra(e1g); }
+      return;
+    }
+    var miniScr = e.target.closest('#miniScript');
+    if (miniScr) {
+      aState.scriptOpen = true;
+      if (screen === 'era' && audioListFor(eraId).length) {
+        mode = 'audio'; saveStore(); render();
+        setTimeout(function () { scrollPlayerIntoView(); }, 60);
+      } else {
+        var e1s = eraMeta('e1');
+        if (e1s) { mode = 'audio'; openEra(e1s); }
+        setTimeout(function () { scrollPlayerIntoView(); }, 140);
+      }
+      return;
+    }
+    var miniPlay = e.target.closest('#miniPlay');
+    if (miniPlay) { togglePlay(); return; }
     var fBtn = e.target.closest('.fchip');
     if (fBtn) {
       var f = fBtn.getAttribute('data-filter');
@@ -1197,6 +2056,7 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
   if (screen === 'era' && !era) screen = 'home';
   if (screen === 'era') {
     if (compareId === '' && era && era.compare && era.compare[0]) compareId = era.compare[0].id;
+    if (mode === 'audio' && !audioListFor(eraId).length) mode = 'flash';
     if (mode === 'quiz' && !quiz) startQuiz(filterQuiz);
   }
   render();
