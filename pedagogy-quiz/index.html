@@ -236,9 +236,17 @@ body.has-mini .app { padding-bottom: 92px; }
 .seg.aud-seg { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); }
 .seg.aud-seg button { font-size: .78rem; padding: 7px 2px; text-align: center; }
 
-.aud-tools { margin-top: 12px; }
-.aud-scriptbtn { width: 100%; font-family: inherit; font-size: .88rem; font-weight: 700; border-radius: 13px; padding: 11px 12px; border: 1.5px solid #d8d4f5; background: #fff; color: var(--accent-dark); cursor: pointer; }
-.aud-scriptbtn.on { background: var(--accent-soft); }
+.aud-tools { margin-top: 13px; }
+.aud-scriptbtn {
+  width: 100%; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-family: inherit; font-size: 1.14rem; font-weight: 700; letter-spacing: -.2px; line-height: 1.3;
+  border-radius: 17px; padding: 11px 14px; border: 2px solid var(--accent); background: var(--accent); color: #fff;
+  cursor: pointer; box-shadow: 0 8px 20px rgba(79, 70, 200, .30);
+}
+.aud-scriptbtn .scrbtn-sub { font-size: .76rem; font-weight: 400; opacity: .92; }
+.aud-scriptbtn:active { transform: scale(.985); }
+.aud-scriptbtn.on { background: #fff; color: var(--accent-dark); border-color: var(--accent); box-shadow: none; }
+.aud-scriptbtn.on .scrbtn-sub { color: var(--ink2); opacity: 1; }
 
 .aud-cards { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 11px; }
 .aud-cardslbl { font-size: .74rem; color: var(--muted); margin-bottom: 7px; }
@@ -247,15 +255,45 @@ body.has-mini .app { padding-bottom: 92px; }
 .acard .acard-no { font-size: .66rem; font-weight: 700; color: var(--accent-dark); background: #fff; border-radius: 6px; padding: 1px 5px; }
 .acard:active { background: var(--accent-soft); }
 
-.scriptbox { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 13px 12px 5px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+/* ---------- script (대본 같이 보기) ---------- */
+.scriptbox { background: #fff; border: 1.5px solid #d8d4f5; border-radius: 20px; box-shadow: var(--shadow-sm); margin-bottom: 12px; overflow: hidden; --scr-fs: 16.5px; }
+.scriptbox.scr-fs-1 { --scr-fs: 19.5px; }
+.scriptbox.scr-fs-2 { --scr-fs: 23px; }
+.scriptscroll { position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; max-height: clamp(240px, 46vh, 520px); overscroll-behavior: contain; }
+.scriptbar { position: sticky; top: 0; z-index: 4; background: #fff; padding: 11px 11px 9px; border-bottom: 1px solid var(--line); box-shadow: 0 4px 10px rgba(38, 32, 78, .05); }
 .scripthead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 1px 8px; }
-.scripthead h3 { margin: 0; font-size: .92rem; }
-.scripthead span { font-size: .7rem; color: var(--muted); }
-.scr-p { margin: 0 0 9px; padding: 9px 11px; border-radius: 12px; background: #faf9f5; border: 1px solid var(--line2); }
-.scr-line { display: block; font-size: .9rem; line-height: 1.72; color: var(--ink2); }
-.scr-line.scr-h { font-weight: 700; color: var(--ink); font-size: .96rem; margin-bottom: 2px; }
-.scr-line.scr-ans { color: #0c6b50; font-weight: 700; }
-.scr-line.scr-key { color: var(--accent-dark); font-weight: 700; }
+.scripthead h3 { margin: 0; min-width: 0; font-size: 1rem; font-weight: 700; letter-spacing: -.2px; line-height: 1.35; }
+.scripthead span { flex: 0 0 auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.scriptctl { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.scr-fs { display: inline-flex; align-items: center; gap: 4px; }
+.scr-fbtn { font-family: inherit; font-size: 1rem; font-weight: 700; min-width: 52px; height: 44px; padding: 0 6px; border-radius: 12px; border: 1.5px solid #c2bff8; background: #fff; color: var(--accent-dark); cursor: pointer; }
+.scr-fbtn:active { background: var(--accent-soft); }
+.scr-fbtn:disabled { opacity: .35; cursor: default; }
+.scr-fslbl { font-size: .8rem; font-weight: 700; color: var(--ink2); min-width: 60px; text-align: center; white-space: nowrap; }
+.scr-follow { font-family: inherit; font-size: .82rem; font-weight: 700; height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink2); cursor: pointer; white-space: nowrap; }
+.scr-follow.on { background: var(--accent-soft); border-color: #c2bff8; color: var(--accent-dark); }
+.scr-body { padding: 10px 11px 4px; }
+.scr-sec { border: 2px solid var(--line); border-radius: 16px; padding: 11px 11px 3px; margin-bottom: 11px; background: #fff; transition: border-color .22s ease, background .22s ease, box-shadow .22s ease; }
+.scr-sec.now { border-color: var(--accent); background: #f3f2ff; box-shadow: 0 6px 18px rgba(79, 70, 200, .18); }
+.scr-sechead { display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; padding-bottom: 9px; border-bottom: 1.5px dashed var(--line); }
+.scr-secmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+.scr-seclabel { font-size: 1.04rem; font-weight: 700; color: var(--ink); line-height: 1.35; letter-spacing: -.2px; }
+.scr-sec.now .scr-seclabel { color: var(--accent-dark); }
+.scr-sectime { font-size: .82rem; font-weight: 700; color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scr-nowbadge { display: none; font-size: .7rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 8px; padding: 3px 8px; white-space: nowrap; }
+.scr-sec.now .scr-nowbadge { display: inline-block; }
+.scr-secbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.scr-jump, .scr-loopbtn { font-family: inherit; font-size: .92rem; font-weight: 700; min-height: 46px; border-radius: 13px; padding: 7px 5px; cursor: pointer; white-space: nowrap; }
+.scr-jump { border: 2px solid #c2bff8; background: var(--accent-soft); color: var(--accent-dark); }
+.scr-jump:active { transform: scale(.97); }
+.scr-loopbtn { border: 2px solid #c2bff8; background: #fff; color: var(--accent-dark); }
+.scr-loopbtn.on { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 4px 10px rgba(13, 148, 104, .28); }
+.scr-p { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: #f8f7f2; border: 1px solid var(--line2); }
+.scr-sec.now .scr-p { background: #fff; border-color: #dedbf9; }
+.scr-line { display: block; font-size: var(--scr-fs); line-height: 1.76; color: #222a36; letter-spacing: -.1px; }
+.scr-line.scr-h { font-weight: 700; color: #101722; font-size: calc(var(--scr-fs) + 1px); margin-bottom: 2px; }
+.scr-line.scr-ans { color: #0a5c45; font-weight: 700; }
+.scr-line.scr-key { color: #302aae; font-weight: 700; }
 
 .audlist-h { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 3px 8px; font-size: .95rem; font-weight: 700; }
 .audlist-h span { font-size: .72rem; color: var(--muted); font-weight: 400; }
@@ -288,6 +326,8 @@ body.has-mini .app { padding-bottom: 92px; }
 .mini-txt b { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mini-txt span { font-size: .68rem; opacity: .75; }
 .mini-play { flex: 0 0 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; font-family: inherit; }
+.mini-scr { flex: 0 0 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.05rem; line-height: 1; padding: 0; cursor: pointer; font-family: inherit; }
+.mini-scr:active { background: rgba(255, 255, 255, .3); }
 
 /* ---------- voice toggle + repeat (A-B / 학자별) ---------- */
 .voicebox { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px 12px 11px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
@@ -538,6 +578,7 @@ body.has-mini .toast { bottom: 78px; }
     <span class="mini-emoji">🎧</span>
     <span class="mini-txt"><b id="miniTitle">—</b><span id="miniTime">0:00 / 0:00</span></span>
   </button>
+  <button class="mini-scr" id="miniScript" type="button" aria-label="대본 같이 보기" title="대본 같이 보기">📜</button>
   <button class="mini-play" id="miniPlay" type="button" aria-label="재생/일시정지">▶</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -577,6 +618,8 @@ body.has-mini .toast { bottom: 78px; }
     id: ui.audioId || null,
     rate: (typeof ui.rate === 'number' && ui.rate > 0) ? ui.rate : 1.0,
     scriptOpen: !!ui.scriptOpen,
+    scriptFont: ui.scriptFont === 2 ? 2 : (ui.scriptFont === 1 ? 1 : 0),
+    scriptFollow: ui.scriptFollow !== false,
     loadedId: null,
     voice: ui.voice === 'female' ? 'female' : 'male',
     loop: { on: false, start: null, end: null, secId: null },
@@ -585,6 +628,7 @@ body.has-mini .toast { bottom: 78px; }
     pendingPlay: false
   };
   var seeking = false;
+  var lastScrSecId = null;
 
   function loadStore() {
     try {
@@ -614,7 +658,8 @@ body.has-mini .toast { bottom: 78px; }
     store.ui = {
       screen: screen, mode: mode, filterFlash: filterFlash, filterQuiz: filterQuiz,
       front: frontMode, refTab: refTab, compareId: compareId,
-      audioId: aState.id, rate: aState.rate, scriptOpen: aState.scriptOpen, voice: aState.voice
+      audioId: aState.id, rate: aState.rate, scriptOpen: aState.scriptOpen, voice: aState.voice,
+      scriptFont: aState.scriptFont, scriptFollow: aState.scriptFollow
     };
     try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
   }
@@ -930,24 +975,123 @@ body.has-mini .toast { bottom: 78px; }
     render();
     toast(v === 'male' ? '👨 남자 버전 (추천)' : '👩 기존 버전');
   }
+  var SCR_FS_LABELS = ['보통', '크게', '아주 크게'];
+  function scrLineHtml(line) {
+    var cls = 'scr-line';
+    if (/^(첫 번째|두 번째|세 번째|네 번째|다섯 번째|자, 오늘|자, 정리|이제 엔딩|오늘은 여기까지|오늘은 발달)/.test(line)) cls += ' scr-h';
+    else if (/^방금 이 장면이 바로/.test(line)) cls += ' scr-ans';
+    else if (/^(기억할 단어는 딱 이것만|시험에 나오면 이겁니다)/.test(line)) cls += ' scr-key';
+    return '<span class="' + cls + '">' + esc(line) + '</span>';
+  }
+  function scrParaHtml(para) {
+    var lines = String(para).split('\n');
+    var inner = [];
+    for (var l = 0; l < lines.length; l++) {
+      var line = lines[l].trim();
+      if (!line) continue;
+      inner.push(scrLineHtml(line));
+    }
+    if (!inner.length) return '';
+    return '<div class="scr-p">' + inner.join('') + '</div>';
+  }
+  // 대본 문단을 ep.sections 타임코드 구간에 매핑한다.
+  // 각 구간의 첫 문단(‘첫 번째 학자…’, ‘자, 정리…’ 등)이 정확히 sections.length - 1개로 떨어질 때만 묶고,
+  // 하나라도 어긋나면 null을 돌려 구간을 억지로 붙이지 않고 원문 그대로 보여 준다.
+  function groupScriptSections(ep, paras) {
+    var secs = epSections(ep);
+    if (!secs || secs.length < 2) return null;
+    var bounds = [];
+    for (var i = 0; i < paras.length; i++) {
+      var head = String(paras[i]).replace(/^\s+/, '');
+      if (/^(첫 번째|두 번째|세 번째|네 번째|다섯 번째|여섯 번째|일곱 번째)/.test(head)) bounds.push(i);
+      else if (/^(자, 정리|자, 오늘|자, 다섯 편|자, 마지막)/.test(head)) bounds.push(i);
+    }
+    if (bounds.length !== secs.length - 1) return null;
+    var groups = [];
+    for (var s = 0; s < secs.length; s++) {
+      var from = (s === 0) ? 0 : bounds[s - 1];
+      var to = (s === secs.length - 1) ? paras.length : bounds[s];
+      groups.push({ sec: secs[s], paras: paras.slice(from, to) });
+    }
+    return groups;
+  }
+  function scriptSectionHtml(g) {
+    var s = g.sec;
+    var body = '';
+    for (var i = 0; i < g.paras.length; i++) body += scrParaHtml(g.paras[i]);
+    return '<section class="scr-sec" data-sec="' + esc(s.id) + '" id="scrSec-' + esc(s.id) + '">' +
+      '<div class="scr-sechead">' +
+        '<div class="scr-secmeta">' +
+          '<span class="scr-seclabel">' + esc(s.label) + '</span>' +
+          '<span class="scr-nowbadge">🎧 지금 듣는 중</span>' +
+          '<span class="scr-sectime">' + fmtT(s.start) + ' ~ ' + fmtT(s.end) + '</span>' +
+        '</div>' +
+        '<div class="scr-secbtns">' +
+          '<button class="scr-jump" type="button" data-secjump="' + esc(s.id) + '">▶ 여기부터</button>' +
+          '<button class="scr-loopbtn" type="button" data-scrloop="' + esc(s.id) + '" aria-pressed="false">🔁 이 구간 반복</button>' +
+        '</div>' +
+      '</div>' +
+      body +
+    '</section>';
+  }
   function scriptBodyHtml(ep) {
     var paras = String(epScript(ep) || '').split(/\n\s*\n/);
-    var out = [];
-    for (var p = 0; p < paras.length; p++) {
-      var lines = paras[p].split('\n');
-      var inner = [];
-      for (var l = 0; l < lines.length; l++) {
-        var line = lines[l].trim();
-        if (!line) continue;
-        var cls = 'scr-line';
-        if (/^(첫 번째|두 번째|세 번째|네 번째|다섯 번째|자, 오늘|자, 정리|이제 엔딩|오늘은 여기까지|오늘은 발달)/.test(line)) cls += ' scr-h';
-        else if (/^방금 이 장면이 바로/.test(line)) cls += ' scr-ans';
-        else if (/^(기억할 단어는 딱 이것만|시험에 나오면 이겁니다)/.test(line)) cls += ' scr-key';
-        inner.push('<span class="' + cls + '">' + esc(line) + '</span>');
-      }
-      out.push('<div class="scr-p">' + inner.join('') + '</div>');
+    var groups = groupScriptSections(ep, paras);
+    var fs = Math.max(0, Math.min(2, aState.scriptFont || 0));
+    var title = '📜 ' + pad2(ep.no) + ' ' + ep.title + (isMale() ? ' (남자 버전)' : '') + ' 대본';
+    var bar =
+      '<div class="scriptbar" id="scriptBar">' +
+        '<div class="scripthead"><h3>' + esc(title) + '</h3><span>보면서 들어 보세요</span></div>' +
+        '<div class="scriptctl">' +
+          '<div class="scr-fs" role="group" aria-label="대본 글자 크기">' +
+            '<button class="scr-fbtn" id="scrFontMinus" type="button" aria-label="글자 작게"' + (fs <= 0 ? ' disabled' : '') + '>가−</button>' +
+            '<span class="scr-fslbl" id="scrFsLbl">' + SCR_FS_LABELS[fs] + '</span>' +
+            '<button class="scr-fbtn" id="scrFontPlus" type="button" aria-label="글자 크게"' + (fs >= 2 ? ' disabled' : '') + '>가+</button>' +
+          '</div>' +
+          (groups
+            ? '<button class="scr-follow' + (aState.scriptFollow ? ' on' : '') + '" id="scrFollowBtn" type="button" aria-pressed="' + (aState.scriptFollow ? 'true' : 'false') + '">🎯 재생 위치 따라가기</button>'
+            : '') +
+        '</div>' +
+      '</div>';
+    var body = '';
+    if (groups) {
+      for (var g = 0; g < groups.length; g++) body += scriptSectionHtml(groups[g]);
+    } else {
+      for (var p = 0; p < paras.length; p++) body += scrParaHtml(paras[p]);
     }
-    return '<div class="scripthead"><h3>📜 ' + esc(pad2(ep.no) + ' ' + ep.title + (isMale() ? ' (남자 버전)' : '')) + ' 대본</h3><span>보면서 들어 보세요</span></div>' + out.join('');
+    return '<div class="scriptscroll" id="scriptScroll">' + bar + '<div class="scr-body" id="scrBody">' + body + '</div></div>';
+  }
+  function curSectionId() {
+    var secs = epSections(currentEp());
+    if (!secs) return null;
+    var t = audioEl.currentTime || 0;
+    var id = null;
+    for (var i = 0; i < secs.length; i++) if (t >= secs[i].start - 0.25) id = secs[i].id;
+    return id;
+  }
+  function scrollScriptToSection(id, smooth) {
+    if (!id) return;
+    var box = document.getElementById('scriptScroll');
+    if (!box) return;
+    var sec = box.querySelector('.scr-sec[data-sec="' + id + '"]');
+    if (!sec) return;
+    var bar = document.getElementById('scriptBar');
+    var barH = bar ? bar.offsetHeight : 0;
+    var top = Math.max(0, sec.offsetTop - barH - 6);
+    try { box.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' }); }
+    catch (e) { box.scrollTop = top; }
+  }
+  function scrollScriptToCurrent(smooth) {
+    if (!aState.scriptOpen) return;
+    scrollScriptToSection(curSectionId(), smooth);
+  }
+  function scrollPlayerIntoView() {
+    var card = document.getElementById('audCard');
+    if (!card) return;
+    var st = document.querySelector('.sticky');
+    var off = (st ? st.getBoundingClientRect().height : 100) + 8;
+    var top = card.getBoundingClientRect().top + (window.scrollY || 0) - off;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
   function renderAudio(view) {
     var list = episodeList();
@@ -967,7 +1111,14 @@ body.has-mini .toast { bottom: 78px; }
     var schChips = cur.scholars.map(function (s) {
       return '<button class="acard" data-topic="' + s.topic + '" type="button" aria-label="' + esc(s.name) + ' 카드로 이동">' + esc(s.name) + ' <span class="acard-no">T' + s.topic + '</span></button>';
     }).join('');
-    var scriptBlock = aState.scriptOpen ? '<div class="scriptbox" id="scriptBox">' + scriptBodyHtml(cur) + '</div>' : '';
+    var scriptBlock = aState.scriptOpen ? '<div class="scriptbox scr-fs-' + aState.scriptFont + '" id="scriptBox">' + scriptBodyHtml(cur) + '</div>' : '';
+    var scriptBtnHtml =
+      '<div class="aud-tools">' +
+        '<button class="aud-scriptbtn' + (aState.scriptOpen ? ' on' : '') + '" id="audScriptBtn" type="button" aria-expanded="' + (aState.scriptOpen ? 'true' : 'false') + '">' +
+          '<span>' + (aState.scriptOpen ? '📜 대본 접기' : '📜 대본 같이 보기') + '</span>' +
+          '<span class="scrbtn-sub">' + (aState.scriptOpen ? '누르면 대본을 접어요' : '오디오와 나란히 보며 따라 읽기') + '</span>' +
+        '</button>' +
+      '</div>';
     var male = isMale();
     var secs = epSections(cur);
     var voiceHtml =
@@ -1054,21 +1205,19 @@ body.has-mini .toast { bottom: 78px; }
           '<button class="aud-play" id="audPlay" type="button" aria-label="' + (playing ? '일시정지' : '재생') + '">' + (playing ? '⏸' : '▶') + '</button>' +
           '<button class="aud-skip" id="audFwd10" type="button">10초 ↻</button>' +
         '</div>' +
+        scriptBtnHtml +
         '<div class="aud-rate">' +
           '<span class="aud-ratelbl">배속</span>' +
           '<div class="seg aud-seg" id="audRate" role="group" aria-label="재생 배속">' + rateHtml + '</div>' +
-        '</div>' +
-        '<div class="aud-tools">' +
-          '<button class="aud-scriptbtn' + (aState.scriptOpen ? ' on' : '') + '" id="audScriptBtn" type="button" aria-expanded="' + (aState.scriptOpen ? 'true' : 'false') + '">' + (aState.scriptOpen ? '📜 대본 접기' : '📜 대본 보기') + '</button>' +
         '</div>' +
         '<div class="aud-cards">' +
           '<div class="aud-cardslbl">🧑‍🏫 이 편에 나온 학자 카드로 바로가기</div>' +
           '<div class="aud-cardchips">' + schChips + '</div>' +
         '</div>' +
       '</div>' +
+      scriptBlock +
       secHtml +
       abHtml +
-      scriptBlock +
       '<div class="audlist-h">' + list.length + '편 목록 <span>' + (male ? '한 편 6~7분' : '한 편 4~5분') + ' · 천천히</span></div>' +
       '<div class="audlist" id="audList">' + listHtml + '</div>';
 
@@ -1152,15 +1301,55 @@ body.has-mini .toast { bottom: 78px; }
       render();
       if (aState.scriptOpen) {
         setTimeout(function () {
-          var sb = document.getElementById('scriptBox');
-          if (!sb) return;
-          var st = document.querySelector('.sticky');
-          var off = (st ? st.getBoundingClientRect().height : 100) + 10;
-          var top = sb.getBoundingClientRect().top + (window.scrollY || 0) - off;
-          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          scrollPlayerIntoView();
+          scrollScriptToCurrent(false);
         }, 40);
       }
     });
+    function applyScriptFont() {
+      var sb = document.getElementById('scriptBox');
+      if (!sb) return;
+      sb.classList.remove('scr-fs-0', 'scr-fs-1', 'scr-fs-2');
+      sb.classList.add('scr-fs-' + aState.scriptFont);
+      var lbl = document.getElementById('scrFsLbl');
+      if (lbl) lbl.textContent = SCR_FS_LABELS[aState.scriptFont];
+      var mn = document.getElementById('scrFontMinus');
+      var pl = document.getElementById('scrFontPlus');
+      if (mn) mn.disabled = aState.scriptFont <= 0;
+      if (pl) pl.disabled = aState.scriptFont >= 2;
+      if (aState.scriptFollow) scrollScriptToCurrent(false);
+    }
+    var fm = document.getElementById('scrFontMinus');
+    if (fm) fm.addEventListener('click', function () {
+      if (aState.scriptFont <= 0) return;
+      aState.scriptFont--;
+      saveStore();
+      applyScriptFont();
+    });
+    var fp = document.getElementById('scrFontPlus');
+    if (fp) fp.addEventListener('click', function () {
+      if (aState.scriptFont >= 2) return;
+      aState.scriptFont++;
+      saveStore();
+      applyScriptFont();
+    });
+    var fbtn = document.getElementById('scrFollowBtn');
+    if (fbtn) fbtn.addEventListener('click', function () {
+      aState.scriptFollow = !aState.scriptFollow;
+      saveStore();
+      fbtn.classList.toggle('on', aState.scriptFollow);
+      fbtn.setAttribute('aria-pressed', aState.scriptFollow ? 'true' : 'false');
+      if (aState.scriptFollow) { scrollScriptToCurrent(true); toast('🎯 재생 위치 따라가기를 켰어요'); }
+      else toast('🎯 따라가기를 껐어요 — 대본을 자유롭게 스크롤하세요');
+    });
+    var jbtns = view.querySelectorAll('[data-secjump]');
+    for (var jb = 0; jb < jbtns.length; jb++) {
+      jbtns[jb].addEventListener('click', function () { playSection(this.getAttribute('data-secjump')); });
+    }
+    var lbtns = view.querySelectorAll('[data-scrloop]');
+    for (var lb = 0; lb < lbtns.length; lb++) {
+      lbtns[lb].addEventListener('click', function () { toggleSectionLoop(this.getAttribute('data-scrloop')); });
+    }
     var acards = view.querySelectorAll('.acard');
     for (var a = 0; a < acards.length; a++) {
       acards[a].addEventListener('click', function () { goScholar(parseInt(this.getAttribute('data-topic'), 10)); });
@@ -1174,7 +1363,9 @@ body.has-mini .toast { bottom: 78px; }
         selectEpisode(id, true);
       });
     }
+    if (aState.scriptOpen) { lastScrSecId = curSectionId(); } else { lastScrSecId = null; }
     syncAudioUi();
+    if (aState.scriptOpen) scrollScriptToCurrent(false);
   }
 
   // ---------- section loop / A-B loop ----------
@@ -1305,7 +1496,7 @@ body.has-mini .toast { bottom: 78px; }
     var nowId = null;
     if (secs) {
       for (var i = 0; i < secs.length; i++) {
-        if (curT >= secs[i].start - 0.15 && curT <= secs[i].end + 0.35) { nowId = secs[i].id; break; }
+        if (curT >= secs[i].start - 0.25) nowId = secs[i].id;
       }
     }
     var rows = document.querySelectorAll('#secList .sec-row');
@@ -1326,6 +1517,22 @@ body.has-mini .toast { bottom: 78px; }
         lb.setAttribute('aria-pressed', lon ? 'true' : 'false');
         lb.textContent = lon ? '🔁 반복 중' : '🔁 반복';
       }
+    }
+    var ssecs = document.querySelectorAll('#scriptScroll .scr-sec');
+    for (var q = 0; q < ssecs.length; q++) {
+      var qid = ssecs[q].getAttribute('data-sec');
+      ssecs[q].classList.toggle('now', qid === nowId);
+      var ql = ssecs[q].querySelector('.scr-loopbtn');
+      if (ql) {
+        var qon = !!(L.on && L.secId === qid);
+        ql.classList.toggle('on', qon);
+        ql.setAttribute('aria-pressed', qon ? 'true' : 'false');
+        ql.textContent = qon ? '🔁 반복 중' : '🔁 이 구간 반복';
+      }
+    }
+    if (nowId !== lastScrSecId) {
+      lastScrSecId = nowId;
+      if (nowId && aState.scriptOpen && isMale() && aState.scriptFollow) scrollScriptToCurrent(true);
     }
   }
   function syncAudioUi() {
@@ -1921,6 +2128,15 @@ body.has-mini .toast { bottom: 78px; }
       saveStore();
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var miniScr = e.target.closest('#miniScript');
+    if (miniScr) {
+      mode = 'audio';
+      aState.scriptOpen = true;
+      saveStore();
+      render();
+      setTimeout(function () { scrollPlayerIntoView(); scrollScriptToCurrent(false); }, 40);
       return;
     }
     var miniPlay = e.target.closest('#miniPlay');
