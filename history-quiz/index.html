@@ -7,6 +7,9 @@
 <meta name="description" content="한능검 올인원 한국사 웹앱 — 6권 시대별 허브, ①권 오디오북 2편(남자·여성 목소리 · 대본 같이 보기 · A–B 구간 반복), 핵심 카드, 기출형 4지선다 퀴즈, 연표·비교표, 빈출 체크리스트">
 <meta name="theme-color" content="#f6f1e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="한능검 올인원">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
 <style>
 @font-face {
@@ -48,6 +51,10 @@
   --shadow: 0 14px 36px rgba(60, 44, 12, .10), 0 2px 6px rgba(60, 44, 12, .06);
   --shadow-sm: 0 4px 14px rgba(60, 44, 12, .07);
   --r: 20px;
+  /* iOS standalone(홈 화면 추가) 상태바·다이나믹 아일랜드 안전 영역 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --topbar-h: calc(56px + var(--safe-top));
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,7 +75,8 @@ body {
   overflow-wrap: anywhere;
 }
 
-.app { max-width: 780px; margin: 0 auto; padding: 16px 13px 56px; }
+.app { max-width: 780px; margin: 0 auto; padding: 0 13px calc(56px + var(--safe-bottom)); }
+#homeView { padding-top: calc(16px + var(--safe-top)); }
 
 /* ---------- header ---------- */
 .top { display: flex; align-items: center; gap: 11px; margin: 2px 2px 12px; }
@@ -124,13 +132,31 @@ body {
 .hub-go { display: block; font-size: .76rem; font-weight: 700; color: var(--accent); margin-top: 6px; }
 .hub-soon { display: block; font-size: .72rem; color: #a59c8a; margin-top: auto; padding-top: 8px; }
 
+/* ---------- sticky top bar: ← 시대 목록 (항상 상태바 안전영역 아래에 고정) ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 35;
+  display: flex; align-items: center; gap: 10px;
+  height: var(--topbar-h);
+  padding: var(--safe-top) 13px 0;
+  margin: 0 -13px 6px;
+  background: rgba(247, 242, 231, .95);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border-bottom: 1px solid rgba(228, 217, 194, .85);
+}
+.topbar-title { flex: 1; min-width: 0; font-size: 1rem; font-weight: 700; color: var(--ink); letter-spacing: -.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-title .ce { font-size: 1.1rem; }
+.topbar .ch-no { flex: 0 0 auto; font-size: .76rem; }
+
 /* ---------- chapter head ---------- */
 .chhead { margin: 2px 2px 10px; }
-.chhead .chrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .backbtn {
-  font-family: inherit; font-size: .82rem; font-weight: 700; color: var(--accent-dark);
-  background: #fffdf8; border: 1px solid #d9c48e; border-radius: 99px; padding: 7px 12px; cursor: pointer;
-  box-shadow: 0 1px 2px rgba(60, 44, 12, .05);
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-family: inherit; font-size: 1.02rem; font-weight: 700; color: var(--accent-dark);
+  background: #fffdf8; border: 1.5px solid #d9c48e; border-radius: 99px;
+  padding: 0 17px; min-height: 46px; min-width: 46px; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(60, 44, 12, .09); white-space: nowrap;
 }
 .backbtn:active { background: var(--gold-soft); }
 .ch-no { font-size: .7rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 3px 8px; }
@@ -141,7 +167,7 @@ body {
 
 /* ---------- sticky sub menu (4 buttons) ---------- */
 .sticky {
-  position: sticky; top: 0; z-index: 30;
+  position: sticky; top: var(--topbar-h); z-index: 30;
   padding: 6px 0 7px; margin: 0 -3px;
   background: linear-gradient(180deg, rgba(247, 242, 231, .97) 82%, rgba(247, 242, 231, 0));
 }
@@ -521,7 +547,7 @@ table.cmp tbody th { background: #faf6ec; font-weight: 700; color: var(--ink2); 
 
 /* ---------- mini player ---------- */
 .minibar {
-  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 40;
+  position: fixed; left: 50%; bottom: calc(12px + var(--safe-bottom)); transform: translateX(-50%); z-index: 40;
   width: calc(100% - 20px); max-width: 760px; display: flex; align-items: center; gap: 8px;
   background: #1c2940; color: #fff; border-radius: 18px; padding: 8px 10px 8px 12px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
@@ -534,13 +560,13 @@ table.cmp tbody th { background: #faf6ec; font-weight: 700; color: var(--ink2); 
 .mini-play { flex: 0 0 42px; height: 42px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; font-family: inherit; }
 .mini-scr { flex: 0 0 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.05rem; line-height: 1; padding: 0; cursor: pointer; font-family: inherit; }
 .mini-scr:active { background: rgba(255, 255, 255, .3); }
-body.has-mini .app { padding-bottom: 112px; }
-body.has-mini .toast { bottom: 80px; }
+body.has-mini .app { padding-bottom: calc(112px + var(--safe-bottom)); }
+body.has-mini .toast { bottom: calc(80px + var(--safe-bottom)); }
 
 /* ---------- footer / toast ---------- */
 footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e; line-height: 1.7; }
 .toast {
-  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px); max-width: 88vw;
+  position: fixed; left: 50%; bottom: calc(22px + var(--safe-bottom)); transform: translate(-50%, 12px); max-width: 88vw;
   background: #23303f; color: #fff; font-size: .86rem; padding: 11px 16px; border-radius: 14px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: .22s; z-index: 50; text-align: center;
 }
@@ -585,6 +611,11 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
 
   <!-- ============ 시대 내부 ============ -->
   <section id="eraView" hidden>
+    <div class="topbar" id="eraTopbar">
+      <button class="backbtn" id="backHome" type="button">← 시대 목록</button>
+      <span class="topbar-title" id="topbarTitle"></span>
+      <span class="ch-no" id="topbarNo"></span>
+    </div>
     <header class="chhead" id="eraHead"></header>
     <div class="sticky">
       <nav class="subnav" id="subNav" aria-label="시대 학습 메뉴">
@@ -795,11 +826,11 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     for (var i = 0; i < era.topics.length; i++) if (c.learned.indexOf(era.topics[i].no) >= 0) learned++;
     var pct = topics ? Math.round(learned / topics * 100) : 0;
     var audN = audioListFor(eraId).length;
+    var tbT = document.getElementById('topbarTitle');
+    var tbN = document.getElementById('topbarNo');
+    if (tbT) tbT.innerHTML = '<span class="ce" aria-hidden="true">' + (meta.emoji || era.emoji || '📘') + '</span> ' + esc(era.name || '');
+    if (tbN) tbN.textContent = (meta.label || '') + (era.range || meta.range ? ' · ' + (era.range || meta.range) : '');
     el.innerHTML =
-      '<div class="chrow">' +
-        '<button class="backbtn" id="backHome" type="button">← 시대 목록</button>' +
-        '<span class="ch-no">' + esc(meta.label || '') + ' · ' + esc(era.range || meta.range || '') + '</span>' +
-      '</div>' +
       '<h1 class="chtitle"><span class="ce" aria-hidden="true">' + (meta.emoji || era.emoji || '📘') + '</span>' + esc(era.name || '') + '</h1>' +
       '<div class="chmeta">🃏 카드 ' + topics + ' · ✏️ 퀴즈 ' + era.quiz.length + ' · 📅 연표 ' + era.timeline.length + ' · ⚖️ 비교표 ' + era.compare.length + ' · ✅ 체크 ' + chkTotal() + (audN ? ' · 🎧 오디오 ' + audN + '편' : ' · 🎧 오디오 준비 중') + '</div>' +
       '<div class="progline chprog"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '% · 오답노트 ' + c.wrong.length + '</span></div>' +
@@ -1187,7 +1218,8 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
     var card = document.getElementById('audCard');
     if (!card) return;
     var st = document.querySelector('.sticky');
-    var off = (st ? st.getBoundingClientRect().height : 100) + 8;
+    var tb = document.querySelector('.topbar');
+    var off = (tb ? tb.getBoundingClientRect().height : 0) + (st ? st.getBoundingClientRect().height : 100) + 8;
     var top = card.getBoundingClientRect().top + (window.scrollY || 0) - off;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
@@ -1660,7 +1692,8 @@ footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9c927e
         var qc = document.querySelector('.qcard');
         if (!qc) return;
         var st = document.querySelector('.sticky');
-        var off = (st ? st.getBoundingClientRect().height : 100) + 10;
+        var tb = document.querySelector('.topbar');
+        var off = (tb ? tb.getBoundingClientRect().height : 0) + (st ? st.getBoundingClientRect().height : 100) + 10;
         var top = qc.getBoundingClientRect().top + (window.scrollY || 0) - off;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }, 40);

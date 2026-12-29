@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="큐알교육학">
+<meta name="mobile-web-app-capable" content="yes">
 <title>큐알교육학 올인원 — 8단원 오디오북 30편 · 학자별 오디오 · 클래스카드 · 퀴즈</title>
 <meta name="description" content="큐알교육학 올인원 웹앱 — 8단원 허브, 1단원 교육심리 학자별 오디오 5편, 2~8단원 오디오북 25편(대본·구간 반복), 클래스카드 플래시카드, 4지선다 퀴즈, 비교표·장면 색인">
 <meta name="theme-color" content="#f4f2ec">
@@ -44,6 +48,10 @@
   --shadow: 0 14px 36px rgba(38, 32, 78, .10), 0 2px 6px rgba(38, 32, 78, .05);
   --shadow-sm: 0 4px 14px rgba(38, 32, 78, .07);
   --r: 20px;
+  /* iOS standalone(홈 화면 추가) 상태바·다이나믹 아일랜드 안전 영역 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --topbar-h: calc(56px + var(--safe-top));
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -64,8 +72,9 @@ body {
   overflow-wrap: anywhere;
 }
 
-.app { max-width: 780px; margin: 0 auto; padding: 16px 13px 56px; }
-body.has-mini .app { padding-bottom: 92px; }
+.app { max-width: 780px; margin: 0 auto; padding: 0 13px calc(56px + var(--safe-bottom)); }
+#homeView { padding-top: calc(16px + var(--safe-top)); }
+body.has-mini .app { padding-bottom: calc(92px + var(--safe-bottom)); }
 
 /* ---------- header ---------- */
 .top { display: flex; align-items: center; gap: 11px; margin: 2px 2px 12px; }
@@ -119,13 +128,31 @@ body.has-mini .app { padding-bottom: 92px; }
 .hub-go { display: block; font-size: .76rem; font-weight: 700; color: var(--accent); margin-top: 6px; }
 .hub-soon { display: block; font-size: .72rem; color: #a2a6ae; margin-top: auto; padding-top: 8px; }
 
+/* ---------- sticky top bar: ← 단원 목록 (항상 상태바 안전영역 아래에 고정) ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 35;
+  display: flex; align-items: center; gap: 10px;
+  height: var(--topbar-h);
+  padding: var(--safe-top) 13px 0;
+  margin: 0 -13px 6px;
+  background: rgba(247, 245, 240, .95);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border-bottom: 1px solid rgba(226, 221, 210, .85);
+}
+.topbar-title { flex: 1; min-width: 0; font-size: 1rem; font-weight: 700; color: var(--ink); letter-spacing: -.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-title .ce { font-size: 1.1rem; }
+.topbar .ch-no { flex: 0 0 auto; font-size: .76rem; }
+
 /* ---------- chapter head ---------- */
 .chhead { margin: 2px 2px 10px; }
-.chhead .chrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .backbtn {
-  font-family: inherit; font-size: .82rem; font-weight: 700; color: var(--accent-dark);
-  background: #fff; border: 1px solid #d8d5f7; border-radius: 99px; padding: 7px 12px; cursor: pointer;
-  box-shadow: 0 1px 2px rgba(38, 32, 78, .05);
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-family: inherit; font-size: 1.02rem; font-weight: 700; color: var(--accent-dark);
+  background: #fff; border: 1.5px solid #c5c1f6; border-radius: 99px;
+  padding: 0 17px; min-height: 46px; min-width: 46px; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(38, 32, 78, .09); white-space: nowrap;
 }
 .backbtn:active { background: var(--accent-soft); }
 .ch-no { font-size: .72rem; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 8px; padding: 3px 8px; }
@@ -136,7 +163,7 @@ body.has-mini .app { padding-bottom: 92px; }
 
 /* ---------- sticky sub menu (4 buttons) ---------- */
 .sticky {
-  position: sticky; top: 0; z-index: 30;
+  position: sticky; top: var(--topbar-h); z-index: 30;
   padding: 6px 0 7px; margin: 0 -3px;
   background: linear-gradient(180deg, rgba(246, 244, 239, .97) 82%, rgba(246, 244, 239, 0));
 }
@@ -319,7 +346,7 @@ body.has-mini .app { padding-bottom: 92px; }
 
 /* ---------- mini player ---------- */
 .minibar {
-  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 40;
+  position: fixed; left: 50%; bottom: calc(12px + var(--safe-bottom)); transform: translateX(-50%); z-index: 40;
   width: calc(100% - 20px); max-width: 760px; display: flex; align-items: center; gap: 8px;
   background: #1f2433; color: #fff; border-radius: 18px; padding: 8px 10px 8px 12px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
@@ -518,12 +545,12 @@ table.cmp tr.hl td { background: #fff7d8; }
 /* ---------- footer / toast ---------- */
 footer { margin-top: 26px; text-align: center; font-size: .72rem; color: #9aa0ab; line-height: 1.7; }
 .toast {
-  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px); max-width: 88vw;
+  position: fixed; left: 50%; bottom: calc(22px + var(--safe-bottom)); transform: translate(-50%, 12px); max-width: 88vw;
   background: #1f2933; color: #fff; font-size: .86rem; padding: 11px 16px; border-radius: 14px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: .22s; z-index: 50; text-align: center;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-body.has-mini .toast { bottom: 78px; }
+body.has-mini .toast { bottom: calc(78px + var(--safe-bottom)); }
 
 @media (min-width: 560px) {
   .filters { grid-template-columns: repeat(4, 1fr); }
@@ -560,6 +587,11 @@ body.has-mini .toast { bottom: 78px; }
 
   <!-- ============ 단원 내부 ============ -->
   <section id="chapterView" hidden>
+    <div class="topbar" id="chapterTopbar">
+      <button class="backbtn" id="backHome" type="button">← 단원 목록</button>
+      <span class="topbar-title" id="topbarTitle"></span>
+      <span class="ch-no" id="topbarNo"></span>
+    </div>
     <header class="chhead" id="chapterHead"></header>
     <div class="sticky">
       <nav class="subnav" id="subNav" aria-label="단원 학습 메뉴">
@@ -785,13 +817,10 @@ body.has-mini .toast { bottom: 78px; }
     if (!el) return;
     var meta = chMeta(chId) || {};
     var name = String((chapter && chapter.label) || meta.label || meta.name || '').replace(/^\d+단원\s*/, '') || (meta.name || '');
+    setTopbar(meta, name);
     if (!chapter) {
       var al = episodeList();
       el.innerHTML =
-        '<div class="chrow">' +
-          '<button class="backbtn" id="backHome" type="button">← 단원 목록</button>' +
-          '<span class="ch-no">' + (meta.no || 1) + '단원</span>' +
-        '</div>' +
         '<h1 class="chtitle"><span class="ce" aria-hidden="true">' + (meta.emoji || '📘') + '</span>' + esc(name) + '</h1>' +
         '<div class="chmeta">' + (meta.topics ? meta.topics + '토픽 · ' : '') + '🎧 오디오 ' + al.length + '편 · 총 ' + durClock(listDur(al)) + ' · 대본·구간 반복</div>';
       setChapterFoot(meta, name);
@@ -802,15 +831,17 @@ body.has-mini .toast { bottom: 78px; }
     var learned = c.learned.length;
     var pct = topics ? Math.round(learned / topics * 100) : 0;
     el.innerHTML =
-      '<div class="chrow">' +
-        '<button class="backbtn" id="backHome" type="button">← 단원 목록</button>' +
-        '<span class="ch-no">' + (chapter.no || meta.no || 1) + '단원</span>' +
-      '</div>' +
       '<h1 class="chtitle"><span class="ce" aria-hidden="true">' + (meta.emoji || '📘') + '</span>' + esc(name) + '</h1>' +
       '<div class="chmeta">' + topics + '토픽 · ' + chapter.quiz.length + '문제 · 🎧 오디오 ' + episodeList().length + '편' + (episodeList().length ? ' · 총 ' + durClock(listDur(episodeList())) : '') + '</div>' +
       '<div class="progline chprog"><span>외운 카드 <b>' + learned + '</b> / ' + topics + '</span><span>' + pct + '% · 오답노트 ' + c.wrong.length + '</span></div>' +
       '<div class="prog"><i style="width:' + pct + '%"></i></div>';
     setChapterFoot(meta, name);
+  }
+  function setTopbar(meta, name) {
+    var t = document.getElementById('topbarTitle');
+    var n = document.getElementById('topbarNo');
+    if (t) t.innerHTML = '<span class="ce" aria-hidden="true">' + (meta.emoji || '📘') + '</span> ' + esc(name || '');
+    if (n) n.textContent = ((chapter && chapter.no) || meta.no || 1) + '단원';
   }
   function setChapterFoot(meta, name) {
     var foot = document.getElementById('chapterFoot');
@@ -1215,7 +1246,8 @@ body.has-mini .toast { bottom: 78px; }
     var card = document.getElementById('audCard');
     if (!card) return;
     var st = document.querySelector('.sticky');
-    var off = (st ? st.getBoundingClientRect().height : 100) + 8;
+    var tb = document.querySelector('.topbar');
+    var off = (tb ? tb.getBoundingClientRect().height : 0) + (st ? st.getBoundingClientRect().height : 100) + 8;
     var top = card.getBoundingClientRect().top + (window.scrollY || 0) - off;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
