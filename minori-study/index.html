@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Minori">
+<meta name="description" content="Minori · 임용 — 한국사·교육학·지구과학 임용 준비 학습 기록·계획·주간 리포트">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>Minori · 임용</title>
+<style>
+:root{
+  --bg:#FAF7F0; --card:#FFFDF8; --white:#FFFFFF; --line:#E7E1D3; --line-soft:#EFEADF;
+  --teal:#1F3B3F; --teal-2:#2E5357; --ink:#1F3B3F; --muted:#646C69; --faint:#8B908C;
+  --gold:#B38036; --gold-2:#C48F3A; --gold-soft:#F3E7D2; --gold-pale:#FBF3E4;
+  --blue:#4A7FB5; --hist:#1F3B3F; --edu:#C48F3A; --geo:#4A7FB5;
+  --orange:#DE7B3A; --recblue:#3D6FE0; --track:#EEE9DE;
+  --r-lg:18px; --r-md:14px; --r-sm:10px;
+  --tabbar:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#EDE7DA;color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;letter-spacing:-0.01em;word-break:keep-all;
+}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+#app{
+  max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);
+  position:relative;padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 24px);
+  box-shadow:0 0 0 1px rgba(31,59,63,.05);
+}
+
+/* ── 상단 브랜드 헤더 ─────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(250,247,240,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:calc(env(safe-area-inset-top) + 14px) 18px 0;
+}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);min-height:52px}
+.brand{display:flex;align-items:baseline;gap:3px;min-width:0;flex:0 0 auto}
+.brand-mark{width:15px;height:18px;flex:0 0 auto;align-self:center;color:var(--gold-2);margin-right:2px;transform:translateY(1px)}
+.brand-word{font-family:'Hahmlet','Pretendard','Noto Sans CJK KR',serif;font-weight:800;font-size:24px;color:var(--gold);letter-spacing:0;line-height:1.1;white-space:nowrap}
+.brand-sub{font-size:14px;font-weight:700;color:var(--teal);opacity:.64;margin-left:5px;letter-spacing:0.02em;white-space:nowrap}
+.dday-wrap{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;min-width:0;justify-content:flex-end}
+.dday{display:inline-flex;align-items:center;height:30px;padding:0 9px;border-radius:999px;background:var(--teal);color:#FFF9EC;font-size:13.5px;font-weight:700;white-space:nowrap}
+.dday.ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold-2)}
+@media (max-width:339px){.brand-sub{display:none}.dday{font-size:12.5px;padding:0 7px}}
+
+main{padding:0 20px}
+.view{animation:fade .18s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+
+/* ── 공통 ─────────────────────────────────────── */
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.sec{padding:22px 0 20px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec-flush{padding-top:0}
+.kicker{font-size:15px;font-weight:700;color:var(--gold);letter-spacing:-0.01em}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.tiny{font-size:13px}
+.tealb{color:var(--teal)}
+.goldb{color:var(--gold)}
+.hl{background:linear-gradient(transparent 55%, #F2DFBE 55%);font-weight:800;color:var(--teal);padding:0 1px;border-radius:2px}
+.hl-gold{color:var(--gold);font-weight:800;background:none;padding:0}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.block-head h2{font-size:21px;font-weight:800;letter-spacing:-0.03em;line-height:1.25}
+.block-head .side{font-size:15px;color:var(--muted);white-space:nowrap}
+.date-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 14px}
+.date-row h1{font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+.date-row .stamp{font-size:15px;color:var(--muted);white-space:nowrap}
+
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px}
+.card + .card{margin-top:12px}
+.card h2{font-size:20px;font-weight:800;letter-spacing:-0.03em}
+.sub-text{font-size:15px;color:var(--muted);line-height:1.55}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:700;border:1.5px solid transparent;transition:transform .06s ease, background .15s ease;white-space:nowrap;text-align:center}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:var(--teal);color:#FFF9EC}
+.btn.gold{background:var(--gold-2);color:#fff}
+.btn.outline{background:var(--white);border-color:#B9C4C2;color:var(--teal)}
+.btn.outline-gold{background:var(--white);border-color:var(--gold-2);color:var(--gold)}
+.btn.quiet{background:#F3EFE5;color:var(--teal)}
+.btn.danger{background:#FBF0EC;color:#A4482C;border-color:#E9C7B9}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.full{width:100%}
+.btn.sm{min-height:40px;font-size:15px;padding:0 12px;border-radius:10px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--muted);flex:0 0 auto}
+.icon-btn:active{background:#EFEADF}
+.icon-btn svg{width:21px;height:21px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ── 오늘: 히어로 ─────────────────────────────── */
+.hero{padding:2px 0 4px}
+.bigtime{font-size:clamp(46px,15.2vw,68px);font-weight:800;color:var(--teal);letter-spacing:-0.035em;line-height:1.08;margin-top:2px}
+.pbar{height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:8px}
+.pbar > i{display:block;height:100%;width:0;border-radius:99px;background:var(--gold-2);transition:width .4s ease}
+.rate-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;font-size:17px;color:var(--muted)}
+.rate-row b{font-size:22px;font-weight:800;color:var(--teal);letter-spacing:-0.02em}
+.next-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:16px;font-size:16px;text-align:left}
+.next-row .nx{color:var(--teal);font-weight:700}
+.next-row .nx small{font-weight:500;color:var(--muted);font-size:15px}
+.next-row svg{flex:0 0 auto;width:20px;height:20px;color:var(--muted)}
+
+/* 타이머 */
+.timer-now{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:800;color:var(--teal);letter-spacing:-0.01em}
+.timer-now svg{width:21px;height:21px}
+.timer-now.idle{color:var(--faint)}
+.subj-chips{display:flex;gap:6px;margin:4px 0 12px}
+.chip{flex:1 1 0;min-width:0;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);font-size:14.5px;font-weight:700;letter-spacing:-0.035em;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;white-space:nowrap;overflow:hidden}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted));flex:0 0 auto}
+@media (max-width:379px){.chip{font-size:13.5px;gap:4px}.chip .dot{width:7px;height:7px}}
+.chip.on{border-color:var(--c,var(--teal));color:var(--teal);background:var(--white);box-shadow:inset 0 0 0 1px var(--c,var(--teal))}
+.chip.on[data-c="edu"]{background:var(--gold-pale)}
+.chip.on[data-c="geo"]{background:#EEF4FA}
+.chip.on[data-c="history"]{background:#EEF2F1}
+.field{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);padding:10px 13px;font-size:16px;outline:none}
+.field:focus{border-color:var(--teal-2);box-shadow:0 0 0 3px rgba(31,59,63,.08)}
+.field::placeholder{color:#9BA09C}
+textarea.field{resize:vertical;min-height:78px;line-height:1.5}
+.timer-btns{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin-top:10px}
+.timer-btns .btn{min-height:52px;font-size:17px}
+.btn.rec-ready{background:var(--gold-2);color:#fff;border-color:var(--gold-2)}
+.quick-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.quick-add .qlabel{font-size:15px;color:var(--muted);margin-right:2px}
+.quick-add .qbtn{min-height:44px;padding:0 12px;border-radius:999px;background:#F3EFE5;font-size:15px;font-weight:700;color:var(--teal)}
+.quick-add .qbtn:active{background:#EAE3D3}
+.quick-add .direct{display:flex;gap:6px;align-items:center;flex:1 1 150px;min-width:150px}
+.quick-add .direct input{flex:1;min-width:0;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);text-align:center;padding:0 8px;font-size:16px;outline:none;-moz-appearance:textfield}
+.quick-add .direct input::-webkit-outer-spin-button,.quick-add .direct input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.quick-add .direct button{min-height:44px;padding:0 14px;border-radius:999px;background:var(--teal);color:#FFF9EC;font-size:15px;font-weight:700;white-space:nowrap}
+
+/* 교육학 한 줄 카드 */
+.edu-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 16px 12px;position:relative;overflow:hidden}
+.edu-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.edu-top .kicker{display:inline-flex;align-items:center;gap:6px}
+.edu-idx{font-size:14px;color:var(--muted)}
+.edu-quote{border-left:3px solid var(--gold-2);padding:2px 0 2px 14px}
+.edu-who{font-size:15px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.edu-line{font-size:19px;font-weight:600;line-height:1.6;color:var(--teal);letter-spacing:-0.02em}
+.edu-kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kw{font-size:13.5px;font-weight:700;color:var(--teal);background:#F1EDE2;border-radius:999px;padding:4px 10px;line-height:1.2}
+.edu-tip{margin-top:12px;background:#F7F3E9;border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.55;color:#3A4744}
+.edu-tip b{color:var(--gold);font-weight:800;margin-right:4px}
+.edu-nav{display:flex;gap:8px;margin-top:12px}
+.edu-nav button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);font-size:15px;font-weight:700;color:var(--teal)}
+.edu-nav button:active{background:#F4F0E6}
+
+/* 오늘 할 일 카드 */
+.plan-list{display:flex;flex-direction:column;gap:10px}
+.pcard{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 6px 12px 12px;position:relative}
+.pcard .check{flex:0 0 auto;width:30px;height:30px;margin-top:1px;border-radius:50%;border:2px solid var(--sub,var(--teal));display:inline-flex;align-items:center;justify-content:center;color:transparent;background:var(--white)}
+.pcard .check svg{width:16px;height:16px}
+.pcard .pbody{flex:1;min-width:0;padding:0 2px;text-align:left;background:none;min-height:44px}
+.pcard .pbody > span:not(.pmeta):not(.pbar):not(.pdetail){display:block}
+.tl-body > span{display:block}
+.tl-body .st,.tl-body .sm{display:inline}
+.ptitle{font-size:16.5px;font-weight:700;line-height:1.42;letter-spacing:-0.02em;color:var(--ink)}
+.pdetail{font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pdetail.open{-webkit-line-clamp:unset;display:block}
+.pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px;font-size:14.5px;color:var(--muted)}
+.pmeta .sdot{width:8px;height:8px;border-radius:50%;background:var(--sub);display:inline-block}
+.pmeta .sname{font-weight:700;color:var(--sub-text,var(--teal))}
+.pmeta .opt-tag{font-size:13px;font-weight:700;color:var(--gold);background:var(--gold-pale);border-radius:6px;padding:1px 6px}
+.pbar.thin{height:4px;margin-top:8px}
+.pbar.thin > i{background:var(--sub)}
+.pcard.done{background:#F6F3EB}
+.pcard.done .ptitle{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.pcard.done .check{background:var(--sub);border-color:var(--sub);color:#fff}
+.pcard.done .pdetail{opacity:.7}
+.pcard .editbtn{align-self:center;margin-top:-2px}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;margin-top:10px;border-radius:var(--r-md);border:1.5px dashed #C9C2B1;color:var(--teal);font-size:16px;font-weight:700;background:transparent}
+.add-btn:active{background:#F4F0E5}
+.empty-box{border:1px dashed #CFC8B7;border-radius:var(--r-lg);padding:18px 16px;text-align:center;background:#FCFAF4}
+.empty-box .e-title{font-size:17px;font-weight:800;color:var(--teal);margin-bottom:4px}
+.empty-box .e-sub{font-size:15px;color:var(--muted);line-height:1.55}
+.preview-box{margin-top:14px;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 14px 6px}
+.preview-box h3{font-size:15px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.pv-item{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line-soft);font-size:15px;line-height:1.45}
+.pv-item:first-of-type{border-top:0}
+.pv-item .sdot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:7px}
+.pv-item b{font-weight:700;color:var(--ink)}
+.pv-item span.d{display:block;color:var(--muted);font-size:14px}
+
+/* 이번 주 / 타임라인 */
+.week-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.week-row .big2{font-size:25px;font-weight:800;color:var(--teal);letter-spacing:-0.02em;white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0}
+.tl-row{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft);align-items:flex-start}
+.tl-row:first-child{border-top:0}
+.tl-time{flex:0 0 52px;font-size:15px;font-weight:700;color:var(--muted);padding-top:1px}
+.tl-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:8px;background:var(--sub)}
+.tl-body{flex:1;min-width:0;font-size:15.5px;line-height:1.45}
+.tl-body .st{font-weight:700;color:var(--ink)}
+.tl-body .sm{color:var(--muted);font-size:14.5px;margin-left:4px}
+.tl-body .memo{display:block;color:var(--muted);font-size:14.5px;margin-top:1px}
+.tl-empty{font-size:15px;color:var(--muted);padding:6px 0 4px}
+
+/* ── 캘린더 ───────────────────────────────────── */
+.cal-top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px}
+.cal-top h1{font-size:29px;font-weight:800;letter-spacing:-0.04em}
+.cal-top .nav{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--teal)}
+.cal-top .nav:active{background:#EFEADF}
+.cal-top .nav svg{width:24px;height:24px}
+.cal-wd{display:grid;grid-template-columns:repeat(7,1fr);margin-top:6px}
+.cal-wd span{text-align:center;font-size:14px;font-weight:600;color:var(--muted);padding:6px 0 8px}
+.cal-wd span:first-child{color:#B0663F}
+.cal-wd span:last-child{color:var(--blue)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}
+.cell{position:relative;height:58px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7px;background:transparent;min-width:0}
+.cell .dnum{font-size:19px;font-weight:600;line-height:1.1;color:var(--ink)}
+.cell.out .dnum{color:#B9B7AE}
+.cell.sun .dnum{color:#B0663F}
+.cell.sat .dnum{color:var(--blue)}
+.cell .mk{height:8px;margin-top:3px;display:flex;align-items:center;justify-content:center}
+.cell .mk .rec{width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
+.cell .mk .plan{width:7px;height:7px;border-radius:50%;border:1.6px solid #6F7E7C}
+.cell .etag{font-size:11px;font-weight:800;line-height:1.1;margin-top:2px;color:var(--gold);white-space:nowrap;letter-spacing:-0.03em}
+.cell .etag.muted{color:#8B908C}
+.cell.today:not(.sel) .dnum{color:var(--gold);font-weight:800;text-decoration:underline;text-decoration-color:var(--gold-2);text-underline-offset:3px}
+.cell.sel{background:var(--teal)}
+.cell.sel .dnum{color:#FFF9EC;font-weight:800}
+.cell.sel.sun .dnum,.cell.sel.sat .dnum{color:#FFF9EC}
+.cell.sel .mk .rec{background:#F0C069}
+.cell.sel .mk .plan{border-color:#CFE0DD}
+.cell.sel .etag{color:#F0C069}
+.cell.sel .etag.muted{color:#C9D6D4}
+.cell:active:not(.sel){background:#F0EBDD}
+.cal-legend{display:flex;align-items:center;gap:14px;padding:10px 2px 4px;font-size:14px;color:var(--muted)}
+.cal-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.cal-legend .lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cal-legend .lg i.rec{background:var(--gold-2)}
+.cal-legend .lg i.plan{border:1.6px solid #6F7E7C}
+.cal-legend .sp{flex:1}
+.cal-legend .todaybtn{min-height:44px;padding:0 12px;font-size:15px;font-weight:700;color:var(--teal);border-radius:10px}
+.cal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.cal-actions .btn{min-height:50px;font-size:15.5px;padding:0 8px}
+.cal-hint{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* ── 리포트 ───────────────────────────────────── */
+.page-head{display:flex;align-items:center;justify-content:space-between;padding:22px 0 10px}
+.page-head h1{font-size:29px;font-weight:800;letter-spacing:-0.04em}
+.page-head svg{width:26px;height:26px;color:var(--gold-2)}
+.seg-tabs{display:flex;border-bottom:1px solid var(--line);margin-top:4px}
+.seg-tabs button{flex:1;min-height:48px;font-size:16px;font-weight:700;color:var(--muted);position:relative;padding-bottom:2px}
+.seg-tabs button.on{color:var(--teal)}
+.seg-tabs button.on::after{content:'';position:absolute;left:14%;right:14%;bottom:-1px;height:3px;background:var(--gold-2);border-radius:3px 3px 0 0}
+.range-line{font-size:15px;color:var(--muted);padding:12px 0 14px}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 14px 12px;min-width:0}
+.kpi .kl{font-size:14.5px;color:var(--muted);white-space:nowrap}
+.kpi .kv{font-size:29px;font-weight:800;color:var(--teal);letter-spacing:-0.03em;line-height:1.2;margin-top:2px;white-space:nowrap}
+.kpi .kv small{font-size:17px;font-weight:700;margin-left:1px}
+.kpi .ks{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.4}
+.kpi .ks.up{color:var(--gold);font-weight:700}
+.card-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.card-title-row .side{font-size:14px;color:var(--muted);white-space:nowrap}
+.legend-gold{color:var(--gold);font-weight:700}
+.hbar{padding:10px 0 4px}
+.hb-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:16px}
+.hb-top .nm{font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.hb-top .nm i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.hb-top .vals b{font-weight:800;color:var(--teal)}
+.hb-top .vals em{font-style:normal;color:var(--muted);font-size:14px;margin-left:6px}
+.hb-track{height:6px;border-radius:99px;background:var(--track);margin-top:6px;overflow:hidden}
+.hb-track > i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.hb-track.prev{height:4px;margin-top:4px}
+.hb-track.prev > i{background:var(--gold-2)}
+.vbars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;align-items:end}
+.vbar{display:flex;flex-direction:column;align-items:center;min-width:0}
+.vcol{width:100%;max-width:64px;height:132px;background:#F1EDE3;border-radius:14px;display:flex;align-items:flex-end;overflow:hidden}
+.vcol > i{display:block;width:100%;border-radius:14px 14px 4px 4px;transition:height .4s ease;min-height:0}
+.vbar .vn{font-size:15px;font-weight:700;margin-top:8px;text-align:center;white-space:nowrap}
+.vbar .vv{font-size:14px;color:var(--muted);text-align:center}
+.most{margin-top:16px;border-radius:var(--r-md);background:linear-gradient(135deg,#F2EAD9,#FBF7EE);padding:14px 16px}
+.most .ml{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+.most .mn{font-size:23px;font-weight:800;color:var(--teal);letter-spacing:-0.02em;margin-top:2px}
+.most .ms{font-size:15px;color:var(--muted);margin-top:2px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px -4px 0;padding:0 4px 4px}
+table.detail{border-collapse:collapse;min-width:520px;width:100%;font-size:15px}
+table.detail th,table.detail td{border-bottom:1px solid var(--line-soft);padding:9px 6px;text-align:right;white-space:nowrap}
+table.detail th{font-size:13.5px;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--line);background:#F8F5EE}
+table.detail th:first-child,table.detail td:first-child{text-align:left;position:sticky;left:0;background:inherit}
+table.detail td:first-child{font-weight:700;background:var(--white)}
+table.detail th:first-child{background:#F8F5EE}
+table.detail tr:last-child td{border-bottom:0}
+table.detail td b{font-weight:800;color:var(--teal)}
+table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+.scroll-hint{font-size:13.5px;color:var(--faint);margin-top:6px}
+.chart-box{background:#FCFAF4;border:1px solid var(--line-soft);border-radius:var(--r-md);padding:10px 6px 6px;margin-top:10px}
+.chart-box svg{display:block;width:100%;height:auto}
+.chart-box text{font-size:12.5px}
+.chart-note{font-size:14px;color:var(--muted);padding:2px 8px 6px}
+.daycards{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.daycard{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px 11px;background:var(--white)}
+.daycard.best{border-color:var(--gold-2);box-shadow:inset 0 0 0 1px var(--gold-2)}
+.daycard.rest{background:#F6F5F2}
+.dc-top{display:flex;align-items:center;gap:8px}
+.dc-top b{font-size:17px;font-weight:800;letter-spacing:-0.01em}
+.dc-top .dot{width:9px;height:9px;border-radius:50%}
+.dc-top .st{font-size:15.5px;font-weight:800}
+.dc-bar{height:5px;border-radius:99px;background:#E7E4DD;margin:8px 0 7px;overflow:hidden}
+.dc-bar > i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.dc-sub{font-size:14.5px;color:var(--muted);line-height:1.45}
+.daycard.rest .dc-sub{color:var(--faint)}
+.daycard.mini{padding:8px 14px;background:#F7F6F3;border-color:#ECE8DD}
+.daycard.mini .dc-top b{font-size:15px;color:var(--muted)}
+.daycard.mini .dc-top .st{font-size:14px;color:var(--muted);font-weight:700}
+.daycard.mini .dc-mini-sub{margin-left:auto;font-size:13.5px;color:var(--faint)}
+.donut-wrap{display:flex;align-items:center;gap:16px;margin-top:12px}
+.donut{position:relative;width:118px;height:118px;flex:0 0 auto}
+.donut svg{width:118px;height:118px;transform:rotate(-90deg)}
+.donut .dg-bg{fill:none;stroke:#EEE9DE;stroke-width:11}
+.donut .dg-fg{fill:none;stroke:var(--gold-2);stroke-width:11;stroke-linecap:round;transition:stroke-dasharray .4s ease}
+.donut .dg-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .dg-txt b{font-size:25px;font-weight:800;color:var(--teal);line-height:1.1}
+.donut .dg-txt span{font-size:13px;color:var(--muted)}
+.donut-side{flex:1;min-width:0}
+.donut-side p{font-size:15px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.donut-side p b{color:var(--teal)}
+.drow{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14.5px}
+.drow .dn{flex:0 0 74px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .dt{flex:1;height:6px;border-radius:99px;background:#EEE9DE;overflow:hidden}
+.drow .dt > i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.drow .dv{flex:0 0 auto;color:var(--muted);font-weight:700;font-size:14px}
+.interp{font-size:16.5px;line-height:1.65;color:#33413E;margin-top:6px}
+.rec-total{background:#F7F4EC;border-radius:var(--r-md);padding:14px 16px;margin-top:10px}
+.rec-total .rl{font-size:14px;color:var(--muted)}
+.rec-total .rv{font-size:31px;font-weight:800;letter-spacing:-0.03em;color:var(--teal);line-height:1.2}
+.rec-total .rv small{font-size:17px;font-weight:600;color:var(--muted);margin-left:4px}
+.rec-total .rv em{font-style:normal;font-size:15px;font-weight:700;color:var(--gold);margin-left:8px}
+.rec-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-top:8px;background:var(--white)}
+.rec-item .rdot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.rec-item .rmain{flex:1;min-width:0}
+.rec-item .rn{font-size:16px;font-weight:800}
+.rec-item .rs{font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+.rec-item .rt{font-size:17px;font-weight:800;color:var(--teal);white-space:nowrap}
+.rec-item.weak{border-color:#EAD6BB}
+
+/* 총평 카드 (AI 슬롯 포함) */
+.review{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 16px 14px}
+.review .rv-k{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.review .quote{border-left:3px solid var(--gold-2);padding:2px 0 2px 14px;font-size:18.5px;font-weight:500;line-height:1.68;color:var(--ink);letter-spacing:-0.02em}
+.review .quote p + p{margin-top:8px}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#fff;background:var(--teal);border-radius:999px;padding:4px 11px;margin-bottom:8px;letter-spacing:0}
+.ai-badge i{width:7px;height:7px;border-radius:50%;background:#F0C069;display:inline-block}
+.ai-meta{font-size:13.5px;color:var(--faint);margin-top:6px}
+.ai-slot{margin-top:12px;border-radius:12px;background:#F7F4EC;border:1px dashed #D3CCBB;padding:11px 13px;font-size:14.5px;color:var(--muted);line-height:1.55}
+.metric-note{margin-top:12px;background:#F4F2EC;border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.55;color:#47524F}
+.metric-note b{color:var(--teal);font-weight:800}
+.review .ai-btn{margin-top:12px}
+.review .split{height:1px;background:var(--line);margin:13px 0 12px}
+.review .sub-k{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px}
+
+/* ── 계획 관리 ────────────────────────────────── */
+.goal-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.goal-row:first-of-type{border-top:0}
+.goal-row .gn{flex:1;min-width:0;font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.goal-row .gn i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:44px;height:44px;border-radius:12px;background:#F3EFE5;font-size:22px;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.stepper button:active{background:#E9E2D2}
+.stepper input{width:62px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);text-align:center;font-size:16px;font-weight:700;outline:none;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.goal-sum{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.goal-sum b{font-size:20px;font-weight:800;color:var(--teal)}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.mini-list{margin-top:12px}
+.mini-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line-soft);font-size:15px;min-height:44px}
+.mini-row .mr-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.mini-row .mr-main{flex:1;min-width:0}
+.mini-row .mr-t{font-weight:700;line-height:1.4}
+.mini-row .mr-s{font-size:14px;color:var(--muted)}
+.search-wrap{position:relative;margin-top:10px}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted)}
+.search-wrap input{padding-left:38px}
+.edu-list{margin-top:12px;display:flex;flex-direction:column}
+.edu-acc{border-top:1px solid var(--line-soft)}
+.edu-acc-head{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:9px 2px;text-align:left}
+.edu-acc-head .who{font-size:16px;font-weight:800;color:var(--teal);white-space:nowrap}
+.edu-acc-head .nm{flex:1;min-width:0;font-size:15px;color:#3F4D4A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edu-acc-head .unit{font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap}
+.edu-acc-head .mine{font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:1px 5px;white-space:nowrap}
+.edu-acc-head svg{width:18px;height:18px;color:var(--muted);transition:transform .15s ease;flex:0 0 auto}
+.edu-acc.open .edu-acc-head svg{transform:rotate(180deg)}
+.edu-acc-body{display:none;padding:0 2px 14px}
+.edu-acc.open .edu-acc-body{display:block}
+.edu-acc-body .line{font-size:16.5px;line-height:1.6;font-weight:600;color:var(--teal);border-left:3px solid var(--gold-2);padding-left:12px}
+.edu-acc-body .tip{font-size:15px;color:#47524F;line-height:1.55;margin-top:8px;background:#F7F3E9;border-radius:10px;padding:9px 11px}
+.edu-acc-body .row-end{display:flex;justify-content:flex-end;margin-top:8px}
+.edu-count{font-size:14px;color:var(--muted);margin-top:8px}
+.backup-area{margin-top:10px}
+.backup-area textarea{min-height:92px;font-size:13px;font-family:ui-monospace,'Menlo',monospace;line-height:1.4}
+.backup-msg{font-size:14.5px;color:var(--gold);font-weight:700;min-height:22px;margin-top:8px}
+
+/* ── 탭바 ─────────────────────────────────────── */
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;
+  background:rgba(250,247,240,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tab{position:relative;height:var(--tabbar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#7B8481;font-size:14px;font-weight:600}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--teal);font-weight:800}
+.tab.on::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:3.5px;background:var(--gold-2);border-radius:0 0 3px 3px}
+.tab:active{background:rgba(31,59,63,.04)}
+
+/* ── 시트(모달) ───────────────────────────────── */
+.sheet-wrap{position:fixed;inset:0;z-index:80;display:none}
+.sheet-wrap.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(20,36,38,.42);animation:fadebg .2s ease}
+@keyframes fadebg{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;max-height:88vh;overflow-y:auto;
+  background:var(--bg);border-radius:22px 22px 0 0;padding:8px 20px calc(env(safe-area-inset-bottom) + 18px);
+  box-shadow:0 -10px 40px rgba(20,36,38,.18);animation:up .22s ease}
+@keyframes up{from{transform:translate(-50%,24px);opacity:.5}to{transform:translate(-50%,0);opacity:1}}
+.sheet-grip{width:42px;height:5px;border-radius:99px;background:#D3CCBB;margin:4px auto 12px}
+.sheet h3{font-size:21px;font-weight:800;letter-spacing:-0.03em;margin-bottom:4px}
+.sheet .sh-sub{font-size:14.5px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.sheet .sh-field{margin-top:12px}
+.sheet .sh-field > label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.sheet .sh-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:18px}
+.sheet .sh-actions.one{grid-template-columns:1fr}
+.sheet .sh-actions.three{grid-template-columns:auto 1fr 1.3fr}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 0}
+.tog .tl2{font-size:15.5px;font-weight:600;line-height:1.4}
+.tog .tl2 small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+.switch{position:relative;flex:0 0 auto;width:52px;height:32px;border-radius:99px;background:#D8D2C4;transition:background .15s ease}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s ease}
+.switch.on{background:var(--teal)}
+.switch.on::after{transform:translateX(20px)}
+.radio-row{display:flex;flex-direction:column;gap:8px}
+.radio-opt{display:flex;align-items:flex-start;gap:10px;min-height:52px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);text-align:left;width:100%}
+.radio-opt .rd{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid #9AA4A2;margin-top:1px;position:relative}
+.radio-opt.on{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.radio-opt.on .rd{border-color:var(--teal)}
+.radio-opt.on .rd::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--teal)}
+.radio-opt .rt2{display:block;font-size:15.5px;font-weight:700;line-height:1.4}
+.radio-opt .rs2{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.num-presets{display:flex;flex-wrap:wrap;gap:8px}
+.pbtn{min-height:46px;min-width:56px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);font-size:16px;font-weight:700;color:var(--teal)}
+.pbtn.on{border-color:var(--gold-2);background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold-2)}
+.dir-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dir-toggle button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);font-size:16px;font-weight:700;color:var(--muted)}
+.dir-toggle button.on{border-color:var(--teal);background:var(--teal);color:#FFF9EC}
+.preview-line{margin-top:14px;background:#F3F0E7;border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.5;color:#3F4D4A}
+.preview-line b{color:var(--teal)}
+.sheet .mini-num{display:flex;align-items:center;gap:8px}
+.sheet .mini-num input{width:104px;text-align:center}
+
+/* 되돌리기 바 & 토스트 */
+.undobar{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 12px);
+  width:calc(100% - 28px);max-width:492px;background:var(--teal);color:#FFF9EC;border-radius:16px;padding:10px 10px 10px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:60;box-shadow:0 8px 24px rgba(20,36,38,.28);
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;font-size:15px;line-height:1.4}
+.undobar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.undobar button{min-height:44px;padding:0 14px;border-radius:12px;background:#F0C069;color:var(--teal);font-size:15px;font-weight:800;flex:0 0 auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 84px);
+  background:rgba(31,59,63,.94);color:#FFF9EC;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;z-index:70;
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;max-width:88%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (min-width:560px){
+  body{background:#EBE5D8}
+  #app{box-shadow:0 0 0 1px rgba(31,59,63,.06), 0 20px 60px rgba(31,59,63,.07)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ── GitHub Pages 웹앱: AI 총평 붙여넣기 · 기록 요약 복사 ── */
+.review .ai-help{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:8px;text-align:center}
+.review .ai-btn + .ai-btn{margin-top:8px}
+.sheet .sh-sub b{color:var(--teal);font-weight:800}
+.sheet .ai-paste-box{min-height:170px;font-size:15.5px;line-height:1.62;word-break:break-word;white-space:pre-wrap}
+.sheet textarea.ai-paste-box[readonly]{background:#F8F5EE;color:#2C3B38}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand" aria-label="Minori 実り"><svg class="brand-mark" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 19.2V9.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 10.2c-1.7-.9-2.6-2.5-2.6-4.8 0-1.5.9-2.9 2.6-4C9.7 2.5 10.6 3.9 10.6 5.4c0 2.3-.9 3.9-2.6 4.8z" fill="currentColor" transform="rotate(-34 8 10.2)"/><path d="M8 10.2c-1.7-.9-2.6-2.5-2.6-4.8 0-1.5.9-2.9 2.6-4C9.7 2.5 10.6 3.9 10.6 5.4c0 2.3-.9 3.9-2.6 4.8z" fill="currentColor" transform="rotate(34 8 10.2)"/><path d="M8 10.2c-1.7-.9-2.6-2.5-2.6-4.8 0-1.5.9-2.9 2.6-4C9.7 2.5 10.6 3.9 10.6 5.4c0 2.3-.9 3.9-2.6 4.8z" fill="currentColor"/></svg><span class="brand-word">Minori</span><span class="brand-sub">実り</span></div>
+      <div class="dday-wrap" id="ddays"></div>
+    </div>
+  </header>
+  <main>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="하단 탭">
+  <button class="tab" data-tab="today">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z"/></svg>
+    <span>오늘</span>
+  </button>
+  <button class="tab" data-tab="calendar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h1.5M12 14h1.5M16 14h.5M8 17.5h1.5M12 17.5h1.5"/></svg>
+    <span>캘린더</span>
+  </button>
+  <button class="tab" data-tab="report">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.3 4.3 4.5 4.5v13c3.8-.2 6 .5 7.5 2 1.5-1.5 3.7-2.2 7.5-2v-13c-3.8-.2-6 .5-7.5 2zM12 6.5v13"/></svg>
+    <span>주간 리포트</span>
+  </button>
+  <button class="tab" data-tab="manage">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+    <span>계획 관리</span>
+  </button>
+</nav>
+<div class="undobar" id="undobar" role="status"><span id="undoText"></span><button id="undoBtn" type="button">되돌리기</button></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true"><div class="sheet-bg" id="sheetBg"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>window.__SP_DATA__={"plan":{"2027-01-01":[{"id":"20270101-h1","subj":"history","title":"1–2강 · 역사는 왜 배우는가, 선사 시대","detail":"최태성 심화 · 강의 66분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ②(2~9강) 대조 · 새해 첫날 — 오늘부터 40강 시작"},{"id":"20270101-e2","subj":"edu","title":"교육심리 T1–4 · 지능이론 네 갈래","detail":"p.17–18 · 전통 지능이론(스피어만·써스톤·길포드·카텔&혼) → 가드너 다중지능 → 스턴버그 삼원지능 → 골만 EQ · ★★★ T2·T3 · 새해 첫날: 해설본·오디오 사용법 10분 · 교실예시 해설본과 함께"},{"id":"20270101-g3","subj":"geo","title":"기초수학 ① 삼각함수·호도법·구면기하","detail":"①권 16쪽 PDF (개인 드라이브 > 임용준비 > 수학기초_시리즈) · sin·cos·tan 정의와 호도법, 구면 삼각형까지 훑고 예제 1개씩","min":45}],"2027-01-02":[{"id":"20270102-h1","subj":"history","title":"3–4강 · 여러 나라의 성장, 고대(고구려, 가야)","detail":"최태성 심화 · 강의 90분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ②(2~9강) 대조"},{"id":"20270102-e2","subj":"edu","title":"주말 보충 · 1단원 오디오 맛보기","detail":"선택 — 가볍게 1단원 요약 오디오(약 6분) 한 번. 밀린 것 없으면 쉬어도 좋아요.","opt":true},{"id":"20270102-g3","subj":"geo","title":"기초수학 ② 지수·로그","detail":"지수법칙·로그의 성질·상용로그 · 지진 규모(M) 계산에 쓰이는 log 들어 보기"}],"2027-01-04":[{"id":"20270104-h1","subj":"history","title":"5–6강 · 고대(백제, 신라), 고대(통일 신라, 발해)","detail":"최태성 심화 · 강의 117분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ②(2~9강) 대조"},{"id":"20270104-e2","subj":"edu","title":"교육심리 T5–8 · 지능검사·창의성·인지양식","detail":"p.19–22 · 지능검사 4종 / 창의성 교육·개발기법 7종 / 인지양식(위트킨·케이건·콜브) · ★★★ T8 · 교실예시 해설본과 함께"},{"id":"20270104-g3","subj":"geo","title":"기초수학 ③ 벡터","detail":"벡터 합·성분·내적 · 지구 자기장과 힘의 분해에 쓰이는 장면 떠올리기"}],"2027-01-05":[{"id":"20270105-h1","subj":"history","title":"7–8강 · 고대(경제, 사회), 고대(문화 1)","detail":"최태성 심화 · 강의 102분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ②(2~9강) 대조"},{"id":"20270105-e2","subj":"edu","title":"교육심리 T9–15 · 동기이론 7가지","detail":"p.23–24 · 기대×가치·성취동기(앳킨슨) / 귀인(와이너) / 목표지향성(드웩) / 자기효능감(반두라) / 자기가치(코빙턴) / 자기결정성(데시·라이언) · ★★★ T11·T15 · 교실예시 해설본과 함께"},{"id":"20270105-g3","subj":"geo","title":"기초수학 ④ 미분","detail":"도함수·편미분의 의미 · 기온 감률·지압 경도(변화율) 읽기"}],"2027-01-06":[{"id":"20270106-h1","subj":"history","title":"9강 · 고대(문화 2)","detail":"최태성 심화 · 강의 64분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ②(2~9강) 대조"},{"id":"20270106-e2","subj":"edu","title":"교육심리 T16–20 · 발달이론 ①","detail":"p.25–27 · 피아제 / 비고츠키 / 프로이트 / 에릭슨 / 마샤 · ★★★ T16·T17·T19·T20 · 교실예시 해설본과 함께"},{"id":"20270106-g3","subj":"geo","title":"기초수학 ⑤ 적분","detail":"정적분의 의미 · 넓이·부피(지각 평형, 대기 질량) 구하기"}],"2027-01-07":[{"id":"20270107-h1","subj":"history","title":"10–11강 · 고려(초기 정치), 고려(중기 정치 ~ 무신 정변)","detail":"최태성 심화 · 강의 116분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ③(10~15강) 대조"},{"id":"20270107-e2","subj":"edu","title":"교육심리 T21–27 · 발달 ② + 학습 ①","detail":"p.28–30 · 콜버그·셀만·브론펜브레너 / 파블로프·손다이크·스키너 / 반두라 관찰학습 · ★★★ T26·T27 · 교실예시 해설본과 함께"},{"id":"20270107-g3","subj":"geo","title":"고체지구 해설지 Q1–7","detail":"별책 ① 고체지구 · 문항 1~7 (7문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · ①권 시작"}],"2027-01-08":[{"id":"20270108-h1","subj":"history","title":"12강 · 고려(외교)","detail":"최태성 심화 · 강의 77분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ③(10~15강) 대조"},{"id":"20270108-e2","subj":"edu","title":"교육심리 T28–38 · 학습 ② + 기타 (1단원 끝)","detail":"p.31–35 · 인지주의(퀼러·레빈·톨만) / 정보처리이론 / 인본주의·매슬로우 / 전이·방어기제·도피기제·몰입 · ★★★ T32 · 주말에 1단원 오디오 한 번 더 · 교실예시 해설본과 함께"},{"id":"20270108-g3","subj":"geo","title":"고체지구 해설지 Q8–14","detail":"별책 ① 고체지구 · 문항 8~14 (7문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-09":[{"id":"20270109-h1","subj":"history","title":"13–14강 · 고려(경제, 사회), 고려(문화 1)","detail":"최태성 심화 · 강의 98분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ③(10~15강) 대조"},{"id":"20270109-e2","subj":"edu","title":"주말 보충 · 1단원 따라잡기","detail":"밀린 토픽 따라잡기 / 1단원 ★★★ 12개 이름표 소리 내어 말해 보기","opt":true},{"id":"20270109-g3","subj":"geo","title":"고체지구 해설지 Q15–21","detail":"별책 ① 고체지구 · 문항 15~21 (7문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-11":[{"id":"20270111-h1","subj":"history","title":"15강 · 고려(문화 2)","detail":"최태성 심화 · 강의 56분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ③(10~15강) 대조"},{"id":"20270111-e2","subj":"edu","title":"교육철학 T1–15 · 교육철학 한 바퀴 (2단원)","detail":"p.38–41 · 교육철학 기능·영역, 지식의 종류, 피터스 교육준거 / 진보·본질·항존·재건 / 실존·분석·비판·포스트모던·신자유 · 4대 교육철학 비교표 직접 그리기 · 교실예시 해설본과 함께"},{"id":"20270111-g3","subj":"geo","title":"고체지구 해설지 Q22–28","detail":"별책 ① 고체지구 · 문항 22~28 (7문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-12":[{"id":"20270112-h1","subj":"history","title":"16강 · 조선 전기(정치)","detail":"최태성 심화 · 강의 71분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ④(16~21강) 대조"},{"id":"20270112-e2","subj":"edu","title":"교육과정 T1–4 · 교육과정 유형 ① (3단원)","detail":"p.44–46 · 교육과정의 층위 / 잠재적 교육과정 / 영 교육과정 / 교과중심 교육과정 · ★★★ T2·T3 · 교실예시 해설본과 함께"},{"id":"20270112-g3","subj":"geo","title":"고체지구 해설지 Q29–34","detail":"별책 ① 고체지구 · 문항 29~34 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-13":[{"id":"20270113-h1","subj":"history","title":"17–18강 · 조선(조직), 조선 전기(외교)","detail":"최태성 심화 · 강의 114분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ④(16~21강) 대조"},{"id":"20270113-e2","subj":"edu","title":"교육과정 T5–9 · 교육과정 유형 ②","detail":"p.46–49 · 경험중심·학문중심·인간중심 / 통합 교육과정 / 역량중심 교육과정 · ★★★ T8 · 교실예시 해설본과 함께"},{"id":"20270113-g3","subj":"geo","title":"고체지구 해설지 Q35–40","detail":"별책 ① 고체지구 · 문항 35~40 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-14":[{"id":"20270114-h1","subj":"history","title":"19–20강 · 조선 전기(경제, 사회), 조선 전기(문화 1)","detail":"최태성 심화 · 강의 80분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ④(16~21강) 대조"},{"id":"20270114-e2","subj":"edu","title":"교육과정 T10–14 · 개발모형 ①","detail":"p.50–54 · 교육목표 설정·내용 선정과 조직 / 타일러 / 타바 / 스킬벡(SBCD) · ★★★ T11·T12·T13·T14 · 교실예시 해설본과 함께"},{"id":"20270114-g3","subj":"geo","title":"고체지구 해설지 Q41–46","detail":"별책 ① 고체지구 · 문항 41~46 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-15":[{"id":"20270115-h1","subj":"history","title":"21–22강 · 조선 전기(문화 2), 조선 후기(정치)","detail":"최태성 심화 · 강의 116분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑤(22~27강) 대조"},{"id":"20270115-e2","subj":"edu","title":"교육과정 T15–18 · 개발모형 ②","detail":"p.55–57 · 백워드 설계(위긴스·맥타이) / 슈왑 / 워커 / 아이즈너 · ★★★ T15·T18 · 교실예시 해설본과 함께"},{"id":"20270115-g3","subj":"geo","title":"고체지구 해설지 Q47–52","detail":"별책 ① 고체지구 · 문항 47~52 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-16":[{"id":"20270116-h1","subj":"history","title":"23–24강 · 조선 후기(조직, 외교), 조선 후기(경제)","detail":"최태성 심화 · 강의 90분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑤(22~27강) 대조"},{"id":"20270116-e2","subj":"edu","title":"주말 보충 · 3단원 따라잡기","detail":"밀린 것 따라잡기 / 개발모형 7개 학자–키워드 카드 만들기","opt":true},{"id":"20270116-g3","subj":"geo","title":"고체지구 해설지 Q53–58","detail":"별책 ① 고체지구 · 문항 53~58 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-18":[{"id":"20270118-h1","subj":"history","title":"25–26강 · 조선 후기(사회), 조선 후기(문화 1)","detail":"최태성 심화 · 강의 109분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑤(22~27강) 대조"},{"id":"20270118-e2","subj":"edu","title":"교육과정 T19–26 · 개발모형 ③ + 실제 (3단원 끝)","detail":"p.58–63 · 파이너·애플 재개념화 / 교육과정의 결정 / 스나이더·홀(CBAM) / 학교 교육과정 재구성·렌줄리 압축 / 2022 개정 교육과정 · ★★★ T24 · 교실예시 해설본과 함께"},{"id":"20270118-g3","subj":"geo","title":"고체지구 해설지 Q59–64","detail":"별책 ① 고체지구 · 문항 59~64 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · 이 파트 끝"}],"2027-01-19":[{"id":"20270119-h1","subj":"history","title":"27–28강 · 조선 후기(문화 2), 개항기(흥선 대원군)","detail":"최태성 심화 · 강의 99분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑥(28~33강) 대조"},{"id":"20270119-e2","subj":"edu","title":"교수방법·공학 T1–5 · 교육공학 기초 (4단원)","detail":"p.67–69 · 교육공학의 기초 / 벌로 SMCR / 쉐논·슈람 통신과정 / 교수매체 / 하이니히 ASSURE · ★★★ T5 · 교실예시 해설본과 함께"},{"id":"20270119-g3","subj":"geo","title":"해양 해설지 Q1–6","detail":"별책 ② 해양 · 문항 1~6 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · ②권 시작"}],"2027-01-20":[{"id":"20270120-h1","subj":"history","title":"29강 · 개항기(개항 ~ 갑신정변)","detail":"최태성 심화 · 강의 95분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑥(28~33강) 대조"},{"id":"20270120-e2","subj":"edu","title":"교수방법·공학 T6–8 · 교수설계 모형 ①","detail":"p.70–74 · 교수설계의 이해 / ADDIE / 딕과 캐리의 체제적 교수설계 · ★★★ T7·T8 · 교실예시 해설본과 함께"},{"id":"20270120-g3","subj":"geo","title":"해양 해설지 Q7–12","detail":"별책 ② 해양 · 문항 7~12 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-21":[{"id":"20270121-h1","subj":"history","title":"30강 · 개항기(동학 농민 운동~대한 제국)","detail":"최태성 심화 · 강의 101분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑥(28~33강) 대조"},{"id":"20270121-e2","subj":"edu","title":"교수방법·공학 T9–11 · 교수설계 모형 ②","detail":"p.75–76 · 조나센 CLEs / 4C/ID / 쾌속원형(RP) · ★★★ T9 · 교실예시 해설본과 함께"},{"id":"20270121-g3","subj":"geo","title":"해양 해설지 Q13–18","detail":"별책 ② 해양 · 문항 13~18 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-22":[{"id":"20270122-h1","subj":"history","title":"31강 · 국권 피탈과 저항","detail":"최태성 심화 · 강의 86분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑥(28~33강) 대조"},{"id":"20270122-e2","subj":"edu","title":"교수방법·공학 T12–15 · 교수설계 이론 ①","detail":"p.77–80 · 가네 / 메릴 CDT / 라이겔루스 정교화 / 켈러 ARCS · ★★★ T12·T13·T14·T15 · 교실예시 해설본과 함께"},{"id":"20270122-g3","subj":"geo","title":"해양 해설지 Q19–23","detail":"별책 ② 해양 · 문항 19~23 (5문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-01-23":[{"id":"20270123-h1","subj":"history","title":"32–33강 · 개항기(경제), 개항기(문화)","detail":"최태성 심화 · 강의 123분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑥(28~33강) 대조"},{"id":"20270123-e2","subj":"edu","title":"주말 보충 · 1~4단원 점검","detail":"밀린 것 따라잡기 / 1~4단원 ★★★ 이름표 훑어 보기","opt":true},{"id":"20270123-g3","subj":"geo","title":"해양 해설지 Q24–28","detail":"별책 ② 해양 · 문항 24~28 (5문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · 이 파트 끝"}],"2027-01-25":[{"id":"20270125-h1","subj":"history","title":"34강 · 일제 강점기(식민 통치)","detail":"최태성 심화 · 강의 72분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑦(34~40강) 대조"},{"id":"20270125-e2","subj":"edu","title":"교수방법·공학 T16–18 · 교수설계 이론 ②","detail":"p.81–83 · 완전학습(캐롤·블룸) / 브루너 발견학습 / 오수벨 유의미 수용학습 · ★★★ T17·T18 · 교실예시 해설본과 함께"},{"id":"20270125-g3","subj":"geo","title":"대기 해설지 Q1–6","detail":"별책 ③ 대기 · 문항 1~6 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · ③권 시작"}],"2027-01-26":[{"id":"20270126-h1","subj":"history","title":"35강 · 일제 강점기(1910년대 저항)","detail":"최태성 심화 · 강의 79분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑦(34~40강) 대조"},{"id":"20270126-e2","subj":"edu","title":"교수방법·공학 T19–24 · 구성주의 교수이론 (여행 전 마지막)","detail":"p.84–87 · 구성주의 교수이론 / GBS / PBL(배로우스) / 상황학습 / 상보적 교수 / Big6 · ★★★ T20·T21·T22 · 4단원 절반 완료 · 교실예시 해설본과 함께"},{"id":"20270126-g3","subj":"geo","title":"대기 해설지 Q7–12","detail":"별책 ③ 대기 · 문항 7~12 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-02":[{"id":"20270202-h1","subj":"history","title":"36강 · 일제 강점기(1920년대 저항)","detail":"최태성 심화 · 강의 106분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑦(34~40강) 대조"},{"id":"20270202-e2","subj":"edu","title":"교수방법·공학 T25–33 · 전통적 교수법 (여행 다음 날 재시동)","detail":"p.88–92 · 강의법·문답법·팀티칭·역할놀이·토의법·문제해결학습·프로젝트·자기주도학습·개별화학습 · 가볍게 재시동 · 교실예시 해설본과 함께"},{"id":"20270202-g3","subj":"geo","title":"대기 해설지 Q13–18","detail":"별책 ③ 대기 · 문항 13~18 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-03":[{"id":"20270203-h1","subj":"history","title":"37강 · 일제 강점기(1930년대 이후 저항)","detail":"최태성 심화 · 강의 64분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑦(34~40강) 대조"},{"id":"20270203-e2","subj":"edu","title":"교수방법·공학 T34–48 · 교수방법의 혁신 (4단원 끝)","detail":"p.93–98 · 협동학습 / 웹기반·웹퀘스트 / CAI·CMI·멀티미디어 / 원격·온라인 수업 / 블렌디드·플립드 러닝 / 디지털 리터러시·모바일·게이미피케이션·AI·SNS·메타버스 · ★★★ T34·T40 · 교실예시 해설본과 함께"},{"id":"20270203-g3","subj":"geo","title":"대기 해설지 Q19–23","detail":"별책 ③ 대기 · 문항 19~23 (5문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-04":[{"id":"20270204-h1","subj":"history","title":"38강 · 현대(광복 ~ 6·25 전쟁)","detail":"최태성 심화 · 강의 78분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑦(34~40강) 대조"},{"id":"20270204-e2","subj":"edu","title":"교육평가 T1–5 · 평가도구의 양호도 (5단원)","detail":"p.102–106 · 교육평가의 이해 / 타당도 / 신뢰도 / 객관도 / 실용도 · ★★★ T2·T3 · 교실예시 해설본과 함께"},{"id":"20270204-g3","subj":"geo","title":"대기 해설지 Q24–28","detail":"별책 ③ 대기 · 문항 24~28 (5문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-05":[{"id":"20270205-h1","subj":"history","title":"39강 · 현대(민주주의의 발전)","detail":"최태성 심화 · 강의 110분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑦(34~40강) 대조"},{"id":"20270205-e2","subj":"edu","title":"교육평가 T6–13 · 평가모형 + 기준별 유형","detail":"p.107–110 · 타일러 목표중심 / 프로버스 괴리 / 스크리븐 탈목표 / 아이즈너 / CIPP / 준거·규준·자기참조평가 · ★★★ T6·T8·T11·T13 · 교실예시 해설본과 함께"},{"id":"20270205-g3","subj":"geo","title":"대기 해설지 Q29–33","detail":"별책 ③ 대기 · 문항 29~33 (5문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · 이 파트 끝"}],"2027-02-06":[{"id":"20270206-h1","subj":"history","title":"40강 · 현대(경제 발전과 통일 정책)","detail":"최태성 심화 · 강의 79분 · '한국사를 쓰다'에 판서 옮겨 적기 · 요약 PDF ⑦(34~40강) 대조"},{"id":"20270206-e2","subj":"edu","title":"주말 보충 · 5단원 따라잡기","detail":"밀린 것 따라잡기 (5단원 평가)","opt":true},{"id":"20270206-g3","subj":"geo","title":"천체 해설지 Q1–6","detail":"별책 ④ 천체 · 문항 1~6 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · ④권 시작"}],"2027-02-08":[{"id":"20270208-h1","subj":"history","title":"한능검 심화 기출 1회분 · 1~40번 풀기","detail":"historyexam.go.kr 무료 기출 (국사편찬위원회) · 시간 재고 풀고 답은 따로 적기"},{"id":"20270208-e2","subj":"edu","title":"교육평가 T14–21 · 시기별 평가 + 수행평가","detail":"p.111–113 · 진단·형성·총괄평가 / 양적·질적 평가 / 표준화·교사제작 검사 / 수행평가 · ★★★ T14·T15·T21 · 교실예시 해설본과 함께"},{"id":"20270208-g3","subj":"geo","title":"천체 해설지 Q7–12","detail":"별책 ④ 천체 · 문항 7~12 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-09":[{"id":"20270209-h1","subj":"history","title":"한능검 심화 기출 1회분 · 41~80번 + 채점·오답","detail":"앞서 푼 1~40번과 이어서 채점 · 틀린 문항에 시대·유형 표시"},{"id":"20270209-e2","subj":"edu","title":"교육평가 T22–30 · 기타 평가 + 평가문항 (5단원 끝)","detail":"p.114–118 · 정적·역동적 평가 / 정의적 특성 / 메타·컴퓨터화 평가 / 성취평가제 / 문항 제작 / 고전검사이론·문항반응이론 · ★★★ T27 · 교실예시 해설본과 함께"},{"id":"20270209-g3","subj":"geo","title":"천체 해설지 Q13–18","detail":"별책 ④ 천체 · 문항 13~18 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-10":[{"id":"20270210-h1","subj":"history","title":"기출 오답 정리 · 고대·고려","detail":"틀린 문항의 강(2~15강)을 찾아 40강 필기와 대조 · 헷갈리는 왕·인물 표로 정리"},{"id":"20270210-e2","subj":"edu","title":"교육행정 T1–8 · 교육행정의 이해와 이론 ① (6단원)","detail":"p.124–127 · 교육행정 개념·원리 / 과학적 관리론 / 행정관리론 / 관료제론 / 인간관계론 / 행동과학론 / 체제이론 · ★★★ T6 · 교실예시 해설본과 함께"},{"id":"20270210-g3","subj":"geo","title":"천체 해설지 Q19–24","detail":"별책 ④ 천체 · 문항 19~24 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-11":[{"id":"20270211-h1","subj":"history","title":"기출 오답 정리 · 조선·개항기·근현대","detail":"틀린 문항의 강(16~40강)을 찾아 필기와 대조 · 사료·연표 문제 다시 보기"},{"id":"20270211-e2","subj":"edu","title":"교육행정 T9–17 · 교육행정이론 ② + 동기 내용이론","detail":"p.127–130 · 개방체제·카우프만·브루코버 / 겟젤스·구바·호이·미스켈 / 매슬로우·허즈버그 동기-위생이론 · ★★★ T17 · 교실예시 해설본과 함께"},{"id":"20270211-g3","subj":"geo","title":"천체 해설지 Q25–30","detail":"별책 ④ 천체 · 문항 25~30 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-12":[{"id":"20270212-h1","subj":"history","title":"시험 전날 최종 점검 · 오답노트 + 40강 필기 훑기","detail":"새 문제는 풀지 않기 · 헷갈리는 키워드 10개만 · 신분증·수험표·시험장 확인"},{"id":"20270212-e2","subj":"edu","title":"교육행정 T18–24 · 동기이론 ② (한능검 전날)","detail":"p.131–133 · 알더퍼 ERG / 맥그리거 X-Y / 아지리스 / 브룸 VIE / 포터·로울러 / 아담스 공정성 / 로크 목표설정 · ★★★ T23 · 한능검 전날이라 ★★★만 · 교실예시 해설본과 함께"},{"id":"20270212-g3","subj":"geo","title":"천체 해설지 Q31–36","detail":"별책 ④ 천체 · 문항 31~36 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-13":[{"id":"20270213-h1","subj":"history","title":"제82회 한국사능력검정시험(심화) 응시","detail":"시험일 — 오늘은 한국사 끝 · 교육학·전공은 휴식","min":100}],"2027-02-15":[{"id":"20270215-e1","subj":"edu","title":"교육행정 T25–34 · 지도성 이론","detail":"p.134–137 · 피들러·허쉬와 블랜차드 상황적 지도성 / 리더십 대용상황 / 거래적·변혁적·카리스마적 / 분산적·초우량·학교·도덕적 지도성 · ★★★ T25·T26·T31 · 교실예시 해설본과 함께"},{"id":"20270215-g2","subj":"geo","title":"천체 해설지 Q37–41","detail":"별책 ④ 천체 · 문항 37~41 (5문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-16":[{"id":"20270216-e1","subj":"edu","title":"교육행정 T35–47 · 조직이론 ①","detail":"p.138–141 · 공식·비공식·계선·참모 / 파슨스·블라우&스캇·칼슨·에치오니·홀·민츠버그 조직분류 / 전문적 관료제 / 조직화된 무질서·이완조직·이중조직·학습조직 · ★★★ T43·T44 · 교실예시 해설본과 함께"},{"id":"20270216-g2","subj":"geo","title":"천체 해설지 Q42–46","detail":"별책 ④ 천체 · 문항 42~46 (5문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · 이 파트 끝"}],"2027-02-17":[{"id":"20270217-e1","subj":"edu","title":"교육행정 T48–65 · 조직이론 ② + 문화·장학","detail":"p.142–146 · 전문적 학습공동체 / 조직문화·학교조직풍토·관리체제·갈등해결 / 임상·마이크로티칭·동료·자기·약식·컨설팅·멘토링·선택 장학 · ★★★ T48·T57·T62 · 교실예시 해설본과 함께"},{"id":"20270217-g2","subj":"geo","title":"지구과학교육론 해설지 Q1–7","detail":"별책 ⑤ 지구과학교육론 · 문항 1~7 (7문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · ⑤권 시작"}],"2027-02-18":[{"id":"20270218-e1","subj":"edu","title":"교육행정 T66–90 · 정책·의사결정 + 학교경영·예산 (6단원 끝)","detail":"p.147–156 · 교육기획·정책·의사결정모형·의사소통·조하리의 창 / 학교경영기법(OD·MIS·MBO·PERT·TQM) / 교육재정·예산제도(SBBS) / 학교운영위원회·학급경영 · ★★★ T68·T75·T81·T87 · 양이 많은 날 — ★★★ 먼저, 나머지는 이름+한 줄만 · 교실예시 해설본과 함께"},{"id":"20270218-g2","subj":"geo","title":"지구과학교육론 해설지 Q8–14","detail":"별책 ⑤ 지구과학교육론 · 문항 8~14 (7문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-19":[{"id":"20270219-e1","subj":"edu","title":"교육사회 T1–13 · 교육사회학 이론 ① (7단원)","detail":"p.160–162 · 기능론(뒤르켐·파슨즈·드리븐·기술기능·인간자본·발전교육·근대화) / 갈등론(보울스&긴티스·일리치&라이머·프레이리) / 신교육사회학 · ★★★ T13 · 교실예시 해설본과 함께"},{"id":"20270219-g2","subj":"geo","title":"지구과학교육론 해설지 Q15–21","detail":"별책 ⑤ 지구과학교육론 · 문항 15~21 (7문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-22":[{"id":"20270222-e1","subj":"edu","title":"교육사회 T14–29 · 교육사회학 이론 ② + 학력상승","detail":"p.163–167 · 부르디외 문화적 재생산 / 윌리스 저항 / 번스타인 자율이론 / 상징적 상호작용론 / 맥닐 / 학습욕구·기술기능·마르크스·지위경쟁(콜린스) / 평등화·불평등재생산·무관계론 · ★★★ T14·T18·T25 · 교실예시 해설본과 함께"},{"id":"20270222-g2","subj":"geo","title":"지구과학교육론 해설지 Q28–33","detail":"별책 ⑤ 지구과학교육론 · 문항 28~33 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-23":[{"id":"20270223-e1","subj":"edu","title":"교육사회 T30–47 · 평등관 + 교육격차 + 비행이론 (7단원 끝)","detail":"p.168–172 · 허용적·보장적·과정적·결과적 평등관 / 문화실조·문화다원 / 콜맨 보고서 / 교사 기대효과 / 평생교육·다문화교육 / 비행 이론(아노미·하위문화·사회통제·중화·차별접촉·낙인) · ★★★ T33·T36 · 교실예시 해설본과 함께"},{"id":"20270223-g2","subj":"geo","title":"지구과학교육론 해설지 Q34–39","detail":"별책 ⑤ 지구과학교육론 · 문항 34~39 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-24":[{"id":"20270224-e1","subj":"edu","title":"생활지도·상담 T1–8 · 생활지도 + 진로상담 이론 (8단원)","detail":"p.175–177 · 생활지도의 이해 / 파슨스·로우·홀랜드 육각형 / 수퍼·크럼볼츠·블라우·타이드만&오하라 · ★★★ T4 · 교실예시 해설본과 함께"},{"id":"20270224-g2","subj":"geo","title":"지구과학교육론 해설지 Q40–45","detail":"별책 ⑤ 지구과학교육론 · 문항 40~45 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-25":[{"id":"20270225-e1","subj":"edu","title":"생활지도·상담 T9–17 · 비행이론 + 상담활동 + 상담이론 ①","detail":"p.178–181 · 비행이론 6개 / 상담활동의 이해 / 프로이트·아들러 · ★★★ T15·T17 · 교실예시 해설본과 함께"},{"id":"20270225-g2","subj":"geo","title":"지구과학교육론 해설지 Q46–51","detail":"별책 ⑤ 지구과학교육론 · 문항 46~51 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-26":[{"id":"20270226-e1","subj":"edu","title":"생활지도·상담 T18–25 · 상담이론 ② (교육학 1회독 완주)","detail":"p.182–185 · 행동주의 / 로저스 인간중심 / 게슈탈트 / 번 교류분석 / 엘리스 REBT / 벡 인지치료 / 글래써 현실치료 / 드 셰이저 해결중심 · ★★★ T19·T22·T24 · 진도 완주! · 교실예시 해설본과 함께"},{"id":"20270226-g2","subj":"geo","title":"지구과학교육론 해설지 Q52–57","detail":"별책 ⑤ 지구과학교육론 · 문항 52~57 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별 · 이 파트 끝"}],"2027-02-20":[{"id":"20270220-e1","subj":"edu","title":"주말 보충 · 6단원 따라잡기","detail":"분량이 많았던 단원 — 밀린 토픽 따라잡기","opt":true},{"id":"20270220-g2","subj":"geo","title":"지구과학교육론 해설지 Q22–27","detail":"별책 ⑤ 지구과학교육론 · 문항 22~27 (6문항) · 정답 키워드 → 풀이 흐름 → 수학 풀이 순서로 읽기 · 개인 드라이브 > 임용준비 > 기출_10년_파트별"}],"2027-02-27":[{"id":"20270227-e1","subj":"edu","title":"1회독 총복습 · 8단원 이름표 지도","detail":"8단원 이름표 지도 완성 / ★★★ 74개 중 헷갈리는 10개만 표시"}],"2027-02-28":[{"id":"20270228-e1","subj":"edu","title":"1회독 완주 체크 · 3월 전환 준비","detail":"완주 체크 — 3월부터 전공 8 : 교육학 2로 전환 (매일 20분 교육학 복습 + 주말 전공 정리)"}]},"events":{"2027-01-01":{"tag":"시작","label":"임용 준비 1~2월 계획 시작","kind":"gold"},"2027-01-12":{"tag":"접수","label":"제82회 한능검 접수 (경기·인천 10:00 ~ 1/13 09:00)","kind":"gold"},"2027-01-27":{"tag":"여행","label":"도쿄 가족 여행 1일차 — 진도 없음","kind":"muted","rest":true},"2027-01-28":{"tag":"여행","label":"도쿄 가족 여행 2일차 — 진도 없음","kind":"muted","rest":true},"2027-01-29":{"tag":"여행","label":"도쿄 가족 여행 3일차 — 진도 없음","kind":"muted","rest":true},"2027-01-30":{"tag":"여행","label":"도쿄 가족 여행 4일차 — 진도 없음","kind":"muted","rest":true},"2027-01-31":{"tag":"여행","label":"도쿄 가족 여행 5일차 — 진도 없음","kind":"muted","rest":true},"2027-02-01":{"tag":"여행","label":"도쿄 가족 여행 6일차 · 귀국 — 진도 없음","kind":"muted","rest":true},"2027-02-13":{"tag":"한능검","label":"제82회 한국사능력검정시험 (심화)","kind":"gold"}},"edu":[{"n":1,"who":"스피어만","unit":"1단원 교육심리","name":"2요인설","kw":["g요인","s요인","일반지능"],"line":"지능은 모든 과제에 공통으로 작용하는 일반요인(g)과 과제마다 다른 특수요인(s)으로 이루어진다.","tip":"국어도 수학도 잘하는 학생을 '머리가 좋다'고 뭉뚱그리지 말고, 어떤 s요인이 강한지 문항별로 나눠 보기."},{"n":2,"who":"써스톤","unit":"1단원 교육심리","name":"군집요인설","kw":["7가지 기본 정신능력","지각속도","언어이해"],"line":"지능은 서로 독립적인 7가지 기본 정신능력(군집요인)의 묶음이다.","tip":"과학 탐구에서 표·그래프 해석(지각속도)과 설명하기(언어이해)를 따로 평가해 주기."},{"n":3,"who":"길포드","unit":"1단원 교육심리","name":"지능구조모형","kw":["내용·조작·산출","확산적 사고","수렴적 사고"],"line":"지능은 내용·조작·산출의 3차원(120가지 요인)이며, 창의성은 확산적 사고에서 나온다.","tip":"실험 결과를 하나만 묻지 말고 '다르게 쓸 수 있는 방법 3가지'처럼 확산적 질문 넣기."},{"n":4,"who":"카텔·혼","unit":"1단원 교육심리","name":"유동성·결정성 지능","kw":["유동성 지능","결정성 지능","문화적 경험"],"line":"유동성 지능은 타고난 추리·기억력으로 20대 이후 감소하고, 결정성 지능은 경험·학습으로 늘어난다.","tip":"50대 선생님이 지구과학 문제를 척척 푸는 건 결정성 지능 — 암기보다 경험과 연결해 이해하기."},{"n":5,"who":"가드너","unit":"1단원 교육심리","name":"다중지능이론","kw":["8가지 지능","언어·논리수학","신체운동·자연친화"],"line":"지능은 하나가 아니라 언어·논리수학·공간·음악·신체운동·대인·자기성찰·자연친화의 8가지로 나뉜다.","tip":"모둠 조별 활동에서 발표 잘하는 아이, 그림으로 정리하는 아이, 식물 관찰을 잘하는 아이에게 각각 다른 역할 주기."},{"n":6,"who":"스턴버그","unit":"1단원 교육심리","name":"삼원지능이론","kw":["분석적","창의적","실제적","성공지능"],"line":"지능은 분석적(따지고 푸는 힘)·창의적(새로 만드는 힘)·실제적(실생활에 쓰는 힘)의 세 갈래다.","tip":"시험 점수(분석적)뿐 아니라 탐구 보고서 아이디어(창의적)와 실험실 안전 대처(실제적)도 함께 봐 주기."},{"n":7,"who":"골만","unit":"1단원 교육심리","name":"감성지능(EQ)","kw":["자기인식","자기조절","공감","사회적 기술"],"line":"감성지능은 자기 감정을 알아차리고 조절하며, 남의 감정을 공감해 관계를 이끄는 능력이다.","tip":"실험 조별 활동에서 짜증이 올라올 때 '지금 내 감정이 뭐지' 한 번 멈추게 하는 것 — 골만 EQ."},{"n":8,"who":"위트킨","unit":"1단원 교육심리","name":"인지양식 장독립·장의존","kw":["장독립형","장의존형","단서에 덜 휘둘림"],"line":"장독립형은 주변 맥락에서 독립해 부분을 잘 분석하고, 장의존형은 전체 맥락과 단서에 더 의존한다.","tip":"시험 문제에서 조건을 놓치는 장의존형 학생에게는 핵심 조건에 밑줄 긋는 습관을 따로 알려 주기."},{"n":9,"who":"케이건","unit":"1단원 교육심리","name":"인지양식 충동형·숙고형","kw":["충동형","숙고형","반응 시간"],"line":"충동형은 빨리 답하지만 오류가 많고, 숙고형은 느리지만 정확도가 높다.","tip":"손 먼저 드는 학생에게 '15초만 더 생각하고 말하기' 규칙을 주면 충동형 오답이 줄어든다."},{"n":10,"who":"콜브","unit":"1단원 교육심리","name":"학습양식","kw":["수렴형","확산형","동화형","조절형"],"line":"학습양식은 구체적 경험↔추상적 개념화, 능동적 실험↔반성적 관찰의 두 축으로 4가지로 나뉜다.","tip":"실험(구체·능동)은 좋아하지만 개념 정리(추상)를 어려워하는 학생에게는 실험 후 그림 정리 단계를 꼭 넣기."},{"n":11,"who":"앳킨슨","unit":"1단원 교육심리","name":"성취동기이론","kw":["성공 추구 경향","성공 확률","유인가"],"line":"성공을 추구하는 경향은 성취동기×성공확률×성공의 유인가의 곱으로 결정된다.","tip":"너무 쉽거나 너무 어려운 과제는 동기가 안 생긴다 — '조금만 노력하면 맞힐' 난이도로 기출을 골라 주기."},{"n":12,"who":"와이너","unit":"1단원 교육심리","name":"귀인이론","kw":["능력·노력·과제난이도·운","내적·통제가능"],"line":"성공·실패의 원인을 능력·노력·과제난이도·운으로 귀인하며, 노력만이 내적이면서 통제 가능하다.","tip":"시험을 못 봤을 때 '머리가 안 좋아서'가 아니라 '이 부분을 덜 복습해서'로 말해 주면 다음 공부로 이어진다."},{"n":13,"who":"드웩","unit":"1단원 교육심리","name":"목표지향성 이론","kw":["숙달목표","수행목표","성장 마인드셋"],"line":"숙달목표는 '배움과 성장'을, 수행목표는 '남보다 잘 보이기'를 향하며, 숙달목표가 깊은 학습을 이끈다.","tip":"칭찬할 때 '점수가 잘 나왔네'보다 '어제 안 되던 문제를 푸는 방법을 바꿨구나'라고 과정을 칭찬하기."},{"n":14,"who":"반두라","unit":"1단원 교육심리","name":"자기효능감","kw":["직접 성취경험","대리 경험","언어적 설득","정서적 각성"],"line":"자기효능감은 직접 성취경험·대리경험·언어적 설득·정서적 각성으로 키워지는 '내가 해낼 수 있다'는 믿음이다.","tip":"비슷한 또래가 푼 기출 문제를 보여 주고, 작은 단원부터 완주시켜 '해냈다'는 경험을 쌓게 하기."},{"n":15,"who":"코빙턴","unit":"1단원 교육심리","name":"자기가치이론","kw":["자기가치 보호","자기장애","방어적 전략"],"line":"학생은 실패로 자기가치가 흔들리지 않게 노력을 덜 들인 척하거나 못한다고 변명하는 전략을 쓴다.","tip":"시험 망친 학생이 '공부 안 했어요'라고 할 때 혼내기보다, 실패가 능력 탓처럼 느껴지지 않게 다음 단계만 짚어 주기."},{"n":16,"who":"데시·라이언","unit":"1단원 교육심리","name":"자기결정성이론","kw":["자율성","유능감","관계성","내재동기"],"line":"자율성·유능감·관계성이 충족될수록 외부 보상 없이도 내재동기가 유지된다.","tip":"외부 보상(상품) 대신 '어떤 부분을 더 공부할지' 선택권을 주면 자율성이 충족된다."},{"n":17,"who":"피아제","unit":"1단원 교육심리","name":"인지발달이론","kw":["4단계","구체적 조작기","형식적 조작기","동화·조절"],"line":"인지는 감각운동기→전조작기→구체적 조작기→형식적 조작기의 4단계로, 동화와 조절로 발달한다.","tip":"중2는 구체적 조작기 후기 — 추상적인 '기권의 구조'는 모형과 실험으로 먼저 보여 주고 용어를 붙이기."},{"n":18,"who":"비고츠키","unit":"1단원 교육심리","name":"사회문화적 인지발달","kw":["근접발달영역(ZPD)","비계(스캐폴딩)","사회적 상호작용"],"line":"발달은 혼자 할 수 있는 수준과 도움을 받으면 할 수 있는 수준 사이(ZPD)에서 비계를 통해 이루어진다.","tip":"탐구 활동지를 한 번에 다 주지 말고 1단계 풀이를 확인한 뒤 2단계를 주는 식으로 발판을 단계별로 주기."},{"n":19,"who":"프로이트","unit":"1단원 교육심리","name":"성적 발달이론","kw":["구강기","항문기","남근기","잠복기","생식기"],"line":"성적 에너지가 몸의 부위를 옮겨 가며 구강기·항문기·남근기·잠복기·생식기의 5단계로 발달한다.","tip":"중학생의 강한 또래 관심과 반항은 생식기(사춘기)의 자연스러운 발달로 이해하기."},{"n":20,"who":"에릭슨","unit":"1단원 교육심리","name":"심리사회적 발달이론","kw":["8단계","신뢰감","자아정체감"],"line":"인간은 평생 8단계의 심리사회적 위기를 겪으며, 청소년기는 '자아정체감 대 역할혼란'의 시기다.","tip":"진로를 고민하는 중3에게 '나는 누구인가'를 탐색하는 정상적 시기라고 말해 주기."},{"n":21,"who":"마샤","unit":"1단원 교육심리","name":"자아정체감 지위이론","kw":["정체감 성취","유예","혼미","압류"],"line":"자아정체감은 탐색과 헌신의 유무에 따라 성취·유예·혼미·압류의 네 지위로 나뉜다.","tip":"부모가 정해 준 진로를 그대로 따르는(압류) 학생에게는 한 번이라도 스스로 비교·탐색해 보게 하기."},{"n":22,"who":"콜버그","unit":"1단원 교육심리","name":"도덕성 발달이론","kw":["전인습","인습","후인습","6단계"],"line":"도덕성은 벌과 보상(전인습)→규칙과 인정(인습)→보편적 원리(후인습)의 3수준 6단계로 발달한다.","tip":"과학 실험 윤리(데이터 조작)를 따질 때 '걸리니까 안 한다'가 아니라 '기록이 사실이어야 하니까'로 이야기 나누기."},{"n":23,"who":"셀만","unit":"1단원 교육심리","name":"사회적 조망수용","kw":["0~4수준","타인 입장","상호 조망"],"line":"자신과 타인의 관점을 구분하고 동시에 조망하는 능력이 0~4수준으로 발달한다.","tip":"모둠 갈등에서 '서로 어떻게 느꼈을지'를 말로 표현하게 하면 조망수용이 연습된다."},{"n":24,"who":"브론펜브레너","unit":"1단원 교육심리","name":"생태체계이론","kw":["미시","중시","외시","거시","시간체계"],"line":"발달은 가족·학교(미시)→가족과 학교의 관계(중시)→간접 환경(외시)→문화·제도(거시)→시간 변화의 겹친 체계 속에서 일어난다.","tip":"학생 문제를 볼 때 교실만 보지 말고 가정·학원(미시·중시)과 시험 제도(거시)까지 함께 보기."},{"n":25,"who":"파블로프","unit":"1단원 교육심리","name":"고전적 조건형성","kw":["무조건 자극","조건 자극","조건 반응"],"line":"중성 자극이 무조건 자극과 짝지어지면 조건 자극이 되어 조건 반응을 일으킨다.","tip":"종이 치면 조용히 하던 학급 규칙도 반복되면 종소리만으로 정숙 반응이 나온다."},{"n":26,"who":"손다이크","unit":"1단원 교육심리","name":"시행착오설·효과의 법칙","kw":["시행착오","효과의 법칙","연습의 법칙"],"line":"학습은 시행착오로 이루어지며, 만족을 주는 반응은 더 강해지고 불쾌한 반응은 약해진다.","tip":"틀린 문제를 바로 피드백해 주면 '맞혔을 때의 만족'이 반복되어 오답이 줄어든다."},{"n":27,"who":"스키너","unit":"1단원 교육심리","name":"조작적 조건형성","kw":["정적 강화","부적 강화","소거","벌"],"line":"행동 뒤에 오는 강화가 그 행동의 빈도를 높이고, 보상이 끊기면 소거된다.","tip":"단원 끝 퀴즈를 통과하면 다음 단원으로 넘어가는 '통과제' 보상을 주면 주도 학습이 늘어난다."},{"n":28,"who":"반두라","unit":"1단원 교육심리","name":"사회인지이론(관찰학습)","kw":["주의","파지","재생","동기"],"line":"모델의 행동을 주의→파지→재생→동기의 4단계로 관찰·모방하며 대리 강화를 받는다.","tip":"실험 시범을 선생님만 하지 말고 또래가 시범을 보이게 하면 모델 효과가 커진다."},{"n":29,"who":"퀼러·톨만","unit":"1단원 교육심리","name":"인지학습이론","kw":["잠재학습","인지도","강화 없이도 학습"],"line":"보상 없이도 탐색으로 인지도(장소 지도)를 만들고 잠재학습이 일어난다.","tip":"실험 결과를 먼저 예상해 보게 하고(인지도), 맞히는 보상은 나중에 주어도 배움은 남는다."},{"n":30,"who":"정보처리이론","unit":"1단원 교육심리","name":"정보처리이론","kw":["감각등록기","단기기억","장기기억","부호화·인출"],"line":"정보는 감각등록기→단기기억(작업기억)→장기기억으로 부호화되어 저장되고 인출된다.","tip":"한 번에 개념 7개 이상을 주지 말고, 큰 묶음(청크)으로 나눠 이름 붙여 주기."},{"n":31,"who":"매슬로우","unit":"1단원 교육심리","name":"욕구계층이론","kw":["생리","안전","소속","존중","자아실현"],"line":"인간의 욕구는 생리→안전→소속→존중→자아실현의 순서로 위계를 이룬다.","tip":"잠 못 자고 온 학생은 존중·자아실현 욕구보다 먼저 안전·생리 욕구가 충족돼야 집중할 수 있다."},{"n":32,"who":"로저스","unit":"1단원 교육심리","name":"인본주의·무조건적 긍정 존중","kw":["무조건적 긍정 존중","공감","자기개념"],"line":"인간은 존중·공감·진실성을 받을 때 자기개념과 현실의 간격을 좁히며 성장한다.","tip":"점수와 상관없이 이름을 불러 주고 '네 생각'을 귀하게 들어 주기 — 로저스식 교실."},{"n":33,"who":"학습전이","unit":"1단원 교육심리","name":"전이이론","kw":["긍정 전이","부정 전이","근접 전이","원전이"],"line":"앞서 배운 것이 뒤 학습에 도움이 되면 긍정 전이, 방해하면 부정 전이다.","tip":"수학 도함수 개념이 '기온 감률' 지구과학 문제에 잘 전이되는지 확인하고, 헷갈리는 부정 전이(섭씨·켈빈)도 짚어 주기."},{"n":34,"who":"방어기제","unit":"1단원 교육심리","name":"정신분석 방어기제","kw":["합리화","투사","승화","억압","반동형성"],"line":"불안을 줄이려 무의식적으로 합리화·투사·억압·승화 등의 방어기제를 쓴다.","tip":"시험 결과를 남 탓(투사)하는 학생은 스스로 원인을 되짚도록, 에너지는 운동·탐구(승화)로 돌리게 하기."},{"n":35,"who":"피터스","unit":"2단원 교육철학","name":"교육의 준거","kw":["가치 있는 것","지식·이해의 전달","윤리적(자발적)"],"line":"교육은 가치 있는 내용을 지식·이해를 길러 주는 방식으로, 학생이 의도적으로 참여해 이루어지는 활동이다.","tip":"수업 목표에 '무엇을 알게·할 수 있게'가 담겼는지 점검 — 피터스의 세 준거."},{"n":36,"who":"듀이","unit":"2단원 교육철학","name":"진보주의","kw":["경험 중심","아동 중심","학습자 주도","생활과 연계"],"line":"교육은 경험의 계속적 재구성이며, 학생의 흥미와 생활 경험을 중심으로 한다.","tip":"이론을 중2 생활(계절·대기)과 연결해 스스로 실험을 설계하게 하기."},{"n":37,"who":"배글리","unit":"2단원 교육철학","name":"본질주의","kw":["본질적 교과","기본기","전통"],"line":"교육의 본질은 체계적 지식과 기본기를 전달하는 데 있다.","tip":"핵심 개념(기권 구조, 지구 열수지)은 확실히 가르쳐야 한다는 관점 — 탐구 전에 개념 확인."},{"n":38,"who":"허친스","unit":"2단원 교육철학","name":"항존주의","kw":["고전","위대한 책","영원한 진리"],"line":"인간의 본질은 변하지 않으므로 고전과 위대한 책을 통해 영원한 진리를 가르쳐야 한다.","tip":"과학사 고전(갈릴레이·뉴턴의 관찰 기록)을 읽히는 수업 — 항존주의의 적용."},{"n":39,"who":"브라멜드","unit":"2단원 교육철학","name":"재건주의","kw":["사회 변혁","사회 개혁","교육의 사회적 역할"],"line":"교육은 사회를 비판하고 더 나은 방향으로 재건하는 도구여야 한다.","tip":"기후위기·미세먼지를 다룰 때 원인 분석에 그치지 않고 학교·지역 사회 실천까지 기획해 보기."},{"n":40,"who":"실존·분석·비판철학","unit":"2단원 교육철학","name":"다른 철학 사조","kw":["실존주의","분석철학","비판이론","포스트모더니즘"],"line":"실존주의는 개인의 선택·책임을, 분석철학은 교육 언어의 명료화를, 비판이론은 해방·의사소통을 강조한다.","tip":"선택 과제(실존주의)·용어 정의 확인(분석철학)·토론으로 비판적 사고(비판이론)를 섞어 쓰기."},{"n":41,"who":"잭슨","unit":"3단원 교육과정","name":"잠재적 교육과정","kw":["학교생활 경험","형식 밖","숨겨진 규칙"],"line":"공식 교육과정 밖에서 학교생활을 통해 은연중에 배우는 규범·태도를 잠재적 교육과정이라 한다.","tip":"실험실 규칙 지키기·교과서 정리 같은 학교생활 자체가 교훈이 된다 — 교실의 숨은 말을 점검."},{"n":42,"who":"아이즈너","unit":"3단원 교육과정","name":"영 교육과정","kw":["가르치지 않은 것","배제","선택적 전통"],"line":"학교가 가르치지 않기로 선택해 배제된 내용(영 교육과정)이 실제로 무엇을 배우게 할지도 결정한다.","tip":"시간이 없어 다루지 못한 주제(과학과 사회의 관계 등)를 표시해 두고 다음 단원에 녹이기."},{"n":43,"who":"타일러","unit":"3단원 교육과정","name":"합리적 교육과정 개발모형","kw":["목표","학습경험 선정","조직","평가"],"line":"교육목표 설정 → 학습경험 선정 → 조직 → 평가의 4단계로, 목표가 앞장서는 모형이다.","tip":"단원 설계를 '무엇을 할 수 있게 할 것인가(목표) → 어떤 활동 → 어떤 평가' 순서로 짜기."},{"n":44,"who":"타바","unit":"3단원 교육과정","name":"귀납적 교육과정 개발모형","kw":["교사 참여","귀납적","현장 중심"],"line":"타일러를 비판하며 교사·학습자가 현장에서 진단하고 참여해 교육과정을 귀납적으로 만든다.","tip":"학교·학급 특성에 맞게 탐구 활동 순서를 교사가 직접 조정하는 것 — 타바의 관점."},{"n":45,"who":"스킬벡","unit":"3단원 교육과정","name":"학교중심 교육과정 개발(SBCD)","kw":["학교 단위","교사·학생 참여","현장 적합성"],"line":"교육과정은 중앙이 아니라 학교 현장에서 교사·학생·학부모가 참여해 결정하는 것이 바람직하다.","tip":"우리 학교 과학 탐구 프로젝트를 학급 상황에 맞게 교사가 재구성해 보기."},{"n":46,"who":"위긴스·맥타이","unit":"3단원 교육과정","name":"백워드 설계","kw":["바라는 결과","평가 증거","학습 경험"],"line":"최종 결과에서 거꾸로 평가 증거를 먼저 정하고 그다음 학습 경험을 설계한다.","tip":"탐구 수행평가를 먼저 보고 '무엇을 보여 주면 통과인가'를 정한 뒤 수업 활동을 고르기."},{"n":47,"who":"슈왑·아이즈너","unit":"3단원 교육과정","name":"숙의·예술적 모형","kw":["숙의","예술적 접근","실제적 지혜"],"line":"교육과정은 과학적 절차보다 실천적 숙의와 예술적 직관이 필요하다는 모형이다.","tip":"실험 활동의 예상치 못한 변수를 교사가 현장 판단으로 다루는 것 — '숙의'."},{"n":48,"who":"렌줄리","unit":"3단원 교육과정","name":"압축교육과정·2022 개정","kw":["압축","자기주도","역량 중심"],"line":"이미 아는 내용은 건너뛰고 대체 활동으로 심화하는 압축교육과정, 2022 개정은 역량·자율성을 강조한다.","tip":"빠르게 다 이해한 학생에겐 추가 문제 대신 심화 탐구(자유 탐구)로 대체 활동 주기."},{"n":49,"who":"하이니히","unit":"4단원 교수방법·교육공학","name":"ASSURE 모형","kw":["분석","목표 진술","방법·매체","활용","평가"],"line":"학습자 분석→목표 진술→방법·매체 선정→활용→참여 유도→평가·수정의 6단계 모형이다.","tip":"지구과학 모식도 수업에서 어떤 매체(실물·영상·도식)를 쓸지, 학생 눈높이에 맞춰 고르기."},{"n":50,"who":"ADDIE","unit":"4단원 교수방법·교육공학","name":"ADDIE 모형","kw":["분석","설계","개발","실행","평가"],"line":"교수체제개발의 기본 모형으로 분석→설계→개발→실행→평가의 5단계를 거친다.","tip":"새 단원 수업 준비도 ADDIE 순서로 — 학생 수준 분석 → 활동 설계 → 자료 개발 → 수업 → 퀴즈 평가."},{"n":51,"who":"가네","unit":"4단원 교수방법·교육공학","name":"교수이론 9단계","kw":["주의 획득","목표 제시","선행지식","수행 유도","전이"],"line":"주의 획득→목표 알리기→선행지식 상기→자극 제시→학습 안내→수행 유도→피드백→수행 평가→전이·파지 강화의 9단계.","tip":"수업 시작 1분: 오늘 목표를 학생 말로 말하게 하고 어제 배운 기권 구조를 1분간 떠올리게 하기."},{"n":52,"who":"메릴","unit":"4단원 교수방법·교육공학","name":"내용요소제시이론(CDT)","kw":["사실·개념·절차·원리","규칙 제시","예","연습"],"line":"학습 내용을 사실·개념·절차·원리로 나누어, 규칙 제시·예·연습·피드백을 목표 수행 수준에 맞게 제시한다.","tip":"해설지에서도 '정답 키워드 → 풀이 흐름 → 관련 문제' 순으로 읽으면 규칙·예·연습이 차례로 이어진다."},{"n":53,"who":"라이겔루스","unit":"4단원 교수방법·교육공학","name":"정교화 이론","kw":["단순→복잡","정교화","나선형"],"line":"쉽고 단순한 내용부터 점점 복잡하게 정교화해 나가는 나선형 설계 이론이다.","tip":"지권의 변화 단원을 '지각의 구성' → '판의 경계' → '지진·화산' 순으로 단계적으로 넓혀 가기."},{"n":54,"who":"켈러","unit":"4단원 교수방법·교육공학","name":"ARCS 이론","kw":["주의","관련성","자신감","만족감"],"line":"학습동기는 주의(Attention)·관련성(Relevance)·자신감(Confidence)·만족감(Satisfaction)의 4요소로 설계한다.","tip":"도입에 '왜 우리 동네 하늘이 뿌연가' 질문(주의·관련성), 쉬운 문제로 성공 경험(자신감), 칭찬(만족감)."},{"n":55,"who":"브루너","unit":"4단원 교수방법·교육공학","name":"발견학습이론","kw":["표상 3단계","동작·영상·상징","발견"],"line":"학습자는 동작적→영상적→상징적 표상 순으로 개념을 형성하고, 스스로 발견하며 배운다.","tip":"대류·확산을 손을 움직여(동작), 온도계 영상으로(영상), 그래프로(상징) 차례로 보여 주기."},{"n":56,"who":"오수벨","unit":"4단원 교수방법·교육공학","name":"유의미 수용학습이론","kw":["유의미 학습","선행조직자","인지구조와 연결"],"line":"새 내용이 기존 인지구조와 연결될 때 유의미하게 학습되며, 선행조직자가 그 연결을 돕는다.","tip":"본 수업 전에 '지난 시간 지구 열수지와 오늘 온실효과는 이렇게 연결돼요'라는 짧은 안내(선행조직자) 주기."},{"n":57,"who":"배로우스","unit":"4단원 교수방법·교육공학","name":"문제중심학습(PBL)","kw":["실제 문제","비구조화","자기주도","모둠"],"line":"실제적이고 비구조화된 문제를 모둠이 스스로 해결하며 학습한다.","tip":"쓰레기 분리수거·미세먼지 같은 실제 문제를 제시하고 모둠이 해결책을 발표하게 하기."},{"n":58,"who":"협동학습","unit":"4단원 교수방법·교육공학","name":"협동학습","kw":["긍정적 상호의존","개별 책무성","STAD·직소"],"line":"서로의 성공이 내 성공에 도움이 되도록 긍정적 상호의존과 개별 책무성을 설계한 학습이다.","tip":"모둠 점수가 아니라 모둠 안 개인 퀴즈 점수 향상으로 보상 — STAD 방식."},{"n":59,"who":"플립드 러닝","unit":"4단원 교수방법·교육공학","name":"거꾸로 수업·블렌디드","kw":["사전 학습","수업 중 활동","자기주도"],"line":"가정에서 영상으로 개념을 먼저 배우고 수업 시간에는 토론·탐구 같은 활동을 한다.","tip":"탐구 활동 전날 개념 영상(오디오)을 10분 과제로 주고 수업에서는 실험만 하기."},{"n":60,"who":"타당도","unit":"5단원 교육평가","name":"평가도구 양호도 ①","kw":["내용 타당도","준거 타당도","구인 타당도"],"line":"타당도는 재려는 것을 제대로 재는가(내용·준거·구인 타당도)이며 평가도구의 첫 조건이다.","tip":"단원 평가 문항이 학습목표(예: '기권의 구조 설명')와 그대로 맞는지 문항별로 점검."},{"n":61,"who":"신뢰도","unit":"5단원 교육평가","name":"평가도구 양호도 ②","kw":["반분","크론바흐 α","재검사","오차"],"line":"신뢰도는 같은 것을 반복 측정했을 때 결과가 얼마나 일관되는지(오차가 적은지)이다.","tip":"문항 수를 늘리면 신뢰도가 높아진다 — 짧은 쪽지시험보다 문항 수 있는 평가가 안정적."},{"n":62,"who":"타일러·스크리븐","unit":"5단원 교육평가","name":"평가모형","kw":["목표중심","탈목표","괴리","CIPP"],"line":"타일러는 목표 성취 여부를, 스크리븐은 목표 밖의 결과(탈목표)까지도 평가해야 한다고 본다.","tip":"실험 수업을 평가할 때 '목표 달성'뿐 아니라 예상 밖의 배움(모둠 협력)도 기록해 보기."},{"n":63,"who":"형성평가·총괄평가","unit":"5단원 교육평가","name":"시기별 평가","kw":["진단평가","형성평가","총괄평가","수행평가"],"line":"수업 전 진단, 수업 중 형성, 수업 후 총괄 평가이며, 수행평가는 과정과 산출물을 평가한다.","tip":"단원 중간에 3문항 형성평가를 넣어 어디서 막혔는지 바로 확인하고 교정하기."},{"n":64,"who":"성취평가제","unit":"5단원 교육평가","name":"성취평가제·준거참조","kw":["준거참조","성취수준","A~E"],"line":"성취평가제는 다른 학생과 비교(규준참조)하지 않고, 정해진 성취기준에 얼마나 도달했는지를 평가한다.","tip":"수행평가 루브릭에 A~E 성취기준을 미리 적어 학생에게 보여 주기."},{"n":65,"who":"고전검사이론·문항반응이론","unit":"5단원 교육평가","name":"검사이론","kw":["문항 난이도","변별도","IRT"],"line":"고전검사이론은 총점 중심, 문항반응이론은 문항 하나하나의 난이도·변별도로 능력을 추정한다.","tip":"기출 문항을 풀 때 '몇 문제 맞혔나'뿐 아니라 어떤 유형이 약한지(변별도)를 보기."},{"n":66,"who":"메이요","unit":"6단원 교육행정","name":"인간관계론","kw":["호손 실험","비공식 조직","인간관계"],"line":"호손 실험에서 물리적 조건보다 인간관계·심리적 요인이 생산성을 높인다는 것이 밝혀졌다.","tip":"동료 교사와의 관계·학생의 소속감이 성과를 좌우한다 — 비공식 모임도 살피기."},{"n":67,"who":"허즈버그","unit":"6단원 교육행정","name":"동기-위생이론","kw":["동기요인","위생요인","불만족 예방"],"line":"급여·근무조건(위생요인)은 불만을 막을 뿐이고, 성취·인정(동기요인)이 만족을 만든다.","tip":"교사의 동기는 인정·성장(동기요인)에서 — 학급 운영 성과를 구체적으로 인정해 주기."},{"n":68,"who":"아담스","unit":"6단원 교육행정","name":"공정성 이론","kw":["투입·산출 비교","형평성","상대적 박탈"],"line":"사람은 자신의 투입 대 산출을 동료와 비교해 공정하면 만족하고 불공정하면 불만을 느낀다.","tip":"업무 분담을 투입(수업 시수·담당 업무)과 비교해 공정하게 나누는지 점검."},{"n":69,"who":"피들러","unit":"6단원 교육행정","name":"상황적 지도성 이론","kw":["상황 호의성","과제지향","관계지향","LPC"],"line":"지도성은 상황(과제 구조·권력·리더-구성원 관계)에 따라 과제지향형과 관계지향형 중 알맞은 것이 달라진다.","tip":"새 학기 초반(상황이 불확실)에는 과제를 명확히, 학급이 안정되면 관계·자율을 강조하기."},{"n":70,"who":"허쉬·블랜차드","unit":"6단원 교육행정","name":"성숙도 지도성","kw":["지시형","설득형","참여형","위임형"],"line":"구성원의 성숙도에 따라 지시형→설득형→참여형→위임형으로 지도 방식을 바꾼다.","tip":"자유 탐구가 익숙한 모둠에는 위임형, 처음 하는 모둠에는 지시형으로 지도하기."},{"n":71,"who":"스필레인","unit":"6단원 교육행정","name":"분산적 지도성·전문적 학습공동체","kw":["분산","교사 리더십","PLC"],"line":"지도성은 한 사람이 아니라 교사·관리자에게 분산되어 있으며, 교사가 함께 배우는 전문적 학습공동체가 학교를 바꾼다.","tip":"과학 교과 협의회에서 한 주제를 함께 수업 설계·공유하기 — 교사 학습공동체."},{"n":72,"who":"골드해머","unit":"6단원 교육행정","name":"임상장학","kw":["계획","관찰","피드백","동료장학"],"line":"수업 전 계획→수업 관찰→관찰 후 면담의 순환으로 교사의 수업을 돕는 장학이다.","tip":"동료 교사에게 수업을 보여 주고, 관찰자가 모둠 활동 참여도를 메모해 함께 이야기하기."},{"n":73,"who":"의사결정모형","unit":"6단원 교육행정","name":"의사결정모형","kw":["합리","만족","점증","혼합"],"line":"의사결정은 합리모형(최적)→만족모형(그럭저럭 만족)→점증모형(조금씩 수정)→혼합모형으로 설명된다.","tip":"학년 말 프로그램은 예산·시간 제약 속에서 점증적으로 조정해 나가기 — 점증모형."},{"n":74,"who":"SBBS","unit":"6단원 교육행정","name":"단위학교 예산제도","kw":["학교 예산","자율","참여"],"line":"단위학교 책임경영제(SBBS)는 학교가 예산을 스스로 편성·집행하며 책임지는 제도다.","tip":"학년·교과 행사 예산을 학교가 직접 짜서 쓰는 방식 — 어떤 사업을 먼저 할지 결정."},{"n":75,"who":"뒤르켐","unit":"7단원 교육사회","name":"기능론","kw":["사회화","사회통합","기능"],"line":"교육은 사회의 가치와 규범을 내면화(사회화)시켜 사회를 통합·유지하는 기능을 한다.","tip":"실험실 규칙·학교 규칙을 지키게 하는 것도 사회적 규범 내면화 — 기능론의 눈."},{"n":76,"who":"보울스·긴티스","unit":"7단원 교육사회","name":"갈등론·재생산","kw":["불평등 재생산","계급","문화 재생산"],"line":"교육은 계급·계층의 불평등을 그대로 재생산하는 장치다.","tip":"가정 배경이 학업 성취에 영향을 미치지 않도록 보충 자료·방과 후 지원을 더 챙기기."},{"n":77,"who":"부르디외","unit":"7단원 교육사회","name":"문화적 재생산이론","kw":["문화자본","아비투스","상징폭력"],"line":"상류층의 문화자본이 학교에서 우대되며, 그 문화에 익숙한 학생이 유리해진다.","tip":"발표·탐구 보고서 양식(말하기·글쓰기 관례)을 모르는 학생에게 양식을 명시해 주기."},{"n":78,"who":"번스타인","unit":"7단원 교육사회","name":"언어 코드 이론","kw":["제한 코드","정교화 코드","상대적 자율성"],"line":"가정의 언어 사용 방식(제한적·정교화 코드)이 학교 성적과 연결되며, 학교는 상대적으로 자율적이다.","tip":"'좀 더 설명해 볼래?'처럼 정교한 언어로 말하게 연습시키면 학업에 도움이 된다."},{"n":79,"who":"윌리스","unit":"7단원 교육사회","name":"저항 이론","kw":["학습노동","저항","반학교 문화"],"line":"노동자 계층 학생이 학교의 통제에 저항하며 오히려 스스로를 불리하게 만든다.","tip":"수업을 방해하는 행동 뒤에 있는 '지루함·소외'를 읽어 보고, 참여할 역할을 주기."},{"n":80,"who":"콜린스","unit":"7단원 교육사회","name":"지위경쟁이론","kw":["지위","문화자본","학력 인플레이션"],"line":"사람들은 더 높은 사회적 지위를 얻으려 학력을 경쟁적으로 쌓는다.","tip":"학생에게 '왜 이 공부를 하느냐'는 질문에 시험·진학뿐 아니라 직업·삶의 목표로 답해 보게 하기."},{"n":81,"who":"콜맨","unit":"7단원 교육사회","name":"콜맨 보고서","kw":["학교효과","사회적 자본","가정 배경"],"line":"학생의 성취는 학교 자원보다 가족·학교·지역 공동체의 관계인 사회적 자본과 가정 배경의 영향이 크다.","tip":"결석·과제 미제출의 배경을 가정·관계에서 찾아 보기 — 학교만의 문제로 보지 않기."},{"n":82,"who":"교육평등관","unit":"7단원 교육사회","name":"교육평등관","kw":["허용적","보장적","과정적","결과적"],"line":"교육평등은 기회의 허용적 평등 → 여건 보장 → 과정의 평등 → 결과의 평등으로 넓어진다.","tip":"실험 자료와 기기를 학생마다 똑같이 준비하는 것은 보장적 평등, 어려운 학생에 더 주는 것은 결과적 평등."},{"n":83,"who":"홀랜드","unit":"8단원 생활지도·상담","name":"성격유형이론","kw":["RIASEC","육각형","진로"],"line":"직업 환경과 성격 유형을 실재형·탐구형·예술형·사회형·기업형·관례형(RIASEC)의 육각형으로 짝짓는다.","tip":"진로 상담에서 탐구형(과학 좋아) 학생에게 자연·연구 관련 직업 정보 주기."},{"n":84,"who":"수퍼","unit":"8단원 생활지도·상담","name":"진로발달이론","kw":["자아개념","생애진로무지개","발달단계"],"line":"진로는 자아개념이 직업 세계로 옮겨 가는 과정이며, 전 생애에 걸쳐 발달한다.","tip":"진로는 한 번 정하는 게 아니라 계속 바뀐다는 것을 중3에게 말해 주기."},{"n":85,"who":"아들러","unit":"8단원 생활지도·상담","name":"개인심리학 상담","kw":["열등감","가상적 목표","격려"],"line":"인간은 열등감을 극복하려는 목표를 향해 나아가며, 상담은 격려로 용기를 북돋우는 것이다.","tip":"실패가 잦은 학생에게 '몇 점이야?'보다 '도전했다는 점'을 격려하기."},{"n":86,"who":"로저스","unit":"8단원 생활지도·상담","name":"인간중심 상담","kw":["비지시적","무조건적 긍정 존중","공감적 이해","진실성"],"line":"상담자는 비지시적 태도로 무조건적 긍정 존중·공감·진실성을 보여 내담자가 스스로 성장하게 한다.","tip":"학생 고민 상담은 해결책을 먼저 주지 말고 '그때 어떤 기분이었어?'로 공감하며 듣기."},{"n":87,"who":"엘리스","unit":"8단원 생활지도·상담","name":"합리적 정서행동치료(REBT)","kw":["ABC 모델","비합리적 신념","논박"],"line":"사건(A)이 아니라 그에 대한 신념(B)이 정서(C)를 만들며, 비합리적 신념을 논박한다.","tip":"'시험 망치면 인생 끝이야'라는 생각을 '한 번 더 보면 돼'로 바꿔 보게 하기."},{"n":88,"who":"글래써","unit":"8단원 생활지도·상담","name":"현실치료","kw":["5가지 욕구","선택","책임"],"line":"생존·사랑과 소속·힘·자유·재미의 5가지 욕구를 채우려는 선택을 알아차리고 책임 있게 행동하게 한다.","tip":"친구와 갈등한 학생에게 '네가 원하는 게 뭐야? 다른 방법은?'을 스스로 고르게 하기."},{"n":89,"who":"벡·프로이트·번·행동주의","unit":"8단원 생활지도·상담","name":"다른 상담이론","kw":["자동적 사고","자유연상","교류분석","체계적 둔감법"],"line":"벡은 자동적 사고, 프로이트는 무의식과 자유연상, 번은 PAC 교류분석, 행동주의는 체계적 둔감법을 쓴다.","tip":"발표 불안이 있는 학생에게는 작은 발표부터 단계적으로 — 체계적 둔감법."}],"meta":{"start":"2027-01-01","end":"2027-02-28","version":1}};</script>
+<script>
+/* ────────────────────────────────────────────────────────────────
+   임용 학습관리 미니앱 (Minori) — 앱 로직
+   데이터: window.__SP_DATA__ (기본 계획 · 일정 · 교육학 한 줄 89개)
+   저장: localStorage, 키 단위 분리 (sp.settings / sp.day.YYYY-MM-DD /
+        sp.ses.YYYY-MM-DD / sp.timer / sp.eduCustom / sp.undo)
+   언어: 읽기 전용 슬롯 ai_weekly_comment · ai_comment_YYYY-MM-DD
+   ──────────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var DATA = window.__SP_DATA__;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var SUBJ = {
+    history: { key: 'history', name: '한국사', color: '#1F3B3F' },
+    edu: { key: 'edu', name: '교육학', color: '#C48F3A' },
+    geo: { key: 'geo', name: '전공 지구과학', color: '#4A7FB5' }
+  };
+  var ORDER = ['history', 'edu', 'geo'];
+  var ORD = { history: 0, edu: 1, geo: 2 };
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var START = DATA.meta.start, END = DATA.meta.end, EXAM = '2027-02-13';
+  var AI_KEY = 'ai_weekly_comment';
+
+  /* ── 저장소 도우미 ─────────────────────────── */
+  function lsGet(k, def) {
+    try { var v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; }
+  }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsRaw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSetRaw(k, s) { try { localStorage.setItem(k, s); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function readAny(k) {
+    var raw = lsRaw(k); if (raw == null) return null;
+    try { return JSON.parse(raw); } catch (e) { return raw; }
+  }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  /* ── 날짜 ─────────────────────────────────── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dkey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseKey(k) { var p = k.split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function addDays(k, n) { var d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); }
+  function todayKey() { return dkey(new Date()); }
+  function daysBetween(a, b) { return Math.round((parseKey(b) - parseKey(a)) / 86400000); }
+  function dateTitle(k) { var d = parseKey(k); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD[d.getDay()] + '요일'; }
+  function dateShort(k) { var d = parseKey(k); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function mmddDot(k) { return k.slice(5, 7) + '.' + k.slice(8, 10); }
+  function mmddDash(k) { return k.slice(5, 7) + '-' + k.slice(8, 10); }
+  function monthOf(k) { var d = parseKey(k); return { y: d.getFullYear(), m: d.getMonth() }; }
+  function hhmm(ts) { var d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function nowHHMM() { return hhmm(Date.now()); }
+  function isRestDay(k) {
+    var ev = DATA.events[k]; if (ev && ev.rest) return true;
+    return parseKey(k).getDay() === 0;
+  }
+
+  /* ── 글자·숫자 ────────────────────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function markLine(line, kws) {
+    var ks = (kws || []).filter(function (k) { return k && k.length >= 2; })
+      .sort(function (a, b) { return b.length - a.length; }).map(escapeReg);
+    if (!ks.length) return esc(line);
+    var re = new RegExp('(' + ks.join('|') + ')', 'g');
+    return esc(String(line)).replace(re, function (m) { return '<mark class="hl">' + m + '</mark>'; });
+  }
+  function markText(text, hls) {
+    var t = esc(String(text)).replace(/\n/g, '<br>');
+    var ks = (hls || []).filter(function (k) { return k && String(k).length >= 1; })
+      .sort(function (a, b) { return b.length - a.length; }).map(function (k) { return escapeReg(esc(String(k))); });
+    if (!ks.length) return t;
+    try {
+      var re = new RegExp('(' + ks.join('|') + ')', 'g');
+      return t.replace(re, function (m) { return '<mark class="hl">' + m + '</mark>'; });
+    } catch (e) { return t; }
+  }
+  function fmtHMS(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  }
+  function fmtMin(min) {
+    min = Math.max(0, Math.round(min));
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h > 0) return h + '시간 ' + pad2(m) + '분';
+    return m + '분';
+  }
+  function fmtSecDur(sec) {
+    sec = Math.max(0, Math.round(sec));
+    if (sec < 60) return sec + '초';
+    return fmtMin(Math.round(sec / 60));
+  }
+  function fmtMinShort(min) {
+    min = Math.round(min);
+    if (min >= 60) { var h = Math.floor(min / 60), m = min % 60; return m ? h + 'h ' + pad2(m) + 'm' : h + 'h'; }
+    return min + 'm';
+  }
+  function fmtHourRange(lo, hi) {
+    function one(x) { if (x >= 60) { var h = x / 60; return (Math.abs(h - Math.round(h)) < 0.05 ? Math.round(h) : h.toFixed(1)) + '시간'; } return x + '분'; }
+    return lo === hi ? one(lo) : one(lo) + '–' + one(hi);
+  }
+  function fmtUpdated(s) {
+    if (!s) return '';
+    var d = new Date(s); if (isNaN(d.getTime())) return String(s);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hhmm(d.getTime());
+  }
+
+  /* ── 데이터 접근 ─────────────────────────── */
+  function baseItems(k) { return (DATA.plan[k] || []).map(function (x) { return Object.assign({}, x); }); }
+  function dayItems(k) {
+    var raw = lsRaw('sp.day.' + k);
+    if (raw != null) { try { var a = JSON.parse(raw); if (Array.isArray(a)) return a; } catch (e) {} }
+    return baseItems(k);
+  }
+  function writeDay(k, items) {
+    var b = baseItems(k);
+    if (JSON.stringify(items) === JSON.stringify(b)) lsDel('sp.day.' + k);
+    else lsSet('sp.day.' + k, items);
+  }
+  function settings() {
+    var s = lsGet('sp.settings', null) || {};
+    var g = Object.assign({ history: 40, edu: 40, geo: 40 }, s.goals || {});
+    ORDER.forEach(function (k) { g[k] = Math.max(0, Number(g[k]) || 0); });
+    return { goals: g };
+  }
+  function saveSettings(s) { lsSet('sp.settings', { goals: s.goals }); }
+  function itemMin(it, st) {
+    st = st || settings();
+    if (it.min != null && it.min !== '') return Math.max(0, Number(it.min) || 0);
+    return st.goals[it.subj] || 0;
+  }
+  function sessions(k) { var a = lsGet('sp.ses.' + k, []); return Array.isArray(a) ? a : []; }
+  function setSessions(k, a) { if (a && a.length) lsSet('sp.ses.' + k, a); else lsDel('sp.ses.' + k); }
+  function getTimer() {
+    var t = lsGet('sp.timer', null) || {};
+    return { subj: t.subj || null, memo: t.memo || '', running: !!t.running, startedAt: t.startedAt || 0, acc: t.acc || 0 };
+  }
+  function setTimer(t) { lsSet('sp.timer', t); }
+  function timerElapsed(t) {
+    t = t || getTimer();
+    return t.acc + ((t.running && t.startedAt) ? Math.max(0, Date.now() - t.startedAt) : 0);
+  }
+  function defaultSubj(k) {
+    var items = dayItems(k);
+    for (var i = 0; i < items.length; i++) if (items[i].subj) return items[i].subj;
+    return 'history';
+  }
+  function timerSubj() { var t = getTimer(); return t.subj || defaultSubj(todayKey()); }
+
+  function daySecMap(k) {
+    var m = { history: 0, edu: 0, geo: 0 };
+    sessions(k).forEach(function (s) { if (m[s.subj] != null) m[s.subj] += Math.max(0, Number(s.sec) || 0); });
+    if (k === todayKey()) {
+      var t = getTimer(); var el = Math.floor(timerElapsed(t) / 1000);
+      if (el > 0 && m[t.subj] != null) m[t.subj] += el;
+    }
+    return m;
+  }
+  function daySec(k) { var m = daySecMap(k); return m.history + m.edu + m.geo; }
+  function dayAlloc(k, st) {
+    st = st || settings();
+    var items = dayItems(k), remainSec = daySecMap(k), out = {};
+    items.forEach(function (it) {
+      var t = itemMin(it, st);
+      var remMin = (remainSec[it.subj] || 0) / 60;
+      var alloc = Math.min(remMin, t);
+      remainSec[it.subj] = Math.max(0, (remainSec[it.subj] || 0) - alloc * 60);
+      out[it.id] = { min: t, alloc: alloc, prog: it.done ? 1 : (t > 0 ? alloc / t : 1) };
+    });
+    return out;
+  }
+  function dayReach(k, st) {
+    st = st || settings();
+    var items = dayItems(k), al = dayAlloc(k, st);
+    var total = 0, reached = 0, doneN = 0;
+    items.forEach(function (it) {
+      var a = al[it.id]; total += a.min; reached += a.min * a.prog; if (it.done) doneN++;
+    });
+    return { total: total, reached: reached, doneN: doneN, n: items.length, pct: total > 0 ? Math.max(0, Math.min(100, reached / total * 100)) : null };
+  }
+  function allPlanDates() {
+    var set = {};
+    Object.keys(DATA.plan).forEach(function (k) { set[k] = 1; });
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf('sp.day.') === 0) {
+          var d = key.slice(7);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d)) set[d] = 1;
+        }
+      }
+    } catch (e) {}
+    return Object.keys(set).sort();
+  }
+
+  /* ── 밀기/당기기 ─────────────────────────── */
+  function stepDay(k, dir, count, skipRest) {
+    var cur = k;
+    for (var i = 0; i < count; i++) {
+      cur = addDays(cur, dir);
+      var g = 0;
+      while (skipRest && isRestDay(cur) && g < 60) { cur = addDays(cur, dir); g++; }
+    }
+    return cur;
+  }
+  function shiftTarget(src, opts) {
+    var tk = stepDay(src, opts.dir === 'earlier' ? -1 : 1, opts.delta, opts.skipRest);
+    if (tk < START) {
+      tk = START;
+      if (opts.skipRest) { var g = 0; while (isRestDay(tk) && g < 60) { tk = addDays(tk, 1); g++; } }
+    }
+    return tk;
+  }
+  function computeShift(opts) {
+    var dates = allPlanDates(), count = 0, first = null, last = null;
+    dates.forEach(function (k) {
+      if (opts.scope === 'from' && k < opts.anchor) return;
+      dayItems(k).forEach(function (it) {
+        if (it.done) return;
+        var tk = shiftTarget(k, opts);
+        count++;
+        if (!first || tk < first) first = tk;
+        if (!last || tk > last) last = tk;
+      });
+    });
+    return { count: count, first: first, last: last };
+  }
+  function applyShift(opts) {
+    var dates = allPlanDates();
+    var plan = {}; dates.forEach(function (k) { plan[k] = dayItems(k); });
+    var snaps = {};
+    dates.forEach(function (k) { snaps[k] = lsRaw('sp.day.' + k); });
+    var targetAdd = {}, count = 0;
+    dates.forEach(function (k) {
+      if (opts.scope === 'from' && k < opts.anchor) return;
+      var inScope = true;
+      plan[k].forEach(function (it) {
+        if (it.done || !inScope) return;
+        var tk = shiftTarget(k, opts);
+        if (tk === k) return;
+        (targetAdd[tk] = targetAdd[tk] || []).push(it);
+        count++;
+      });
+    });
+    if (!count) return { count: 0 };
+    Object.keys(targetAdd).forEach(function (tk) { if (!(tk in snaps)) snaps[tk] = lsRaw('sp.day.' + tk); });
+    var newMap = {};
+    dates.forEach(function (k) {
+      var inScope = !(opts.scope === 'from' && k < opts.anchor);
+      newMap[k] = plan[k].filter(function (it) { return it.done || !inScope || shiftTarget(k, opts) === k; });
+      // 위 filter: shiftTarget===k 인 항목은 delta 0일 때만 — delta>0이면 항목 모두 이동하므로 false
+    });
+    Object.keys(targetAdd).forEach(function (tk) {
+      var base = (tk in newMap) ? newMap[tk] : dayItems(tk);
+      newMap[tk] = base.concat(targetAdd[tk]);
+    });
+    Object.keys(newMap).forEach(function (k) {
+      newMap[k].sort(function (a, b) { return (ORD[a.subj] || 0) - (ORD[b.subj] || 0); });
+      writeDay(k, newMap[k]);
+    });
+    var msg = (opts.scope === 'from' ? dateShort(opts.anchor) + ' 이후 ' : '전체 ') + '미완료 계획 ' + count + '개를 ' + opts.delta + '일 ' + (opts.dir === 'later' ? '미뤘어요' : '당겼어요');
+    lsSet('sp.undo', { msg: msg, snap: snaps, at: Date.now() });
+    return { count: count, msg: msg };
+  }
+  function undoShift() {
+    var u = lsGet('sp.undo', null); if (!u || !u.snap) return;
+    Object.keys(u.snap).forEach(function (k) {
+      var v = u.snap[k];
+      if (v == null) lsDel('sp.day.' + k); else lsSetRaw('sp.day.' + k, v);
+    });
+    lsDel('sp.undo'); hideUndoBar(); render(); toast('미루기 전으로 되돌렸어요');
+  }
+
+  /* ── AI 주간 총평(읽기 전용 슬롯) ─────────── */
+  function normalizeAI(c) {
+    if (c == null) return null;
+    if (typeof c === 'string') {
+      var t = c.trim(); if (!t) return null;
+      if (t.charAt(0) === '{') { try { c = JSON.parse(t); } catch (e) { return { text: t, highlight: [], weekLabel: '', weekStart: '', weekEnd: '', updatedAt: '' }; } }
+      else return { text: t, highlight: [], weekLabel: '', weekStart: '', weekEnd: '', updatedAt: '' };
+    }
+    if (typeof c !== 'object') return null;
+    var text = c.text || c.comment || c.body || ''; if (!text) return null;
+    var hl = c.highlight || c.highlights || []; if (typeof hl === 'string') hl = [hl];
+    if (!Array.isArray(hl)) hl = [];
+    return {
+      weekLabel: c.weekLabel || '', weekStart: c.weekStart || '', weekEnd: c.weekEnd || '',
+      text: String(text), highlight: hl.map(String), updatedAt: c.updatedAt || ''
+    };
+  }
+  function matchesRange(o, s, e) {
+    if (o.weekEnd) return o.weekEnd === e;
+    if (o.weekStart) return o.weekStart === s;
+    if (o.weekLabel) {
+      var lbl = String(o.weekLabel);
+      if (/\d{4}[-.\/]\d{1,2}[-.\/]\d{1,2}/.test(lbl)) {
+        return lbl.indexOf(e) >= 0 || lbl.indexOf(s) >= 0;
+      }
+      return true; // 연도 없는 라벨(예: 12.30 ~ 1.5)은 이번 주 코멘트로 간주
+    }
+    return true;
+  }
+  function getAIComment(s, e) {
+    var keys = ['ai_comment_' + e, 'ai_comment_' + s, AI_KEY];
+    for (var i = 0; i < keys.length; i++) {
+      var o = normalizeAI(readAny(keys[i]));
+      if (o && matchesRange(o, s, e)) return o;
+    }
+    return null;
+  }
+  function hasAnyAI() { return readAny(AI_KEY) != null || lsRaw('ai_comment_' + todayKey()) != null; }
+
+  /* ── GitHub 웹앱 전용: AI 주간 총평 붙여넣기 · 이번 주 기록 요약 ── */
+  function aiWeek() {
+    var cur = periodStats(todayKey(), 7);
+    return { start: cur.start, end: cur.end, cur: cur, label: mmddDot(cur.start) + ' ~ ' + mmddDot(cur.end) };
+  }
+  function parseAIPaste(raw, wk) {
+    var t = String(raw == null ? '' : raw).trim();
+    if (!t) return null;
+    t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+    var obj = null;
+    if (t.charAt(0) === '{') { try { obj = JSON.parse(t); } catch (e) { obj = null; } }
+    if (obj && typeof obj === 'object') {
+      var norm = normalizeAI(obj);
+      if (!norm) return null;
+      var ws = /^\d{4}-\d{2}-\d{2}$/.test(norm.weekStart || '') ? norm.weekStart : wk.start;
+      var we = /^\d{4}-\d{2}-\d{2}$/.test(norm.weekEnd || '') ? norm.weekEnd : wk.end;
+      return { weekLabel: norm.weekLabel || wk.label, weekStart: ws, weekEnd: we, text: norm.text, highlight: norm.highlight || [], updatedAt: new Date().toISOString() };
+    }
+    return { weekLabel: wk.label, weekStart: wk.start, weekEnd: wk.end, text: t, highlight: [], updatedAt: new Date().toISOString() };
+  }
+  function openAIPasteSheet() {
+    var wk = aiWeek();
+    var cur = getAIComment(wk.start, wk.end);
+    var ph = '예) 혜선 님은 이번 주 순공 7시간 26분을 기록했습니다…' + '\n\n' +
+      'JSON 예) {"text":"…","highlight":["3일 연속","한국사 40강"]}';
+    var html = '<h3>AI 주간 총평 붙여넣기</h3>' +
+      '<p class="sh-sub">피클로가 채팅에 써 준 이번 주(<b>' + esc(wk.label) + '</b>) 총평을 그대로 붙여 넣어 주세요. 문장만 붙여도 되고, <b>highlight</b>·기간이 담긴 JSON을 붙여도 돼요.' +
+      (cur ? '<br>저장하면 이번 주에 지금 표시 중인 총평을 새 내용으로 바꿔요.' : '') + '</p>' +
+      '<div class="sh-field"><label>총평 문장 또는 JSON</label>' +
+      '<textarea class="field ai-paste-box" id="aiPasteBox" spellcheck="false" placeholder="' + esc(ph) + '"></textarea></div>' +
+      '<div class="sh-actions"><button type="button" class="btn outline" data-sheet-close>취소</button><button type="button" class="btn primary" id="aiPasteSave">저장</button></div>';
+    openSheet(html, function (root) {
+      var box = $('#aiPasteBox', root);
+      $('#aiPasteSave', root).addEventListener('click', function () {
+        var obj = parseAIPaste(box ? box.value : '', wk);
+        if (!obj) { toast('총평 문장을 붙여 넣어 주세요'); return; }
+        lsSet(AI_KEY, obj);
+        closeSheet();
+        rerender();
+        toast('AI 주간 총평을 저장했어요');
+      });
+    });
+  }
+  function buildWeekSummaryText() {
+    var wk = aiWeek(), cur = wk.cur;
+    var L = [];
+    L.push('[Minori · 임용] 이번 주 학습 기록 요약 (' + cur.start + ' ~ ' + cur.end + ')');
+    L.push('· 순공 시간: ' + fmtMin(cur.totalSec / 60) + ' (기록일 ' + cur.recordDays + '/' + cur.n + '일)');
+    L.push('· 과목별: ' + ORDER.map(function (s) {
+      var p = cur.per[s], mins = Math.round(p.sec / 60);
+      var tail = p.goal > 0 ? ' / 목표 ' + p.goal + '분 · 달성률 ' + Math.round(p.sec / 60 / p.goal * 100) + '%' : '';
+      return SUBJ[s].name + ' ' + fmtMin(mins) + tail;
+    }).join(' · '));
+    L.push('· 계획 완료: ' + cur.itemsDone + '/' + cur.itemsTotal + '개' + (cur.rate == null ? '' : ' (' + Math.round(cur.rate) + '%)'));
+    L.push('· 평균 달성률: ' + pctText(cur.avgPct) + ' · 목표 초과 ' + cur.overDays + '일 · 목표 있는 날 ' + cur.goalDays + '일');
+    var daily = cur.days.filter(function (d) { return d.sec > 0; }).map(function (d) { return mmddDot(d.k) + ' ' + fmtMin(Math.round(d.sec / 60)); });
+    L.push('· 일별 순공: ' + (daily.length ? daily.join(' / ') : '기록 없음'));
+    var ms = mostStudied(cur);
+    L.push('· 가장 많이 공부한 과목: ' + (ms ? SUBJ[ms].name + ' (' + fmtMin(cur.per[ms].sec / 60) + ')' : '아직 없음'));
+    L.push('');
+    L.push('이 기록을 읽고 이번 주 AI 주간 총평을 써 줘. 3~4문장으로 잘한 점과 다음 주에 보완할 점을 짚어 주고, 핵심 구절은 highlight 배열에 넣어 {"text":"…","highlight":["…"]} JSON으로도 함께 보내 줘.');
+    return L.join('\n');
+  }
+  function openAISummarySheet() {
+    var wk = aiWeek();
+    var txt = buildWeekSummaryText();
+    var html = '<h3>이번 주 기록 요약</h3>' +
+      '<p class="sh-sub" id="aiSumMsg">' + esc(wk.label) + ' 기록을 짧게 정리했어요. 복사해서 피클로 채팅에 붙여 넣으면 AI 주간 총평을 받을 수 있어요.</p>' +
+      '<div class="sh-field"><label>피클로 채팅에 붙여 넣을 요약</label>' +
+      '<textarea class="field ai-paste-box" id="aiSumBox" readonly spellcheck="false">' + esc(txt) + '</textarea></div>' +
+      '<div class="sh-actions"><button type="button" class="btn outline" data-sheet-close>닫기</button><button type="button" class="btn primary" id="aiSumCopy">복사</button></div>';
+    openSheet(html, function (root) {
+      var box = $('#aiSumBox', root), msg = $('#aiSumMsg', root);
+      function copy() {
+        function done() { if (msg) msg.textContent = '복사했어요! 이제 피클로 채팅에 그대로 붙여 넣어 주세요.'; }
+        function fail() {
+          if (box) { box.focus(); try { box.select(); box.setSelectionRange(0, box.value.length); } catch (e) {} }
+          if (msg) msg.textContent = '자동 복사가 막혔어요 — 위 글을 길게 눌러 전체 선택 → 복사한 뒤 피클로 채팅에 붙여 넣어 주세요.';
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail);
+          else fail();
+        } catch (e) { fail(); }
+      }
+      $('#aiSumCopy', root).addEventListener('click', copy);
+      copy();
+    });
+  }
+
+  /* ── UI 상태 ─────────────────────────────── */
+  var UI = {
+    tab: ssGet('sp.tab') || 'today',
+    selDate: ssGet('sp.sel') || todayKey(),
+    calMonth: null,
+    reportN: Number(ssGet('sp.rep')) || 7,
+    eduIdx: (function () { var v = ssGet('sp.eduIdx'); return v == null || v === '' ? null : Number(v); })(),
+    eduOpen: {}, eduQuery: '',
+    timerSubj: null
+  };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(UI.selDate)) UI.selDate = todayKey();
+  UI.calMonth = monthOf(UI.selDate);
+
+  /* ── 아이콘 ─────────────────────────────── */
+  var IC = {
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.7l4.3 4.3L19 7.2"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8.2"/><path d="M12 8v4.8l3 1.8M9 2.8h6"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.3 4.5a1.8 1.8 0 0 1 2.5 0l.7.7a1.8 1.8 0 0 1 0 2.5L8.2 19zM14.5 6.3l3.2 3.2"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l7 6.5-7 6.5"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>',
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 19V11M10 19V5M15 19v-6M20 19V8"/></svg>'
+  };
+
+  /* ── 토스트 · 되돌리기 바 ────────────────── */
+  var toastTimer = null, undoHideTimer = null;
+  function toast(msg) {
+    var el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function showUndoBar(msg) {
+    var bar = $('#undobar'); $('#undoText').textContent = msg; bar.classList.add('show');
+    clearTimeout(undoHideTimer);
+    undoHideTimer = setTimeout(function () { hideUndoBar(); lsDel('sp.undo'); }, 30000);
+  }
+  function hideUndoBar() { $('#undobar').classList.remove('show'); clearTimeout(undoHideTimer); }
+
+  /* ── 상단 D-day ─────────────────────────── */
+  function badgeHTML() {
+    var t = todayKey(), out = [];
+    if (t <= EXAM) {
+      var n = daysBetween(t, EXAM);
+      out.push('<span class="dday">' + (n === 0 ? '한능검 D-DAY' : '한능검 D-' + n) + '</span>');
+    }
+    if (t < START) {
+      out.push('<span class="dday ghost">시작 D-' + daysBetween(t, START) + '</span>');
+    } else if (t >= '2027-01-12' && t <= '2027-01-13' && t < EXAM) {
+      out.push('<span class="dday ghost">접수 기간</span>');
+    } else if (t > '2027-01-01' && t < '2027-01-12') {
+      out.push('<span class="dday ghost">접수 D-' + daysBetween(t, '2027-01-12') + '</span>');
+    }
+    if (t > EXAM) {
+      var m = daysBetween(t, END);
+      if (m > 0) out.push('<span class="dday">1회독 D-' + m + '</span>');
+      else if (m === 0) out.push('<span class="dday">1회독 완주</span>');
+    }
+    return out.join('');
+  }
+
+  /* ── 시트 ───────────────────────────────── */
+  function openSheet(html, onMount) {
+    var wrap = $('#sheetWrap');
+    $('#sheet').innerHTML = '<div class="sheet-grip"></div>' + html;
+    wrap.classList.add('open'); wrap.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (onMount) onMount($('#sheet'));
+  }
+  function closeSheet() {
+    var wrap = $('#sheetWrap');
+    wrap.classList.remove('open'); wrap.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = ''; $('#sheet').innerHTML = '';
+  }
+
+  /* ── 공통 컴포넌트 ──────────────────────── */
+  function subjChips(name, cur) {
+    return '<div class="subj-chips" role="group" aria-label="과목 선택">' + ORDER.map(function (k) {
+      return '<button type="button" class="chip ' + (k === cur ? 'on' : '') + '" data-c="' + k + '"' + (name === 'timer' ? ' data-act="timer-subj"' : '') + ' data-chip="' + name + '" data-subj="' + k + '" style="--c:' + SUBJ[k].color + '"><span class="dot"></span>' + SUBJ[k].name + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function planCardHTML(it, k, al) {
+    var a = al[it.id] || { min: itemMin(it), alloc: 0, prog: 0 };
+    var col = SUBJ[it.subj] ? SUBJ[it.subj].color : '#1F3B3F';
+    var w = Math.round((a.prog || 0) * 100);
+    var done = !!it.done;
+    return '<div class="pcard ' + (done ? 'done' : '') + '" style="--sub:' + col + '" data-id="' + esc(it.id) + '">' +
+      '<button type="button" class="check" data-act="plan-toggle" data-date="' + k + '" data-id="' + esc(it.id) + '" role="checkbox" aria-checked="' + done + '" aria-label="' + esc(it.title) + ' 완료">' + IC.check + '</button>' +
+      '<button type="button" class="pbody" data-act="plan-toggle" data-date="' + k + '" data-id="' + esc(it.id) + '">' +
+      '<span class="ptitle">' + esc(it.title) + (it.opt ? ' <span class="opt-tag">선택</span>' : '') + '</span>' +
+      (it.detail ? '<span class="pdetail">' + esc(it.detail) + '</span>' : '') +
+      '<span class="pmeta"><span class="sdot"></span><span class="sname">' + SUBJ[it.subj].name + '</span><span>· 목표 ' + a.min + '분</span><span>· ' + Math.round(a.alloc) + '/' + a.min + '분</span>' + (done ? '<span>· 완료</span>' : '') + '</span>' +
+      '<span class="pbar thin"><i style="width:' + w + '%"></i></span>' +
+      '</button>' +
+      '<button type="button" class="icon-btn editbtn" data-act="plan-edit" data-date="' + k + '" data-id="' + esc(it.id) + '" aria-label="계획 수정">' + IC.pencil + '</button>' +
+      '</div>';
+  }
+  function planListHTML(k, st) {
+    st = st || settings();
+    var items = dayItems(k); if (!items.length) return '';
+    var al = dayAlloc(k, st);
+    return '<div class="plan-list">' + items.map(function (it) { return planCardHTML(it, k, al); }).join('') + '</div>';
+  }
+
+  function timelineHTML(k, opt) {
+    opt = opt || {};
+    var list = sessions(k).slice().sort(function (a, b) { return (a.start || 0) - (b.start || 0); });
+    var live = false;
+    if (k === todayKey()) {
+      var t = getTimer(); var el = Math.floor(timerElapsed(t) / 1000);
+      if (t.running && el >= 5) live = true;
+    }
+    if (!list.length && !live) {
+      return '<p class="tl-empty">' + (opt.cal ? '이 날 기록된 순공 세션이 없어요.' : '아직 기록이 없어요. 위 타이머를 시작하거나 간편 추가를 눌러 보세요.') + '</p>';
+    }
+    var rows = list.slice();
+    var shown = opt.limit ? rows.slice(0, opt.limit) : rows;
+    var lis = shown.map(function (s) {
+      var col = SUBJ[s.subj] ? SUBJ[s.subj].color : '#1F3B3F';
+      return '<li class="tl-row" style="--sub:' + col + '" data-act="ses-edit" data-date="' + k + '" data-sid="' + esc(s.id) + '" role="button" tabindex="0">' +
+        '<span class="tl-time">' + (s.start ? hhmm(s.start) : '--:--') + '</span><span class="tl-dot"></span>' +
+        '<span class="tl-body"><span class="st">' + SUBJ[s.subj].name + ' · ' + fmtSecDur(s.sec || 0) + '</span>' + (s.end ? '<span class="sm">' + hhmm(s.end) + '까지</span>' : '') +
+        (s.memo ? '<span class="memo">' + esc(s.memo) + '</span>' : '') + '</span></li>';
+    });
+    if (live && !opt.limit) {
+      var tt = getTimer(); var el2 = Math.floor(timerElapsed(tt) / 1000);
+      lis.push('<li class="tl-row" style="--sub:' + SUBJ[tt.subj].color + '"><span class="tl-time">' + hhmm(tt.startedAt) + '</span><span class="tl-dot"></span><span class="tl-body"><span class="st">' + SUBJ[tt.subj].name + ' · 진행 중</span><span class="sm">' + fmtMin(el2 / 60) + ' 경과</span>' + (tt.memo ? '<span class="memo">' + esc(tt.memo) + '</span>' : '') + '</span></li>');
+    }
+    var html = '<ul class="tl">' + lis.join('') + '</ul>';
+    if (opt.limit && rows.length > opt.limit) html += '<p class="tl-empty">외 ' + (rows.length - opt.limit) + '건 더</p>';
+    return html;
+  }
+
+  /* ── 오늘 탭 ─────────────────────────────── */
+  var UPCOMING = [
+    { k: '2027-01-01', t: '임용 1~2월 계획 시작' },
+    { k: '2027-01-12', t: '제82회 한능검 접수 · 10:00' },
+    { k: '2027-01-27', t: '도쿄 가족 여행 (~2/1)' },
+    { k: '2027-02-13', t: '제82회 한국사능력검정시험' },
+    { k: '2027-02-28', t: '교육학 1회독 완주 체크' }
+  ];
+  function nextUpcoming() {
+    var t = todayKey();
+    for (var i = 0; i < UPCOMING.length; i++) if (UPCOMING[i].k >= t) return UPCOMING[i];
+    return null;
+  }
+  function weekBounds() {
+    var t = todayKey(); var d = parseKey(t);
+    var back = (d.getDay() + 6) % 7; // 월요일 시작
+    var ws = addDays(t, -back), we = addDays(ws, 6);
+    return { start: ws, end: we };
+  }
+  function weekSummary() {
+    var wb = weekBounds(), sec = 0, pcts = [];
+    for (var k = wb.start; k <= wb.end; k = addDays(k, 1)) {
+      if (k > todayKey()) break;
+      sec += daySec(k);
+      var r = dayReach(k);
+      if (r.pct != null) pcts.push(r.pct);
+    }
+    var avg = pcts.length ? Math.round(pcts.reduce(function (a, b) { return a + b; }, 0) / pcts.length) : null;
+    return { sec: sec, avg: avg };
+  }
+  function eduPool() {
+    var custom = lsGet('sp.eduCustom', []);
+    if (!Array.isArray(custom)) custom = [];
+    var built = DATA.edu.map(function (e) { return Object.assign({ id: 'b' + e.n, builtin: true }, e); });
+    return built.concat(custom);
+  }
+  function eduIndex(pool) {
+    var n = pool.length;
+    var auto = ((daysBetween(START, todayKey()) % n) + n) % n;
+    if (UI.eduIdx == null || isNaN(UI.eduIdx)) return auto;
+    return ((Math.round(UI.eduIdx) % n) + n) % n;
+  }
+  function renderToday() {
+    var t = todayKey(), st = settings(), timer = getTimer();
+    var subj = timer.subj || defaultSubj(t);
+    var reach = dayReach(t, st), totalSec = daySec(t);
+    var runEl = Math.floor(timerElapsed(timer) / 1000);
+    var sc = reach.pct, items = dayItems(t);
+    var h = '';
+
+    h += '<div class="date-row"><h1>' + dateTitle(t) + '</h1><span class="stamp">' + nowHHMM() + ' 확인</span></div>';
+
+    /* 히어로 */
+    h += '<div class="hero">' +
+      '<div class="kicker">오늘 공부시간</div>' +
+      '<div class="bigtime" id="heroTime">' + fmtHMS(totalSec) + '</div>' +
+      '<div class="pbar"><i id="heroBar" style="width:' + (sc == null ? 0 : Math.min(100, sc)) + '%"></i></div>' +
+      '<div class="rate-row"><span>오늘 계획 달성률</span><b id="heroRate">' + (sc == null ? '—' : Math.round(sc) + '%') + '</b></div>' +
+      '</div>';
+
+    var nx = nextUpcoming();
+    if (nx) {
+      var dn = daysBetween(t, nx.k);
+      h += '<button type="button" class="next-row" data-act="goto-date" data-date="' + nx.k + '">' +
+        '<span class="nx">' + (dn === 0 ? '오늘 · ' : dateShort(nx.k) + ' ') + esc(nx.t) + (dn > 0 ? ' <small style="white-space:nowrap">· D-' + dn + '</small>' : '') + '</span>' + IC.chev + '</button>';
+    }
+
+    /* 지금 공부 중 */
+    var primaryLabel = timer.running ? '일시정지' : (runEl > 0 ? '계속하기' : '시작');
+    h += '<section class="sec" id="secTimer">' +
+      '<div class="block-head"><h2>지금 공부 중</h2><div class="timer-now ' + (runEl > 0 ? '' : 'idle') + '">' + IC.clock + '<span id="runElapsed">' + fmtHMS(runEl) + '</span></div></div>' +
+      subjChips('timer', subj) +
+      '<input class="field" id="timerMemo" type="text" maxlength="70" placeholder="세부 메모 — 예: 3–4강 여러 나라의 성장" value="' + esc(timer.memo) + '" autocomplete="off" enterkeyhint="done">' +
+      '<div class="timer-btns">' +
+      '<button type="button" class="btn primary" data-act="timer-primary">' + primaryLabel + '</button>' +
+      '<button type="button" class="btn outline ' + (runEl > 0 ? 'rec-ready' : '') + '" data-act="timer-save"' + (runEl > 0 ? '' : ' disabled') + '>기록 저장</button>' +
+      '</div>' +
+      '<div class="quick-add"><span class="qlabel">간편 추가</span>' +
+      '<button type="button" class="qbtn" data-act="qadd" data-min="15">+15분</button>' +
+      '<button type="button" class="qbtn" data-act="qadd" data-min="30">+30분</button>' +
+      '<button type="button" class="qbtn" data-act="qadd" data-min="60">+60분</button>' +
+      '<div class="direct"><input id="directMin" type="number" inputmode="numeric" min="1" max="600" placeholder="직접(분)"><button type="button" data-act="qadd-direct">추가</button></div>' +
+      '</div></section>';
+
+    /* 교육학 한 줄 */
+    var pool = eduPool(), ei = eduIndex(pool), e = pool[ei];
+    h += '<section class="sec sec-flush" style="padding-top:18px">' +
+      '<div class="edu-card"><div class="edu-top"><span class="kicker">오늘의 교육학 한 줄</span><span class="edu-idx">' + (ei + 1) + ' / ' + pool.length + '</span></div>' +
+      '<div class="edu-quote"><div class="edu-who">' + esc(e.who) + ' · ' + esc(e.unit) + ' · ' + esc(e.name) + '</div>' +
+      '<p class="edu-line">' + markLine(e.line, e.kw) + '</p></div>' +
+      '<div class="edu-kw">' + (e.kw || []).map(function (k) { return '<span class="kw">' + esc(k) + '</span>'; }).join('') + '</div>' +
+      (e.tip ? '<div class="edu-tip"><b>교실 한 줄</b>' + esc(e.tip) + '</div>' : '') +
+      '<div class="edu-nav"><button type="button" data-act="edu-prev">← 이전</button><button type="button" data-act="edu-next">다음 →</button><button type="button" data-act="edu-rand">랜덤</button></div>' +
+      '</div></section>';
+
+    /* 오늘 할 일 */
+    h += '<section class="sec"><div class="block-head"><h2>오늘 할 일</h2><span class="side" id="todaySum">' +
+      (items.length ? reach.doneN + '/' + items.length + ' 완료 · 목표 ' + reach.total + '분' : '') + '</span></div>';
+    if (items.length) {
+      h += planListHTML(t, st);
+    } else {
+      var isRest = isRestDay(t) || (DATA.events[t] && DATA.events[t].rest);
+      var msgTitle, msgSub;
+      if (t < START) { msgTitle = '아직 계획이 시작되지 않았어요'; msgSub = '계획은 1월 1일(금)부터예요. 내일 첫 계획을 미리 보거나, 오늘 할 일을 직접 추가해 보세요.'; }
+      else if (isRest) { msgTitle = '오늘은 휴식일이에요'; msgSub = (DATA.events[t] ? DATA.events[t].label + '. ' : '') + '푹 쉬고 다음 계획일에 이어서 해요.'; }
+      else if (t > END) { msgTitle = '1~2월 계획이 끝났어요'; msgSub = '3월부터 전공 8 : 교육학 2로 본공부를 시작해요. 새 계획을 추가해 이어 가도 좋아요.'; }
+      else { msgTitle = '오늘은 배정된 계획이 없어요'; msgSub = '필요하면 오늘 할 일을 직접 추가해 보세요.'; }
+      h += '<div class="empty-box"><div class="e-title">' + msgTitle + '</div><div class="e-sub">' + msgSub + '</div>';
+      // 다음 계획일 미리보기
+      var nk = null;
+      for (var i = 1; i <= 14; i++) { var k2 = addDays(t, i); if (dayItems(k2).length) { nk = k2; break; } }
+      if (nk && t <= END) {
+        var prevItems = dayItems(nk);
+        h += '<div class="preview-box"><h3>' + dateShort(nk) + ' ' + WD[parseKey(nk).getDay()] + '요일 예정 미리보기</h3>' +
+          prevItems.slice(0, 4).map(function (it) {
+            return '<div class="pv-item"><span class="sdot" style="background:' + SUBJ[it.subj].color + '"></span><div><b>' + esc(it.title) + '</b>' + (it.detail ? '<span class="d">' + esc(it.detail) + '</span>' : '') + '</div></div>';
+          }).join('') + '</div>';
+      }
+      h += '</div>';
+    }
+    h += '<button type="button" class="add-btn" data-act="plan-add" data-date="' + t + '">＋ 오늘 계획 추가</button></section>';
+
+    /* 이번 주 · 타임라인 */
+    var ws = weekSummary();
+    h += '<section class="sec"><div class="week-row"><div><h2 style="font-size:21px;font-weight:800;letter-spacing:-.03em">이번 주 공부시간</h2>' +
+      '<p class="muted small" style="margin-top:4px">이번 주 목표가 있던 날의 평균 달성률 <b class="tealb">' + (ws.avg == null ? '—' : ws.avg + '%') + '</b></p></div>' +
+      '<b class="big2">' + fmtHMS(ws.sec) + '</b></div>' +
+      '<div class="block-head" style="margin-top:20px;margin-bottom:2px"><h2 style="font-size:19px">오늘 타임라인</h2>' +
+      '<button type="button" data-act="goto-cal-today" style="min-height:44px;padding:0 4px;font-size:15px;font-weight:700;color:var(--teal)">전체 보기 ›</button></div>' +
+      timelineHTML(t, { limit: 3 }) + '</section>';
+
+    return h;
+  }
+
+  /* ── 캘린더 탭 ──────────────────────────── */
+  function renderCalendar() {
+    var t = todayKey(), sel = UI.selDate, cm = UI.calMonth;
+    var h = '';
+    h += '<div class="cal-top"><button type="button" class="nav" data-act="cal-prev" aria-label="이전 달">' + IC.left + '</button>' +
+      '<h1>' + cm.y + '년 ' + (cm.m + 1) + '월</h1>' +
+      '<button type="button" class="nav" data-act="cal-next" aria-label="다음 달">' + IC.right + '</button></div>';
+    h += '<div class="cal-wd">' + WD.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>';
+
+    var first = new Date(cm.y, cm.m, 1);
+    var startDow = first.getDay();
+    var dim = new Date(cm.y, cm.m + 1, 0).getDate();
+    var prevDim = new Date(cm.y, cm.m, 0).getDate();
+    var cells = [];
+    for (var i = startDow - 1; i >= 0; i--) cells.push({ d: new Date(cm.y, cm.m - 1, prevDim - i), out: true });
+    for (var d = 1; d <= dim; d++) cells.push({ d: new Date(cm.y, cm.m, d), out: false });
+    while (cells.length % 7 !== 0) { var nd = new Date(cm.y, cm.m + 1, cells.length - startDow - dim + 1); cells.push({ d: nd, out: true }); }
+
+    h += '<div class="cal-grid">' + cells.map(function (c) {
+      var k = dkey(c.d), wd = c.d.getDay();
+      var items = dayItems(k);
+      var rec = daySec(k) > 0, plan = items.length > 0;
+      var ev = DATA.events[k];
+      var cls = 'cell' + (c.out ? ' out' : '') + (wd === 0 ? ' sun' : '') + (wd === 6 ? ' sat' : '') + (k === sel ? ' sel' : '') + (k === t ? ' today' : '');
+      return '<button type="button" class="' + cls + '" data-act="cal-day" data-date="' + k + '" aria-label="' + esc(dateTitle(k)) + '" aria-pressed="' + (k === sel) + '">' +
+        '<span class="dnum">' + c.d.getDate() + '</span>' +
+        '<span class="mk">' + (rec ? '<i class="rec"></i>' : (plan ? '<i class="plan"></i>' : '')) + '</span>' +
+        (ev && !c.out ? '<span class="etag' + (ev.kind === 'muted' ? ' muted' : '') + '">' + esc(ev.tag) + '</span>' : '') +
+        '</button>';
+    }).join('') + '</div>';
+
+    h += '<div class="cal-legend"><span class="lg"><i class="rec"></i>실제 기록</span><span class="lg"><i class="plan"></i>예정</span><span class="sp"></span>' +
+      '<button type="button" class="todaybtn" data-act="cal-today">오늘로</button></div>';
+
+    /* ★ 밀기/당기기 */
+    var pv = computeShift({ delta: 1, dir: 'later', scope: 'from', anchor: sel, skipRest: true });
+    h += '<div class="cal-actions">' +
+      '<button type="button" class="btn outline" data-act="shift-one">전체 +1일 미루기</button>' +
+      '<button type="button" class="btn outline" data-act="shift-sheet">N일 미루기 · 당기기</button></div>';
+    h += '<p class="cal-hint">' + (pv.count
+      ? dateShort(sel) + ' ' + WD[parseKey(sel).getDay()] + '요일 이후 미완료 계획 <b>' + pv.count + '개</b>를 1일 미루면 ' + dateShort(pv.first) + '~' + dateShort(pv.last) + '로 이동해요 · 휴식일 건너뛰기 · 적용 후 되돌리기 가능'
+      : dateShort(sel) + ' 이후에 미룰 미완료 계획이 없어요.') + '</p>';
+
+    /* 선택한 날 */
+    var st = settings(), items = dayItems(sel), reach = dayReach(sel, st), sec = daySec(sel);
+    var ev2 = DATA.events[sel];
+    h += '<section class="sec" style="border-top:1px solid var(--line);border-bottom:0">';
+    h += '<div class="date-row"><h1>' + dateTitle(sel) + '</h1><span class="stamp">순공 ' + fmtMin(sec / 60) + '</span></div>';
+    if (ev2) h += '<p class="goldb" style="font-size:15px;font-weight:700;margin:-8px 0 12px">● ' + esc(ev2.label) + '</p>';
+    if (items.length) {
+      h += '<p class="muted small" style="margin-bottom:8px">예정 ' + items.length + '개 · 목표 ' + reach.total + '분 · 달성률 ' + (reach.pct == null ? '—' : Math.round(reach.pct) + '%') + '</p>';
+      h += planListHTML(sel, st);
+    } else if (!ev2) {
+      h += '<p class="muted small" style="margin-bottom:8px">예정된 계획이 없어요.</p>';
+    }
+    h += '<button type="button" class="add-btn" data-act="plan-add" data-date="' + sel + '">＋ 이 날 계획 추가</button>';
+    h += '<div class="block-head" style="margin-top:22px;margin-bottom:2px"><h2 style="font-size:19px">하루 타임라인</h2><span class="side">' + (sessions(sel).length ? sessions(sel).length + '건' : '') + '</span></div>';
+    h += timelineHTML(sel, { cal: true });
+    h += '<p class="cal-hint">기록을 누르면 시간·메모를 고치거나 삭제할 수 있어요.</p>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ── 주간 리포트 ─────────────────────────── */
+  function periodStats(endK, n) {
+    var st = settings(), startK = addDays(endK, -(n - 1));
+    var days = [];
+    var per = { history: { sec: 0, goal: 0, done: 0, total: 0 }, edu: { sec: 0, goal: 0, done: 0, total: 0 }, geo: { sec: 0, goal: 0, done: 0, total: 0 } };
+    var totalSec = 0, itemsDone = 0, itemsTotal = 0;
+    for (var i = 0; i < n; i++) {
+      var k = addDays(startK, i);
+      var items = dayItems(k), sm = daySecMap(k);
+      var sec = sm.history + sm.edu + sm.geo;
+      var r = dayReach(k, st);
+      totalSec += sec;
+      ORDER.forEach(function (s) { per[s].sec += sm[s]; });
+      var dDone = 0;
+      items.forEach(function (it) {
+        var t = itemMin(it, st);
+        per[it.subj].goal += t; per[it.subj].total++;
+        if (it.done) { per[it.subj].done++; itemsDone++; dDone++; }
+      });
+      itemsTotal += items.length;
+      days.push({ k: k, sec: sec, sm: sm, pct: r.pct, goal: r.total, done: r.doneN, n: items.length, hasPlan: items.length > 0 });
+    }
+    var goalDays = days.filter(function (d) { return d.goal > 0; });
+    var avgPct = goalDays.length ? goalDays.reduce(function (a, d) { return a + (d.pct || 0); }, 0) / goalDays.length : null;
+    var recordDays = days.filter(function (d) { return d.sec > 0; }).length;
+    var overDays = goalDays.filter(function (d) { return d.pct != null && d.pct >= 100; }).length;
+    var rate = itemsTotal ? itemsDone / itemsTotal * 100 : null;
+    var best = null;
+    days.forEach(function (d) { if (d.sec > 0 && (!best || d.sec > best.sec)) best = d; });
+    return { start: startK, end: endK, n: n, days: days, per: per, totalSec: totalSec, itemsDone: itemsDone, itemsTotal: itemsTotal, avgPct: avgPct, goalDays: goalDays.length, recordDays: recordDays, overDays: overDays, rate: rate, best: best };
+  }
+  function mostStudied(cur) {
+    var bestK = null; ORDER.forEach(function (s) { if (cur.per[s].sec > 0 && (!bestK || cur.per[s].sec > cur.per[bestK].sec)) bestK = s; });
+    return bestK;
+  }
+  function weakest(cur) {
+    var wk = null, lo = Infinity;
+    ORDER.forEach(function (s) {
+      var p = cur.per[s];
+      if (p.goal <= 0) return;
+      var r = p.sec / 60 / p.goal * 100;
+      if (r < lo) { lo = r; wk = s; }
+    });
+    return wk ? { subj: wk, pct: lo } : null;
+  }
+  function pctText(v) { return v == null ? '—' : Math.round(v) + '%'; }
+
+  function autoSummary(cur, prev, n) {
+    var w = n === 7 ? '7일' : '30일';
+    var ms = mostStudied(cur), wk = weakest(cur);
+    var hl = [];
+    var s = [];
+    if (cur.totalSec < 60 && cur.itemsDone === 0) {
+      var txt0 = '혜선 님은 이번 ' + w + ' 동안 아직 순공 기록이 없습니다. 계획은 1월 1일(금)부터 시작하니, 첫 타이머 한 번으로 흐름을 만들면 좋아요.';
+      return { text: txt0, hl: ['아직 순공 기록이 없습니다', '1월 1일(금)'] };
+    }
+    s.push('혜선 님은 이번 ' + w + ' 동안 순공 ' + fmtMin(cur.totalSec / 60) + '을 기록했습니다.');
+    hl.push(fmtMin(cur.totalSec / 60));
+    if (cur.avgPct != null) {
+      var seg = '목표가 있던 날의 평균 달성률은 ' + Math.round(cur.avgPct) + '%';
+      hl.push(Math.round(cur.avgPct) + '%');
+      if (prev.avgPct != null) {
+        var dp = Math.round(cur.avgPct) - Math.round(prev.avgPct);
+        seg += ', 직전 기간보다 ' + (dp >= 0 ? '+' : '') + dp + '%p ' + (dp > 0 ? '올랐습니다' : (dp < 0 ? '내렸습니다' : '그대로입니다'));
+      }
+      s.push(seg + '.');
+    }
+    if (ms) {
+      s.push('가장 많이 공부한 과목은 ' + SUBJ[ms].name + '(' + fmtMin(cur.per[ms].sec / 60) + ')입니다.');
+      hl.push(SUBJ[ms].name + '(' + fmtMin(cur.per[ms].sec / 60) + ')');
+    }
+    if (wk && wk.pct < 80) {
+      s.push(SUBJ[wk.subj].name + '은 목표 대비 ' + Math.round(wk.pct) + '%로, 다음 기간에 가장 먼저 보완할 과목입니다.');
+      hl.push(SUBJ[wk.subj].name + '은 목표 대비 ' + Math.round(wk.pct) + '%');
+    } else if (wk && wk.pct >= 80) {
+      s.push('세 과목 모두 목표의 ' + Math.round(Math.min.apply(null, ORDER.filter(function (x) { return cur.per[x].goal > 0; }).map(function (x) { return cur.per[x].sec / 60 / cur.per[x].goal * 100; }))) + '% 이상을 채웠습니다.');
+    }
+    if (cur.itemsTotal > 0) {
+      s.push('계획은 ' + cur.itemsTotal + '개 중 ' + cur.itemsDone + '개를 마쳤습니다.');
+      hl.push(cur.itemsDone + '개를 마쳤습니다');
+    }
+    return { text: s.join(' '), hl: hl };
+  }
+
+  function lineChartSVG(days) {
+    var W = 330, H = 176, L = 40, R = 10, T = 20, B = 30;
+    var mins = days.map(function (d) { return d.sec / 60; });
+    var mx = Math.max.apply(null, mins.concat([30]));
+    var top;
+    if (mx <= 60) top = Math.ceil(mx / 15) * 15 || 30;
+    else if (mx <= 120) top = 120; else if (mx <= 180) top = 180;
+    else top = Math.ceil(mx / 60) * 60;
+    var n = days.length;
+    var plotW = W - L - R, plotH = H - T - B;
+    function X(i) { return n <= 1 ? L + plotW / 2 : L + plotW * (i / (n - 1)); }
+    function Y(v) { return T + plotH * (1 - v / top); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="일별 순공 공부시간 변화">';
+    // 격자
+    [0, 0.5, 1].forEach(function (r) {
+      var yy = Y(top * r);
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (r === 0 ? '#C9C3B4' : '#E6E1D5') + '" stroke-width="1" stroke-dasharray="' + (r === 0 ? '0' : '3 4') + '"/>';
+      svg += '<text x="' + (L - 6) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="12" fill="#7C8582">' + fmtMinShort(top * r) + '</text>';
+    });
+    // 선
+    var pts = days.map(function (d, i) { return X(i).toFixed(1) + ',' + Y(d.sec / 60).toFixed(1); }).join(' ');
+    svg += '<polyline points="' + pts + '" fill="none" stroke="#1F3B3F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    // 점 + 값
+    days.forEach(function (d, i) {
+      var v = d.sec / 60;
+      if (v > 0) {
+        svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="4" fill="#1F3B3F" stroke="#FCFAF4" stroke-width="1.6"/>';
+        if (n <= 7) svg += '<text x="' + X(i).toFixed(1) + '" y="' + (Y(v) - 9).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3B3F">' + fmtMinShort(v) + '</text>';
+      } else if (n <= 7) {
+        svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="3" fill="#FCFAF4" stroke="#8B9A98" stroke-width="1.4"/>';
+      }
+    });
+    // x축 라벨
+    var step = n <= 7 ? 1 : Math.ceil(n / 6);
+    days.forEach(function (d, i) {
+      var show = (n <= 7) || (i % step === 0) || (i === n - 1);
+      if (!show) return;
+      var anc = 'middle', xx = X(i);
+      if (i === n - 1 && n > 7) { anc = 'end'; xx = W - 4; }
+      else if (i === 0 && n > 7) { anc = 'start'; xx = L - 6; }
+      svg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="' + anc + '" font-size="12" fill="#7C8582">' + mmddDot(d.k).replace('.', '/') + '</text>';
+    });
+    if (!days.some(function (d) { return d.sec > 0; })) {
+      svg += '<text x="' + (W / 2) + '" y="' + (T + plotH / 2 - 6) + '" text-anchor="middle" font-size="13" fill="#6F7976">아직 기록이 없어요 — 첫 타이머를 시작하면 선이 그려져요</text>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  function renderReport() {
+    var n = UI.reportN === 30 ? 30 : 7;
+    var t = todayKey();
+    var cur = periodStats(t, n);
+    var prev = periodStats(addDays(cur.start, -1), n);
+    var w = n === 7 ? '7일' : '30일';
+    var h = '';
+
+    h += '<div class="page-head"><h1>학습 추세</h1>' + IC.chart + '</div>';
+    h += '<div class="seg-tabs"><button type="button" class="' + (n === 7 ? 'on' : '') + '" data-act="rep-n" data-n="7">최근 7일</button>' +
+      '<button type="button" class="' + (n === 30 ? 'on' : '') + '" data-act="rep-n" data-n="30">최근 30일</button></div>';
+    h += '<div class="range-line">' + mmddDot(cur.start) + ' ~ ' + mmddDot(cur.end) + ' · 비교 ' + mmddDot(prev.start) + ' ~ ' + mmddDot(prev.end) + '</div>';
+
+    /* ── 이번 주 총평 (AI 슬롯) ── */
+    var auto = autoSummary(cur, prev, n);
+    var ai = (n === 7) ? getAIComment(cur.start, cur.end) : null;
+    var hasAIInSlot = readAny(AI_KEY) != null || lsRaw('ai_comment_' + cur.end) != null;
+    var totalMin = Math.round(cur.totalSec / 60);
+    var metricLine = '이번 기간 순공 <b>' + fmtMin(totalMin) + '</b> · 평균 달성률 <b>' + pctText(cur.avgPct) + '</b> · 계획 <b>' + cur.itemsDone + '/' + cur.itemsTotal + '</b> 완료 · 기록일 <b>' + cur.recordDays + '/' + n + '일</b>';
+
+    h += '<section class="review" id="review">';
+    h += '<div class="rv-k">' + (n === 30 ? '최근 30일 총평' : '이번 주 총평') + '</div>';
+    if (ai) {
+      h += '<div class="ai-badge"><i></i>PICKLE COACH · 피클로 주간 총평</div>';
+      h += '<div class="quote"><p>' + markText(ai.text, ai.highlight) + '</p></div>';
+      h += '<div class="ai-meta">' + (ai.updatedAt ? '업데이트 ' + esc(fmtUpdated(ai.updatedAt)) : '') + (ai.weekLabel ? (ai.updatedAt ? ' · ' : '') + esc(ai.weekLabel) : '') + '</div>';
+      h += '<div class="split"></div><div class="sub-k">스마트 자동 요약</div>';
+      h += '<div class="quote" style="font-size:16px"><p>' + markText(auto.text, auto.hl) + '</p></div>';
+      h += '<div class="metric-note">' + metricLine + '</div>';
+    } else {
+      h += '<div class="quote"><p>' + markText(auto.text, auto.hl) + '</p></div>';
+      if (n === 30) {
+        h += '<div class="metric-note">' + metricLine + '</div>';
+      } else {
+        h += '<div class="metric-note">' + metricLine + '</div>';
+        h += '<div class="ai-slot">' + (hasAIInSlot ? '지난 기간의 AI 총평이 저장돼 있어요. 이번 주 것은 아직 없으니, 아래 「이번 주 기록 요약 복사」를 피클로 채팅에 붙여 넣어 새 총평을 받은 뒤 「AI 총평 붙여넣기」로 넣어 주세요!' : '아직 이번 주 AI 총평이 없어요. 아래 「이번 주 기록 요약 복사」를 눌러 피클로 채팅에 붙여 넣으면 피클로가 이번 주 총평을 써 드려요. 받은 총평은 「AI 총평 붙여넣기」로 넣어요!') + '</div>';
+      }
+    }
+    if (n === 7) {
+      h += '<button type="button" class="btn gold full ai-btn" data-act="ai-paste-open">' + (ai ? 'AI 주간 총평 다시 붙여넣기' : 'AI 주간 총평 붙여넣기') + '</button>';
+      h += '<button type="button" class="btn outline full ai-btn" data-act="ai-summary-copy">이번 주 기록 요약 복사</button>';
+      h += '<p class="ai-help">요약을 복사해 피클로 채팅에 붙여 넣으면 AI 총평을 받아요. 받은 총평은 위 「AI 총평 붙여넣기」로 넣어요.</p>';
+    } else {
+      h += '<button type="button" class="btn outline full ai-btn" data-act="rep-n" data-n="7">최근 7일 AI 총평 보기</button>';
+    }
+    h += '</section>';
+
+    /* 핵심 지표 2x2 */
+    var dSec = cur.totalSec - prev.totalSec;
+    var dPct = (cur.avgPct != null && prev.avgPct != null) ? Math.round(cur.avgPct) - Math.round(prev.avgPct) : null;
+    var accText = fmtMin(cur.totalSec / 60);
+    h += '<section class="sec"><div class="block-head"><h2>핵심 지표</h2><span class="side">' + w + ' · 오늘 포함</span></div><div class="kpi-grid">';
+    h += '<div class="kpi"><div class="kl">누적 공부시간</div><div class="kv" style="font-size:' + (accText.length > 7 ? '20px' : (accText.length > 5 ? '22px' : '29px')) + '">' + accText + '</div>' +
+      '<div class="ks ' + (dSec > 0 ? 'up' : '') + '">' + (dSec > 0 ? '직전 기간보다 ' + fmtMin(dSec / 60) + ' 증가' : (dSec < 0 ? '직전 기간보다 ' + fmtMin(-dSec / 60) + ' 적음' : '직전 기간과 같음')) + '</div></div>';
+    h += '<div class="kpi"><div class="kl">계획 달성률</div><div class="kv">' + pctText(cur.avgPct) + '</div>' +
+      '<div class="ks ' + (dPct > 0 ? 'up' : '') + '">' + (dPct == null ? '직전 기간 기록 없음' : (dPct >= 0 ? '+' : '') + dPct + '%p · 직전 ' + pctText(prev.avgPct)) + '</div></div>';
+    h += '<div class="kpi"><div class="kl">기록일</div><div class="kv">' + cur.recordDays + '<small>/' + n + '일</small></div><div class="ks">목표 초과 ' + cur.overDays + '일 · 목표일 ' + cur.goalDays + '일</div></div>';
+    h += '<div class="kpi"><div class="kl">계획 이행률</div><div class="kv">' + (cur.rate == null ? '—' : Math.round(cur.rate) + '%') + '</div><div class="ks">계획 ' + cur.itemsTotal + '개 중 ' + cur.itemsDone + '개 완료</div></div>';
+    h += '</div></section>';
+
+    /* 과목별 공부시간 */
+    var ms = mostStudied(cur);
+    var maxSec = 0; ORDER.forEach(function (s) { maxSec = Math.max(maxSec, cur.per[s].sec, prev.per[s].sec); });
+    var bestDelta = null; ORDER.forEach(function (s) { var dd = cur.per[s].sec - prev.per[s].sec; if (dd > 0 && (!bestDelta || dd > bestDelta.dd)) bestDelta = { s: s, dd: dd }; });
+    var sent;
+    if (cur.totalSec === 0) sent = '직전 기간 기록이 없어 비교는 첫 기록부터 보여요.';
+    else if (bestDelta) sent = SUBJ[bestDelta.s].name + ' 공부시간이 직전 ' + w + '보다 ' + fmtMin(bestDelta.dd / 60) + ' 늘었습니다.';
+    else sent = '직전 ' + w + '보다 늘어난 과목이 아직 없어요.';
+
+    h += '<section class="card" style="margin-top:4px"><div class="card-title-row"><h2>과목별 공부시간</h2><span class="side"><span class="legend-gold">━ 직전 기간</span></span></div>' +
+      '<p class="sub-text" style="margin-top:4px">' + sent + '</p>';
+    ORDER.forEach(function (s) {
+      var c = cur.per[s].sec, p = prev.per[s].sec;
+      var cw = maxSec > 0 ? Math.round(c / maxSec * 100) : 0, pw = maxSec > 0 ? Math.round(p / maxSec * 100) : 0;
+      h += '<div class="hbar"><div class="hb-top"><span class="nm"><i style="background:' + SUBJ[s].color + '"></i>' + SUBJ[s].name + '</span>' +
+        '<span class="vals"><b>' + fmtMin(c / 60) + '</b><em>직전 ' + fmtMin(p / 60) + '</em></span></div>' +
+        '<div class="hb-track"><i style="width:' + cw + '%"></i></div><div class="hb-track prev"><i style="width:' + pw + '%"></i></div></div>';
+    });
+    h += '</section>';
+
+    /* 컬러 세로 막대 */
+    var maxPct = 0; ORDER.forEach(function (s) { if (cur.totalSec > 0) maxPct = Math.max(maxPct, cur.per[s].sec); });
+    h += '<section class="card"><div class="card-title-row"><h2>과목별 비중</h2><span class="side">' + fmtMin(cur.totalSec / 60) + ' 기준</span></div><div class="vbars">';
+    ORDER.forEach(function (s) {
+      var sec = cur.per[s].sec, p = cur.totalSec > 0 ? Math.round(sec / cur.totalSec * 100) : 0;
+      var hh = maxPct > 0 ? Math.max(4, Math.round(sec / maxPct * 100)) : 0;
+      h += '<div class="vbar"><div class="vcol"><i style="height:' + hh + '%;background:' + SUBJ[s].color + '"></i></div>' +
+        '<div class="vn">' + SUBJ[s].name + '</div><div class="vv">' + fmtMin(sec / 60) + ' · ' + p + '%</div></div>';
+    });
+    h += '</div><div class="most"><div class="ml">MOST STUDIED</div>' +
+      (ms ? '<div class="mn">' + SUBJ[ms].name + '</div><div class="ms">' + fmtMin(cur.per[ms].sec / 60) + '. 이번 기간 가장 많이 기록된 과목입니다.</div>'
+        : '<div class="mn">아직 없음</div><div class="ms">첫 기록이 쌓이면 가장 많이 공부한 과목이 여기에 표시돼요.</div>') + '</div></section>';
+
+    /* 상세 표 */
+    h += '<section class="card"><div class="card-title-row"><h2>과목별 상세</h2><span class="side">직전 기간 비교 포함</span></div>' +
+      '<div class="table-wrap"><table class="detail"><thead><tr><th>과목</th><th>목표</th><th>실제</th><th>달성률</th><th>비중</th><th>직전</th><th>변화</th></tr></thead><tbody>';
+    ORDER.forEach(function (s) {
+      var c = cur.per[s], p = prev.per[s];
+      var rate = c.goal > 0 ? Math.round(c.sec / 60 / c.goal * 100) + '%' : '—';
+      var wb = cur.totalSec > 0 ? Math.round(c.sec / cur.totalSec * 1000) / 10 + '%' : '0%';
+      var dd = c.sec - p.sec;
+      var dtxt = dd > 0 ? '+' + fmtMin(dd / 60) : (dd < 0 ? '−' + fmtMin(-dd / 60) : '0분');
+      h += '<tr><td>' + SUBJ[s].name + '</td><td>' + fmtMin(c.goal) + '</td><td><b>' + fmtMin(c.sec / 60) + '</b></td><td><b>' + rate + '</b></td><td>' + wb + '</td><td>' + fmtMin(p.sec / 60) + '</td><td>' + dtxt + '</td></tr>';
+    });
+    h += '</tbody></table></div><p class="scroll-hint">표가 길면 옆으로 밀어서 볼 수 있어요.</p></section>';
+
+    /* 일별 학습 흐름 */
+    h += '<section class="card"><div class="card-title-row"><h2>일별 학습 흐름</h2><span class="side">' + (cur.best ? '최고 ' + mmddDash(cur.best.k) + ' · ' + fmtMin(cur.best.sec / 60) : '기록 없음') + '</span></div>' +
+      '<div class="chart-box">' + lineChartSVG(cur.days) + '</div>';
+    if (!cur.days.some(function (d) { return d.sec > 0; })) {
+      h += '<p class="chart-note">아직 기록이 없어서 선이 그려지지 않았어요. 오늘 탭에서 타이머를 시작해 보세요.</p>';
+    }
+    h += '<div class="daycards">';
+    cur.days.forEach(function (d) {
+      var pct = d.pct, sec = d.sec;
+      var isBest = cur.best && cur.best.k === d.k;
+      var stName, dotCol, cls = 'daycard';
+      if (isBest) { stName = '최고'; dotCol = '#C48F3A'; cls += ' best'; }
+      else if (pct != null && pct >= 100) { stName = '완주'; dotCol = '#C48F3A'; }
+      else if (sec > 0 || d.done > 0) { stName = '점검'; dotCol = '#DE7B3A'; }
+      else { stName = '휴무'; dotCol = '#3D6FE0'; if (!d.hasPlan) cls += ' rest'; }
+      var barW = pct == null ? (d.hasPlan ? 0 : 0) : Math.min(100, pct);
+      var sub1 = d.hasPlan ? fmtMin(sec / 60) : (sec > 0 ? fmtMin(sec / 60) : '예정 없음');
+      var sub2 = d.hasPlan ? ('목표 ' + fmtMin(d.goal) + ' · ' + (pct == null ? '—' : pct.toFixed(1) + '%')) : '';
+      if (n === 30 && !d.hasPlan && sec === 0) {
+        h += '<div class="daycard mini"><div class="dc-top"><b>' + mmddDash(d.k) + '</b><span class="dot" style="background:' + dotCol + '"></span><span class="st">' + stName + '</span><span class="dc-mini-sub">예정 없음</span></div></div>';
+        return;
+      }
+      h += '<div class="' + cls + '"><div class="dc-top"><b>' + mmddDash(d.k) + '</b><span class="dot" style="background:' + dotCol + '"></span><span class="st">' + stName + '</span></div>' +
+        '<div class="dc-bar"><i style="width:' + barW + '%"></i></div><div class="dc-sub">' + sub1 + '</div>' + (sub2 ? '<div class="dc-sub">' + sub2 + '</div>' : '') + '</div>';
+    });
+    h += '</div></section>';
+
+    /* 계획 이행 도넛 */
+    var rateVal = cur.rate == null ? 0 : Math.max(0, Math.min(100, cur.rate));
+    var C = 2 * Math.PI * 48;
+    var dash = (C * rateVal / 100).toFixed(1);
+    h += '<section class="card"><div class="card-title-row"><h2>기간 계획 이행</h2><span class="side">앱 계획 기준</span></div>' +
+      '<div class="donut-wrap"><div class="donut"><svg viewBox="0 0 120 120"><circle class="dg-bg" cx="60" cy="60" r="48"/>' +
+      (rateVal > 0 ? '<circle class="dg-fg" cx="60" cy="60" r="48" stroke-dasharray="' + dash + ' ' + C.toFixed(1) + '"/>' : '') + '</svg>' +
+      '<div class="dg-txt"><b>' + (cur.rate == null ? '—' : Math.round(cur.rate) + '%') + '</b><span>이행</span></div></div>' +
+      '<div class="donut-side"><p>이번 기간 계획 <b>' + cur.itemsTotal + '개</b> 중 <b>' + cur.itemsDone + '개</b> 완료</p>';
+    ORDER.forEach(function (s) {
+      var p = cur.per[s]; var pr = p.total ? Math.round(p.done / p.total * 100) : 0;
+      h += '<div class="drow"><span class="dn">' + (s === 'geo' ? '지구과학' : SUBJ[s].name) + '</span><span class="dt"><i style="width:' + pr + '%"></i></span><span class="dv">' + p.done + '/' + p.total + '</span></div>';
+    });
+    h += '</div></div></section>';
+
+    /* 한 줄 해석 */
+    var wk = weakest(cur);
+    var interp;
+    if (cur.totalSec === 0 && cur.itemsDone === 0) {
+      interp = '아직 이번 기간 기록이 없어 해석할 데이터가 없어요. 첫 타이머를 저장하면 가장 많이 공부한 과목과 보완할 과목을 여기서 한 줄로 짚어 드려요.';
+    } else {
+      var ip = [];
+      if (ms) ip.push('가장 많이 공부한 과목은 ' + SUBJ[ms].name + '(' + fmtMin(cur.per[ms].sec / 60) + ', ' + (cur.totalSec > 0 ? Math.round(cur.per[ms].sec / cur.totalSec * 100) : 0) + '%)입니다.');
+      if (wk && wk.pct < 80) ip.push('목표 대비 ' + Math.round(wk.pct) + '%로 가장 아쉬운 과목은 ' + SUBJ[wk.subj].name + '이니 다음 기간에 먼저 배치하세요.');
+      else if (wk) ip.push('세 과목 모두 목표의 80% 이상을 채워 균형이 잡혔어요.');
+      if (cur.itemsTotal > 0) ip.push('계획 이행률은 ' + Math.round(cur.rate || 0) + '%(' + cur.itemsDone + '/' + cur.itemsTotal + ')예요.');
+      interp = ip.join(' ');
+    }
+    h += '<section class="card"><div class="card-title-row"><h2>한 줄 해석</h2><span class="side">자동 계산</span></div><p class="interp">' + esc(interp) + '</p></section>';
+
+    /* 다음 7일 권장 목표 */
+    var nextPer = { history: 0, edu: 0, geo: 0 };
+    var nextStart = addDays(t, 1), nextEnd = addDays(t, 7);
+    for (var j = 1; j <= 7; j++) {
+      dayItems(addDays(t, j)).forEach(function (it) { nextPer[it.subj] += itemMin(it); });
+    }
+    var anyNext = ORDER.some(function (s) { return nextPer[s] > 0; });
+    h += '<section class="card" style="margin-bottom:8px"><div class="card-title-row"><h2>다음 7일 권장 목표</h2><span class="side">' + dateShort(nextStart) + ' ~ ' + dateShort(nextEnd) + '</span></div>';
+    if (!anyNext) {
+      h += '<p class="sub-text" style="margin-top:6px">다음 7일은 배정된 계획이 없어요 (시험일·휴식일이거나 계획이 끝난 뒤예요). 계획 관리에서 새 계획을 추가할 수 있어요.</p></section>';
+    } else {
+      var lo = 0, hi = 0;
+      ORDER.forEach(function (s) { lo += nextPer[s]; var isWeak = wk && wk.subj === s && wk.pct < 80 && cur.totalSec + cur.itemsDone > 0; hi += isWeak ? Math.ceil(nextPer[s] * 1.2 / 30) * 30 : nextPer[s]; });
+      function hRange(m) { return m >= 60 ? (Math.round(m / 60 * 10) / 10) + 'h' : m + '분'; }
+      var loH = Math.round(lo / 60 * 10) / 10, hiH = Math.round(hi / 60 * 10) / 10;
+      var totTxt;
+      if (hi <= lo) totTxt = (lo >= 60 ? loH + '시간' : lo + '분');
+      else if (lo >= 60) totTxt = loH + '–' + hiH + '시간';
+      else totTxt = lo + '–' + hi + '분';
+      h += '<div class="rec-total"><div class="rl">다음 7일 권장 총량</div><div class="rv">' + totTxt + ' <small>/ 7일</small>' + (hi > lo ? '<em>계획 + 보완분</em>' : '') + '</div></div>';
+      ORDER.forEach(function (s) {
+        if (nextPer[s] <= 0) return;
+        var isWeak = wk && wk.subj === s && wk.pct < 80 && (cur.totalSec + cur.itemsDone > 0);
+        var pHigh = isWeak ? Math.ceil(nextPer[s] * 1.2 / 30) * 30 : nextPer[s];
+        var why;
+        if (isWeak) why = '이번 기간 목표 대비 ' + Math.round(wk.pct) + '% — 다음 7일은 주 초반에 먼저 배치하세요.';
+        else if (cur.per[s].goal > 0) { var pr2 = cur.per[s].sec / 60 / cur.per[s].goal * 100; why = pr2 >= 100 ? '이번 기간 목표를 채웠어요 — 계획대로 유지.' : '이번 기간 ' + Math.round(pr2) + '% — 다음 7일 계획대로 이어 가세요.'; }
+        else why = '다음 7일 계획 기준 목표예요.';
+        h += '<div class="rec-item ' + (isWeak ? 'weak' : '') + '"><span class="rdot" style="background:' + SUBJ[s].color + '"></span><div class="rmain"><div class="rn">' + SUBJ[s].name + '</div><div class="rs">' + why + '</div></div><div class="rt">' + fmtHourRange(nextPer[s], pHigh) + '</div></div>';
+      });
+      h += '</section>';
+    }
+    return h;
+  }
+
+  /* ── 계획 관리 탭 ───────────────────────── */
+  function eduListHTML() {
+    var pool = eduPool(), q = (UI.eduQuery || '').trim().toLowerCase();
+    var list = pool.map(function (e, i) {
+      var hay = [e.who, e.name, e.line, e.tip, e.unit, (e.kw || []).join(' ')].join(' ').toLowerCase();
+      return { e: e, i: i, hit: !q || hay.indexOf(q) >= 0 };
+    }).filter(function (x) { return x.hit; });
+    if (!list.length) return '<p class="tl-empty" style="padding:16px 2px">검색 결과가 없어요. 다른 낱말로 찾아보거나 “내 암기 문장 추가”를 눌러 보세요.</p>';
+    return list.map(function (x) {
+      var e = x.e, id = e.id || ('b' + e.n);
+      var open = !!UI.eduOpen[id];
+      var unitShort = String(e.unit || '').split(' ')[0] || '';
+      return '<div class="edu-acc ' + (open ? 'open' : '') + '" data-eid="' + esc(id) + '">' +
+        '<button type="button" class="edu-acc-head" data-act="edu-acc" data-eid="' + esc(id) + '" aria-expanded="' + open + '">' +
+        '<span class="who">' + esc(e.who) + '</span><span class="nm">' + esc(e.name) + '</span>' +
+        (!e.builtin ? '<span class="mine">내 문장</span>' : '') +
+        '<span class="unit">' + esc(unitShort) + '</span>' + IC.down + '</button>' +
+        '<div class="edu-acc-body"><p class="line">' + markLine(e.line, e.kw) + '</p>' +
+        '<div class="edu-kw">' + (e.kw || []).map(function (k) { return '<span class="kw">' + esc(k) + '</span>'; }).join('') + '</div>' +
+        (e.tip ? '<p class="tip"><b style="color:var(--gold)">교실 한 줄</b> ' + esc(e.tip) + '</p>' : '') +
+        (!e.builtin ? '<div class="row-end"><button type="button" class="btn danger sm" data-act="edu-custom-del" data-eid="' + esc(id) + '">이 문장 삭제</button></div>' : '') +
+        '</div></div>';
+    }).join('');
+  }
+  function renderManage() {
+    var st = settings(), h = '';
+    h += '<div class="page-head"><h1>계획 관리</h1></div>';
+
+    /* 과목별 일일 목표 */
+    var tot = ORDER.reduce(function (a, s) { return a + st.goals[s]; }, 0);
+    h += '<section class="card"><h2>과목별 일일 목표 시간</h2>' +
+      '<p class="sub-text" style="margin-top:4px">기본 계획의 과목별 목표분이에요. 직접 고친 계획은 그대로 남고, 새 계획을 추가할 때도 이 값이 기본으로 들어가요.</p>' +
+      '<div style="margin-top:10px">' + ORDER.map(function (s) {
+        return '<div class="goal-row"><span class="gn"><i style="background:' + SUBJ[s].color + '"></i>' + SUBJ[s].name + '</span>' +
+          '<div class="stepper"><button type="button" data-act="goal-dec" data-subj="' + s + '" aria-label="' + SUBJ[s].name + ' 5분 줄이기">−</button>' +
+          '<input class="goal-input" id="goal-' + s + '" data-subj="' + s + '" type="number" inputmode="numeric" min="0" max="600" value="' + st.goals[s] + '" aria-label="' + SUBJ[s].name + ' 목표 분">' +
+          '<button type="button" data-act="goal-inc" data-subj="' + s + '" aria-label="' + SUBJ[s].name + ' 5분 늘리기">＋</button></div></div>';
+      }).join('') + '</div>' +
+      '<div class="goal-sum"><span>평일 하루 합계</span><span><b>' + tot + '분</b> · ' + fmtMin(tot) + '</span></div></section>';
+
+    /* 일괄 조정 */
+    var pvAll = computeShift({ delta: 1, dir: 'later', scope: 'all', anchor: todayKey(), skipRest: true });
+    var pending = 0; allPlanDates().forEach(function (k) { dayItems(k).forEach(function (it) { if (!it.done) pending++; }); });
+    h += '<section class="card"><h2>기본 계획 일괄 조정</h2>' +
+      '<p class="sub-text" style="margin-top:4px">완료 체크한 계획은 그대로 두고, 미완료 계획만 옮겨요. 적용 직후 되돌릴 수 있어요.</p>' +
+      '<div class="stack">' +
+      '<div class="row2"><button type="button" class="btn outline" data-act="shift-all" data-dir="later" data-n="1">전체 +1일 미루기</button>' +
+      '<button type="button" class="btn outline" data-act="shift-all" data-dir="earlier" data-n="1">전체 −1일 당기기</button></div>' +
+      '<button type="button" class="btn outline" data-act="shift-sheet-manage">N일 미루기 · 당기기</button>' +
+      '<button type="button" class="btn danger" data-act="reset-plan">초기 계획으로 되돌리기</button></div>' +
+      '<p class="cal-hint">기본 계획 ' + dateShort(START) + '~' + dateShort(END) + ' · 지금 미완료 계획 ' + pending + '개' + (pvAll.count ? ' · 전체 1일 미루면 ' + dateShort(pvAll.first) + '~' + dateShort(pvAll.last) + '로 이동' : '') + '</p></section>';
+
+    /* 교육학 한 줄 모음집 */
+    var pool = eduPool();
+    h += '<section class="card"><div class="card-title-row"><h2>교육학 한 줄 모음집</h2><span class="side" id="eduCount">' + pool.length + '개</span></div>' +
+      '<p class="sub-text" style="margin-top:4px">탭해서 펼쳐요 · 학자·이론·키워드로 찾을 수 있어요.</p>' +
+      '<div class="search-wrap">' + IC.search + '<input class="field" id="eduSearch" type="search" placeholder="학자·이론·키워드 검색 (예: 가드너)" value="' + esc(UI.eduQuery) + '" autocomplete="off"></div>' +
+      '<button type="button" class="btn outline full sm" data-act="edu-custom-add" style="margin-top:10px">＋ 내 암기 문장 추가</button>' +
+      '<div class="edu-list" id="eduList">' + eduListHTML() + '</div></section>';
+
+    /* 백업/복원 */
+    h += '<section class="card" style="margin-bottom:8px"><h2>백업 · 복원</h2>' +
+      '<p class="sub-text" style="margin-top:4px">기록은 이 미니앱에 저장돼요. 기기를 바꾸거나 초기화하기 전에 백업해 두세요.</p>' +
+      '<div class="stack"><div class="row2"><button type="button" class="btn outline sm" data-act="backup-copy">JSON 복사</button>' +
+      '<button type="button" class="btn outline sm" data-act="backup-download">파일로 저장</button></div>' +
+      '<textarea class="field" id="backupBox" placeholder="여기에 백업 JSON을 붙여 넣고 아래 “불러오기”를 눌러 주세요." spellcheck="false"></textarea>' +
+      '<button type="button" class="btn primary" data-act="backup-import">붙여 넣은 JSON 불러오기</button></div>' +
+      '<div class="backup-msg" id="backupMsg"></div>' +
+      '<p class="cal-hint">“JSON 복사”를 누르면 백업 JSON이 만들어져요. 클립보드 복사가 막히면 위 칸의 글을 길게 눌러 전체 선택 → 복사하면 됩니다.</p></section>';
+    return h;
+  }
+
+  /* ── 렌더 ───────────────────────────────── */
+  function render(opt) {
+    opt = opt || {};
+    var view = $('#view');
+    var keep = opt.keepScroll !== false && !opt.top;
+    var y = window.scrollY;
+    var html = '';
+    if (UI.tab === 'today') html = renderToday();
+    else if (UI.tab === 'calendar') html = renderCalendar();
+    else if (UI.tab === 'report') html = renderReport();
+    else if (UI.tab === 'manage') html = renderManage();
+    else { UI.tab = 'today'; html = renderToday(); }
+    view.innerHTML = html;
+    $$('#tabbar .tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === UI.tab); });
+    $('#ddays').innerHTML = badgeHTML();
+    if (opt.top) window.scrollTo(0, 0); else if (keep) window.scrollTo(0, y);
+  }
+  function rerender(opt) { render(opt || {}); }
+
+  /* ── 시트: 계획 추가/수정 ───────────────── */
+  function openItemSheet(k, id) {
+    var items = dayItems(k), st = settings();
+    var ed = id ? items.filter(function (x) { return x.id === id; })[0] : null;
+    var S = {
+      subj: ed ? ed.subj : defaultSubj(k),
+      min: ed ? (ed.min != null ? String(ed.min) : '') : ''
+    };
+    var html = '<h3>' + (ed ? '계획 수정' : '계획 추가') + '</h3>' +
+      '<p class="sh-sub">' + dateTitle(k) + (ed ? '' : ' · 목표 분을 비우면 과목 일일 목표를 따라요.') + '</p>' +
+      '<div id="itemSubj">' + subjChips('item', S.subj) + '</div>' +
+      '<div class="sh-field"><label>제목</label><input class="field" id="itTitle" type="text" maxlength="80" placeholder="예: 고체지구 해설지 Q1–6" value="' + esc(ed ? ed.title : '') + '"></div>' +
+      '<div class="sh-field"><label>세부 메모 (선택)</label><textarea class="field" id="itDetail" maxlength="300" placeholder="페이지 · 강의 · 풀 범위 등">' + esc(ed ? (ed.detail || '') : '') + '</textarea></div>' +
+      '<div class="sh-field"><label>목표 분</label><input class="field" id="itMin" type="number" inputmode="numeric" min="0" max="600" placeholder="기본 ' + st.goals[S.subj] + '분" value="' + esc(S.min) + '"></div>' +
+      '<div class="sh-actions ' + (ed ? 'three' : '') + '">' +
+      (ed ? '<button type="button" class="btn danger" id="itDel">삭제</button>' : '') +
+      '<button type="button" class="btn outline" data-sheet-close>취소</button>' +
+      '<button type="button" class="btn primary" id="itSave">' + (ed ? '저장' : '추가') + '</button></div>';
+    openSheet(html, function (root) {
+      $$('.chip[data-chip="item"]', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.subj = b.getAttribute('data-subj');
+          $$('.chip[data-chip="item"]', root).forEach(function (x) { x.classList.toggle('on', x === b); });
+          var mi = $('#itMin', root); if (mi) mi.setAttribute('placeholder', '기본 ' + settings().goals[S.subj] + '분');
+        });
+      });
+      $('#itSave', root).addEventListener('click', function () {
+        var title = $('#itTitle', root).value.trim();
+        if (!title) { toast('제목을 입력해 주세요'); $('#itTitle', root).focus(); return; }
+        var detail = $('#itDetail', root).value.trim();
+        var mv = $('#itMin', root).value.trim();
+        var minV = mv === '' ? null : Math.max(0, Math.min(600, Math.round(Number(mv) || 0)));
+        var arr = dayItems(k);
+        if (ed) {
+          arr = arr.map(function (x) { if (x.id !== ed.id) return x; var n = Object.assign({}, x, { subj: S.subj, title: title, detail: detail }); if (minV == null) delete n.min; else n.min = minV; return n; });
+        } else {
+          var ni = { id: 'u' + Date.now().toString(36), subj: S.subj, title: title, detail: detail, done: false };
+          if (minV != null) ni.min = minV;
+          arr.push(ni);
+        }
+        arr.sort(function (a, b) { return (ORD[a.subj] || 0) - (ORD[b.subj] || 0); });
+        writeDay(k, arr); closeSheet(); rerender(); toast(ed ? '계획을 저장했어요' : '계획을 추가했어요');
+      });
+      if (ed) $('#itDel', root).addEventListener('click', function () {
+        writeDay(k, dayItems(k).filter(function (x) { return x.id !== ed.id; }));
+        closeSheet(); rerender(); toast('계획을 삭제했어요');
+      });
+    });
+  }
+
+  /* ── 시트: 세션(기록) 수정 ───────────────── */
+  function openSessionSheet(k, sid) {
+    var arr = sessions(k);
+    var s = arr.filter(function (x) { return x.id === sid; })[0]; if (!s) return;
+    var S = { subj: s.subj };
+    var html = '<h3>공부 기록 수정</h3><p class="sh-sub">' + dateTitle(k) + ' · ' + (s.start ? hhmm(s.start) + ' 시작' : '') + '</p>' +
+      '<div id="sesSubj">' + subjChips('ses', S.subj) + '</div>' +
+      '<div class="sh-field"><label>메모</label><input class="field" id="seMemo" type="text" maxlength="70" value="' + esc(s.memo || '') + '"></div>' +
+      '<div class="sh-field"><label>공부한 시간(분)</label><input class="field" id="seMin" type="number" inputmode="numeric" min="1" max="720" value="' + Math.max(1, Math.round((s.sec || 0) / 60)) + '"></div>' +
+      '<div class="sh-actions three"><button type="button" class="btn danger" id="seDel">삭제</button>' +
+      '<button type="button" class="btn outline" data-sheet-close>취소</button>' +
+      '<button type="button" class="btn primary" id="seSave">저장</button></div>';
+    openSheet(html, function (root) {
+      $$('.chip[data-chip="ses"]', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.subj = b.getAttribute('data-subj');
+          $$('.chip[data-chip="ses"]', root).forEach(function (x) { x.classList.toggle('on', x === b); });
+        });
+      });
+      $('#seSave', root).addEventListener('click', function () {
+        var memo = $('#seMemo', root).value.trim();
+        var mins = Math.max(1, Math.min(720, Math.round(Number($('#seMin', root).value) || 0)));
+        var out = sessions(k).map(function (x) {
+          if (x.id !== sid) return x;
+          var y2 = Object.assign({}, x, { subj: S.subj, memo: memo, sec: mins * 60 });
+          if (y2.start) y2.end = y2.start + mins * 60000;
+          return y2;
+        });
+        setSessions(k, out); closeSheet(); rerender(); toast('기록을 저장했어요');
+      });
+      $('#seDel', root).addEventListener('click', function () {
+        setSessions(k, sessions(k).filter(function (x) { return x.id !== sid; }));
+        closeSheet(); rerender(); toast('기록을 삭제했어요');
+      });
+    });
+  }
+
+  /* ── 시트: N일 미루기/당기기 ─────────────── */
+  function openShiftSheet(kind) {
+    var anchor = kind === 'cal' ? UI.selDate : todayKey();
+    var S = { delta: 1, dir: 'later', scope: kind === 'cal' ? 'from' : 'all', skipRest: true };
+    var html = '<h3>계획 미루기 · 당기기</h3>' +
+      '<p class="sh-sub">완료 체크한 계획과 공부 기록은 그대로 남고, 미완료 계획만 옮겨요.</p>' +
+      '<div class="sh-field"><label>방향</label><div class="dir-toggle" id="shDir">' +
+      '<button type="button" data-dir="later" class="on">뒤로 미루기 →</button><button type="button" data-dir="earlier">앞으로 당기기 ←</button></div></div>' +
+      '<div class="sh-field"><label>며칠 옮길까요?</label><div class="num-presets" id="shPresets">' +
+      [1, 2, 3, 5, 7].map(function (d) { return '<button type="button" class="pbtn' + (d === 1 ? ' on' : '') + '" data-n="' + d + '">' + d + '일</button>'; }).join('') +
+      '</div><div class="mini-num" style="margin-top:8px"><input class="field" id="shNum" type="number" inputmode="numeric" min="1" max="60" placeholder="일수" aria-label="직접 일수 입력"><span class="muted small">일 직접 입력</span></div></div>' +
+      '<div class="sh-field"><label>적용 범위</label><div class="radio-row" id="shScope">' +
+      '<button type="button" class="radio-opt ' + (S.scope === 'from' ? 'on' : '') + '" data-scope="from"><span class="rd"></span><span><span class="rt2">선택한 날(' + dateShort(anchor) + ') 이후 미완료 계획만</span><span class="rs2">' + dateShort(anchor) + '부터 남은 계획 전체를 옮겨요</span></span></button>' +
+      '<button type="button" class="radio-opt ' + (S.scope === 'all' ? 'on' : '') + '" data-scope="all"><span class="rd"></span><span><span class="rt2">전체 미완료 계획</span><span class="rs2">' + dateShort(START) + '부터의 모든 미완료 계획을 옮겨요</span></span></button></div></div>' +
+      '<div class="tog"><span class="tl2">휴식일 건너뛰기<small>도쿄 여행 ' + dateShort('2027-01-27') + '~' + dateShort('2027-02-01') + ' · 일요일</small></span><button type="button" class="switch on" id="shSkip" role="switch" aria-checked="true" aria-label="휴식일 건너뛰기"></button></div>' +
+      '<div class="preview-line" id="shPrev"></div>' +
+      '<div class="sh-actions"><button type="button" class="btn outline" data-sheet-close>취소</button><button type="button" class="btn primary" id="shApply">적용</button></div>';
+    openSheet(html, function (root) {
+      function opts() { return { delta: S.delta, dir: S.dir, scope: S.scope, anchor: anchor, skipRest: S.skipRest }; }
+      function refresh() {
+        var pv = computeShift(opts());
+        var p = $('#shPrev', root);
+        if (!pv.count) {
+          p.innerHTML = '옮길 미완료 계획이 없어요.';
+          $('#shApply', root).disabled = true;
+        } else {
+          $('#shApply', root).disabled = false;
+          p.innerHTML = '<b>' + (S.scope === 'from' ? dateShort(anchor) + ' 이후' : '전체') + ' 미완료 계획 ' + pv.count + '개</b>를 <b>' + S.delta + '일 ' + (S.dir === 'later' ? '뒤로' : '앞으로') + '</b> 옮겨요 → ' + dateShort(pv.first) + ' ~ ' + dateShort(pv.last) + (S.skipRest ? ' · 휴식일 건너뜀' : '');
+        }
+        $('#shApply', root).textContent = S.delta + '일 ' + (S.dir === 'later' ? '미루기' : '당기기');
+      }
+      $$('#shDir button', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.dir = b.getAttribute('data-dir');
+          $$('#shDir button', root).forEach(function (x) { x.classList.toggle('on', x === b); });
+          refresh();
+        });
+      });
+      $$('#shPresets .pbtn', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.delta = Number(b.getAttribute('data-n')); $('#shNum', root).value = '';
+          $$('#shPresets .pbtn', root).forEach(function (x) { x.classList.toggle('on', x === b); });
+          refresh();
+        });
+      });
+      $('#shNum', root).addEventListener('input', function () {
+        var v = Math.round(Number(this.value));
+        if (!this.value || v < 1) { this.classList.remove('on'); return; }
+        S.delta = Math.min(60, v);
+        $$('#shPresets .pbtn', root).forEach(function (x) { x.classList.remove('on'); });
+        refresh();
+      });
+      $$('#shScope .radio-opt', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.scope = b.getAttribute('data-scope');
+          $$('#shScope .radio-opt', root).forEach(function (x) { x.classList.toggle('on', x === b); });
+          refresh();
+        });
+      });
+      $('#shSkip', root).addEventListener('click', function () {
+        S.skipRest = !S.skipRest;
+        this.classList.toggle('on', S.skipRest); this.setAttribute('aria-checked', String(S.skipRest));
+        refresh();
+      });
+      $('#shApply', root).addEventListener('click', function () {
+        var res = applyShift(opts());
+        closeSheet();
+        if (res.count) { rerender(); showUndoBar(res.msg); } else { toast('옮길 미완료 계획이 없어요'); }
+      });
+      refresh();
+    });
+  }
+
+  /* ── 시트: 초기 계획 되돌리기 확인 ───────── */
+  function openResetSheet() {
+    var html = '<h3>초기 계획으로 되돌릴까요?</h3>' +
+      '<p class="sh-sub">체크·수정·미룬 계획이 모두 사라지고 <b>기본 계획(' + dateShort(START) + '~' + dateShort(END) + ')</b>으로 돌아가요. 공부 기록(타임라인)과 과목별 일일 목표는 그대로 남아요.</p>' +
+      '<div class="sh-actions"><button type="button" class="btn outline" data-sheet-close>취소</button><button type="button" class="btn danger" id="rsGo">되돌리기</button></div>';
+    openSheet(html, function (root) {
+      $('#rsGo', root).addEventListener('click', function () {
+        try {
+          var del = [];
+          for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && (k.indexOf('sp.day.') === 0 || k === 'sp.undo')) del.push(k); }
+          del.forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
+        closeSheet(); hideUndoBar(); rerender(); toast('초기 계획으로 되돌렸어요');
+      });
+    });
+  }
+
+  /* ── 시트: 내 암기 문장 추가 ─────────────── */
+  function openEduAddSheet() {
+    var units = ['1단원', '2단원', '3단원', '4단원', '5단원', '6단원', '7단원', '8단원', '기타'];
+    var html = '<h3>내 암기 문장 추가</h3><p class="sh-sub">“오늘의 교육학 한 줄”과 모음집에 함께 들어가요.</p>' +
+      '<div class="sh-field"><label>학자 · 이론 (필수)</label><input class="field" id="cuWho" type="text" maxlength="30" placeholder="예: 가드너"></div>' +
+      '<div class="sh-field"><label>이론 이름 (선택)</label><input class="field" id="cuName" type="text" maxlength="40" placeholder="예: 다중지능이론"></div>' +
+      '<div class="sh-field"><label>단원</label><select class="field" id="cuUnit">' + units.map(function (u) { return '<option value="' + u + '">' + u + '</option>'; }).join('') + '</select></div>' +
+      '<div class="sh-field"><label>키워드 (쉼표로 구분, 선택)</label><input class="field" id="cuKw" type="text" maxlength="80" placeholder="예: 8가지 지능, 언어, 논리수학"></div>' +
+      '<div class="sh-field"><label>한 줄 문장 (필수)</label><textarea class="field" id="cuLine" maxlength="200" placeholder="핵심을 한 문장으로 적어 주세요."></textarea></div>' +
+      '<div class="sh-field"><label>교실 한 줄 (선택)</label><textarea class="field" id="cuTip" maxlength="200" placeholder="교실 장면에 붙여 한 줄."></textarea></div>' +
+      '<div class="sh-actions"><button type="button" class="btn outline" data-sheet-close>취소</button><button type="button" class="btn primary" id="cuSave">추가</button></div>';
+    openSheet(html, function (root) {
+      $('#cuSave', root).addEventListener('click', function () {
+        var who = $('#cuWho', root).value.trim(), line = $('#cuLine', root).value.trim();
+        if (!who || !line) { toast('학자 이름과 한 줄 문장을 적어 주세요'); return; }
+        var kwRaw = $('#cuKw', root).value.trim();
+        var kw = kwRaw ? kwRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
+        var item = {
+          id: 'c' + Date.now().toString(36), n: 0, who: who, name: $('#cuName', root).value.trim() || who,
+          unit: $('#cuUnit', root).value, kw: kw, line: line, tip: $('#cuTip', root).value.trim(), builtin: false
+        };
+        var arr = lsGet('sp.eduCustom', []); if (!Array.isArray(arr)) arr = [];
+        arr.push(item); lsSet('sp.eduCustom', arr);
+        closeSheet(); rerender(); toast('내 암기 문장을 추가했어요');
+      });
+    });
+  }
+
+  /* ── 백업/복원 ─────────────────────────── */
+  function backupObj() {
+    var data = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && (k.indexOf('sp.') === 0 || k.indexOf('ai_') === 0)) data[k] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    return { kind: 'study-planner-backup', version: 1, app: 'study-planner', exportedAt: new Date().toISOString(), data: data };
+  }
+  function backupText() { return JSON.stringify(backupObj(), null, 1); }
+  function setBackupMsg(t) { var el = $('#backupMsg'); if (el) el.textContent = t; }
+
+  /* ── 액션 처리 ─────────────────────────── */
+  function togglePlan(dateK, id) {
+    var arr = dayItems(dateK).map(function (x) { return x.id === id ? Object.assign({}, x, { done: !x.done }) : x; });
+    writeDay(dateK, arr); rerender();
+    var it = arr.filter(function (x) { return x.id === id; })[0];
+    if (it && it.done) toast('완료! ' + it.title.slice(0, 18) + (it.title.length > 18 ? '…' : ''));
+  }
+  function deleteSession(dateK, sid) {
+    setSessions(dateK, sessions(dateK).filter(function (x) { return x.id !== sid; }));
+    rerender(); toast('기록을 삭제했어요');
+  }
+  function readTimerMemoFromDom() {
+    var t = getTimer(), mi = $('#timerMemo');
+    if (mi) t.memo = mi.value.trim();
+    return t;
+  }
+  function addManualMin(min, memoFallback) {
+    min = Math.round(Number(min));
+    if (!min || min < 1 || min > 600) { toast('1~600분 사이로 입력해 주세요'); return; }
+    var t = readTimerMemoFromDom();
+    var subj = t.subj || defaultSubj(todayKey());
+    var memo = (t.memo || '').trim() || memoFallback || ('+' + min + '분 간편 추가');
+    var now = Date.now();
+    var k = todayKey();
+    var arr = sessions(k);
+    arr.push({ id: 's' + now.toString(36), subj: subj, memo: memo, start: now - min * 60000, end: now, sec: min * 60 });
+    setSessions(k, arr);
+    t.memo = (t.memo || '').trim(); setTimer(t);
+    rerender(); toast(SUBJ[subj].name + ' +' + min + '분 기록했어요');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var closeBtn = t.closest && t.closest('[data-sheet-close]');
+    if (closeBtn) { closeSheet(); return; }
+    if (t.id === 'sheetBg') { closeSheet(); return; }
+
+    // 탭바
+    var tabb = t.closest && t.closest('#tabbar .tab');
+    if (tabb) { var nt = tabb.getAttribute('data-tab'); if (nt && nt !== UI.tab) { UI.tab = nt; ssSet('sp.tab', nt); if (nt === 'calendar') UI.calMonth = monthOf(UI.selDate); render({ top: true }); } return; }
+
+    var el = t.closest && t.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+
+    // 오늘 탭
+    if (act === 'timer-subj') {
+      var tm = readTimerMemoFromDom(); tm.subj = el.getAttribute('data-subj'); setTimer(tm); rerender(); return;
+    }
+    if (act === 'timer-primary') {
+      var tt = readTimerMemoFromDom();
+      if (!tt.subj) tt.subj = defaultSubj(todayKey());
+      if (tt.running) { tt.acc = timerElapsed(tt); tt.running = false; tt.startedAt = 0; setTimer(tt); rerender(); toast('일시정지했어요'); }
+      else { tt.running = true; tt.startedAt = Date.now(); setTimer(tt); rerender(); toast('타이머 시작 · ' + SUBJ[tt.subj].name); }
+      return;
+    }
+    if (act === 'timer-save') {
+      var ts = readTimerMemoFromDom();
+      var elSec = Math.floor(timerElapsed(ts) / 1000);
+      if (elSec < 5) { toast('5초 이상 공부한 뒤에 저장할 수 있어요'); return; }
+      var now = Date.now(), k = todayKey();
+      var arr = sessions(k);
+      arr.push({ id: 's' + now.toString(36), subj: ts.subj || defaultSubj(k), memo: ts.memo || '', start: now - elSec * 1000, end: now, sec: elSec });
+      setSessions(k, arr);
+      setTimer({ subj: ts.subj, memo: '', running: false, startedAt: 0, acc: 0 });
+      rerender(); toast(fmtSecDur(elSec) + ' 기록을 저장했어요');
+      return;
+    }
+    if (act === 'qadd') { addManualMin(el.getAttribute('data-min')); return; }
+    if (act === 'qadd-direct') {
+      var inp = $('#directMin'); var v = inp ? inp.value : '';
+      addManualMin(v); if (inp) inp.value = '';
+      return;
+    }
+    if (act === 'edu-prev') { var p1 = eduPool(); var cur1 = eduIndex(p1); UI.eduIdx = (cur1 - 1 + p1.length) % p1.length; ssSet('sp.eduIdx', UI.eduIdx); rerender(); return; }
+    if (act === 'edu-next') { var p2 = eduPool(); var cur2 = eduIndex(p2); UI.eduIdx = (cur2 + 1) % p2.length; ssSet('sp.eduIdx', UI.eduIdx); rerender(); return; }
+    if (act === 'edu-rand') { var p3 = eduPool(); var cur3 = eduIndex(p3); var r = cur3; if (p3.length > 1) { while (r === cur3) r = Math.floor(Math.random() * p3.length); } UI.eduIdx = r; ssSet('sp.eduIdx', UI.eduIdx); rerender(); return; }
+    if (act === 'plan-toggle') { togglePlan(el.getAttribute('data-date'), el.getAttribute('data-id')); return; }
+    if (act === 'plan-edit') { openItemSheet(el.getAttribute('data-date'), el.getAttribute('data-id')); return; }
+    if (act === 'plan-add') { openItemSheet(el.getAttribute('data-date'), null); return; }
+    if (act === 'ses-edit') { openSessionSheet(el.getAttribute('data-date'), el.getAttribute('data-sid')); return; }
+    if (act === 'goto-date') { var gd = el.getAttribute('data-date'); UI.selDate = gd; ssSet('sp.sel', gd); UI.calMonth = monthOf(gd); UI.tab = 'calendar'; ssSet('sp.tab', 'calendar'); render({ top: true }); return; }
+    if (act === 'goto-cal-today') { UI.selDate = todayKey(); ssSet('sp.sel', UI.selDate); UI.calMonth = monthOf(UI.selDate); UI.tab = 'calendar'; ssSet('sp.tab', 'calendar'); render({ top: true }); return; }
+
+    // 캘린더
+    if (act === 'cal-prev') { UI.calMonth = monthAdd(UI.calMonth, -1); rerender(); return; }
+    if (act === 'cal-next') { UI.calMonth = monthAdd(UI.calMonth, 1); rerender(); return; }
+    if (act === 'cal-today') { UI.selDate = todayKey(); ssSet('sp.sel', UI.selDate); UI.calMonth = monthOf(UI.selDate); rerender(); return; }
+    if (act === 'cal-day') { var dk = el.getAttribute('data-date'); UI.selDate = dk; ssSet('sp.sel', dk); UI.calMonth = monthOf(dk); rerender(); return; }
+    if (act === 'shift-one') {
+      var anchor = UI.selDate || todayKey();
+      var res = applyShift({ delta: 1, dir: 'later', scope: 'from', anchor: anchor, skipRest: true });
+      if (res.count) { rerender(); showUndoBar(res.msg); } else toast('미룰 미완료 계획이 없어요');
+      return;
+    }
+    if (act === 'shift-all') {
+      var dirA = el.getAttribute('data-dir'), nA = Number(el.getAttribute('data-n')) || 1;
+      var res2 = applyShift({ delta: nA, dir: dirA, scope: 'all', anchor: todayKey(), skipRest: true });
+      if (res2.count) { rerender(); showUndoBar(res2.msg); } else toast('옮길 미완료 계획이 없어요');
+      return;
+    }
+    if (act === 'shift-sheet') { openShiftSheet('cal'); return; }
+    if (act === 'shift-sheet-manage') { openShiftSheet('manage'); return; }
+
+    // 리포트
+    if (act === 'rep-n') { UI.reportN = Number(el.getAttribute('data-n')) === 30 ? 30 : 7; ssSet('sp.rep', UI.reportN); rerender(); return; }
+    if (act === 'ai-paste-open') { openAIPasteSheet(); return; }
+    if (act === 'ai-summary-copy') { openAISummarySheet(); return; }
+
+    // 관리
+    if (act === 'goal-dec' || act === 'goal-inc') {
+      var gs = settings(); var sj = el.getAttribute('data-subj');
+      var nv = Math.max(0, Math.min(600, gs.goals[sj] + (act === 'goal-inc' ? 5 : -5)));
+      gs.goals[sj] = nv; saveSettings(gs); rerender(); toast(SUBJ[sj].name + ' 목표 ' + nv + '분');
+      return;
+    }
+    if (act === 'reset-plan') { openResetSheet(); return; }
+    if (act === 'edu-acc') { var eid = el.getAttribute('data-eid'); UI.eduOpen[eid] = !UI.eduOpen[eid]; rerender(); return; }
+    if (act === 'edu-custom-add') { openEduAddSheet(); return; }
+    if (act === 'edu-custom-del') {
+      var did = el.getAttribute('data-eid');
+      var cu = lsGet('sp.eduCustom', []).filter(function (x) { return x.id !== did; });
+      lsSet('sp.eduCustom', cu); rerender(); toast('내 문장을 삭제했어요'); return;
+    }
+    if (act === 'backup-copy') {
+      var txt = backupText(), box = $('#backupBox'); if (box) { box.value = txt; box.focus(); box.select(); }
+      var done = function () { setBackupMsg('백업 JSON을 만들고 복사했어요 (' + txt.length.toLocaleString() + '자)'); };
+      var fail = function () { setBackupMsg('복사가 막혔어요 — 위 칸의 글을 길게 눌러 전체 선택 → 복사해 주세요.'); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail);
+        else { var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ok ? done() : fail(); }
+      } catch (e) { fail(); }
+      return;
+    }
+    if (act === 'backup-download') {
+      try {
+        var txt2 = backupText();
+        var blob = new Blob([txt2], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = '임용학습관리_백업_' + todayKey().replace(/-/g, '') + '.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+        setBackupMsg('백업 파일을 만들었어요 — 공유/저장 시트가 뜨면 저장해 주세요.');
+      } catch (e) { setBackupMsg('파일 저장이 막혔어요 — “JSON 복사”를 사용해 주세요.'); }
+      return;
+    }
+    if (act === 'backup-import') {
+      var box2 = $('#backupBox'); var raw = box2 ? box2.value.trim() : '';
+      if (!raw) { setBackupMsg('먼저 아래 칸에 백업 JSON을 붙여 넣어 주세요.'); return; }
+      var obj = null;
+      try { obj = JSON.parse(raw); } catch (e) { obj = null; }
+      if (!obj || obj.kind !== 'study-planner-backup' || !obj.data || typeof obj.data !== 'object') {
+        setBackupMsg('백업 JSON 형식이 아니에요. “JSON 복사”로 만든 글을 그대로 붙여 넣어 주세요.'); return;
+      }
+      var cnt = 0;
+      Object.keys(obj.data).forEach(function (k) {
+        if (k.indexOf('sp.') === 0 || k.indexOf('ai_') === 0) { lsSetRaw(k, String(obj.data[k])); cnt++; }
+      });
+      if (box2) box2.value = '';
+      rerender(); setBackupMsg(cnt + '개 항목을 불러왔어요.');
+      toast(cnt + '개 항목을 불러왔어요');
+      return;
+    }
+  });
+
+  function monthAdd(cm, d) {
+    var dt = new Date(cm.y, cm.m + d, 1);
+    return { y: dt.getFullYear(), m: dt.getMonth() };
+  }
+
+  /* ── 입력 이벤트 ─────────────────────────── */
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'timerMemo') { var tm = getTimer(); tm.memo = t.value.trim(); setTimer(tm); return; }
+    if (t.classList && t.classList.contains('goal-input')) {
+      var sj = t.getAttribute('data-subj');
+      var v = Math.max(0, Math.min(600, Math.round(Number(t.value) || 0)));
+      var gs = settings(); gs.goals[sj] = v; saveSettings(gs); rerender(); toast(SUBJ[sj].name + ' 목표 ' + v + '분으로 저장했어요');
+      return;
+    }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.id === 'eduSearch') {
+      UI.eduQuery = t.value;
+      var list = $('#eduList'); if (list) list.innerHTML = eduListHTML();
+      return;
+    }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && $('#sheetWrap').classList.contains('open')) { closeSheet(); return; }
+    if (ev.key === 'Enter' && ev.target && ev.target.id === 'timerMemo') { ev.target.blur(); return; }
+    if (ev.key === 'Enter' && ev.target && ev.target.closest && ev.target.closest('.tl-row')) { ev.target.click(); return; }
+  });
+
+  /* ── 되돌리기 버튼 ──────────────────────── */
+  $('#undoBtn').addEventListener('click', function () { undoShift(); });
+
+  /* ── 타이머 틱 ──────────────────────────── */
+  setInterval(function () {
+    var t = getTimer(); if (!t.running) return;
+    var k = todayKey();
+    var el = Math.floor(timerElapsed(t) / 1000);
+    var ht = $('#heroTime'); if (ht) ht.textContent = fmtHMS(daySec(k));
+    var re = $('#runElapsed'); if (re) re.textContent = fmtHMS(el);
+    if (ht) {
+      var r = dayReach(k);
+      var hr = $('#heroRate'); if (hr) hr.textContent = r.pct == null ? '—' : Math.round(r.pct) + '%';
+      var hb = $('#heroBar'); if (hb) hb.style.width = (r.pct == null ? 0 : Math.min(100, r.pct)) + '%';
+    }
+  }, 500);
+
+  /* ── 시작 ───────────────────────────────── */
+  (function init() {
+    var u = lsGet('sp.undo', null);
+    if (u && u.msg) showUndoBar(u.msg);
+    render({ top: true });
+  })();
+
+  window.__sp = { rerender: rerender, state: function () { return { tab: UI.tab, selDate: UI.selDate }; } };
+})();
+
+</script>
+</body>
+</html>
