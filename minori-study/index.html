@@ -477,12 +477,26 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
   #app{box-shadow:0 0 0 1px rgba(31,59,63,.06), 0 20px 60px rgba(31,59,63,.07)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* ── GitHub Pages 웹앱: AI 총평 붙여넣기 · 기록 요약 복사 ── */
+/* ── GitHub Pages 웹앱: AI 주간 총평 (Gemini 직접 호출 · 붙여넣기 · 요약 복사) ── */
 .review .ai-help{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:8px;text-align:center}
-.review .ai-btn + .ai-btn{margin-top:8px}
+.ai-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ai-row .btn{min-height:46px;font-size:15px;padding:0 8px}
+.review .ai-err{margin-top:10px;background:#FBF0EC;border:1px solid #E9C7B9;color:#8E3B22;border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.55;font-weight:600;cursor:pointer}
+.review .ai-err .ai-err-x{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#B0735E;text-align:right}
+.spinner{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;margin-right:7px;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
 .sheet .sh-sub b{color:var(--teal);font-weight:800}
 .sheet .ai-paste-box{min-height:170px;font-size:15.5px;line-height:1.62;word-break:break-word;white-space:pre-wrap}
 .sheet textarea.ai-paste-box[readonly]{background:#F8F5EE;color:#2C3B38}
+/* Gemini API 키 카드 (계획 관리 탭) */
+.gem-key-row{display:flex;gap:8px;align-items:stretch}
+.gem-key-row .field{flex:1;min-width:0;font-size:15.5px}
+.gem-key-row .btn{flex:0 0 auto;min-width:66px;min-height:48px}
+.gem-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gem-status{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.gem-status.on{color:#2C6A4F;font-weight:700}
+.gem-note{margin-top:10px;background:#F7F4EC;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;color:#47524F}
+.gem-note b{color:var(--teal);font-weight:800}
 </style>
 </head>
 <body>
@@ -544,6 +558,15 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var START = DATA.meta.start, END = DATA.meta.end, EXAM = '2027-02-13';
   var AI_KEY = 'ai_weekly_comment';
+  /* GitHub 웹앱: Gemini API 키 — 코드·GitHub에 넣지 않고 이 브라우저 localStorage에만 저장 */
+  var GK_KEY = 'sp.geminiKey';
+  var GM_KEY = 'sp.geminiModel';
+  var GEMINI_DEFAULT_MODEL = 'gemini-3.8-flash';
+  var GEMINI_MODELS = [
+    { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash · 기본 (현재 안정 Flash)' },
+    { id: 'gemini-3.6-flash', label: 'gemini-3.6-flash · 이전 세대 안정 Flash' },
+    { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite · 더 가볍고 빠름' }
+  ];
 
   /* ── 저장소 도우미 ─────────────────────────── */
   function lsGet(k, def) {
@@ -814,7 +837,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
     if (!Array.isArray(hl)) hl = [];
     return {
       weekLabel: c.weekLabel || '', weekStart: c.weekStart || '', weekEnd: c.weekEnd || '',
-      text: String(text), highlight: hl.map(String), updatedAt: c.updatedAt || ''
+      text: String(text), highlight: hl.map(String), updatedAt: c.updatedAt || '', model: c.model || ''
     };
   }
   function matchesRange(o, s, e) {
@@ -839,7 +862,15 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
   }
   function hasAnyAI() { return readAny(AI_KEY) != null || lsRaw('ai_comment_' + todayKey()) != null; }
 
-  /* ── GitHub 웹앱 전용: AI 주간 총평 붙여넣기 · 이번 주 기록 요약 ── */
+  /* ── GitHub 웹앱 전용: AI 주간 총평 (Gemini 직접 호출 · 붙여넣기 · 기록 요약 복사) ── */
+  var AI_BUSY = false, AI_ERR = '';
+  function geminiKey() { var v = readAny(GK_KEY); return typeof v === 'string' ? v.trim() : ''; }
+  function geminiModel() {
+    var v = readAny(GM_KEY); var m = typeof v === 'string' ? v.trim() : '';
+    m = m.replace(/^models\//, '');
+    return m || GEMINI_DEFAULT_MODEL;
+  }
+  function maskKey(k) { return !k ? '' : (k.length <= 10 ? k.slice(0, 2) + '…' : k.slice(0, 6) + '…' + k.slice(-4)); }
   function aiWeek() {
     var cur = periodStats(todayKey(), 7);
     return { start: cur.start, end: cur.end, cur: cur, label: mmddDot(cur.start) + ' ~ ' + mmddDot(cur.end) };
@@ -850,6 +881,11 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
     t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
     var obj = null;
     if (t.charAt(0) === '{') { try { obj = JSON.parse(t); } catch (e) { obj = null; } }
+    if (!obj) {
+      // JSON 양옆에 설명이 섞여 왔을 때: 첫 { ~ 마지막 } 구간만 한 번 더 시도
+      var s0 = t.indexOf('{'), s1 = t.lastIndexOf('}');
+      if (s0 >= 0 && s1 > s0) { try { obj = JSON.parse(t.slice(s0, s1 + 1)); } catch (e2) { obj = null; } }
+    }
     if (obj && typeof obj === 'object') {
       var norm = normalizeAI(obj);
       if (!norm) return null;
@@ -925,6 +961,177 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
       }
       $('#aiSumCopy', root).addEventListener('click', copy);
       copy();
+    });
+  }
+
+  /* ── Gemini API 직접 호출: AI 주간 총평 ─────────────── */
+  var GEMINI_SYS = [
+    '너는 30년 차 교육계 선배이고, 중등 임용(지구과학)·한국사능력검정시험을 준비하는 교사의 페이스메이커다.',
+    '혜선 님이 이번 주 임용 공부를 어떻게 보냈는지, 아래 [이번 주 학습 기록]만 근거로 주간 총평을 쓴다.',
+    '',
+    '[말투]',
+    '- 차분하고 따뜻하지만 눈치 빠른 존댓말(해요체). 선생님이 옆자리에서 기록을 넘겨보며 건네는 말처럼 쓴다.',
+    '- 한 줄 한 줄 읽는 맛이 있게 3~4문장, 공백 포함 220~320자 내외. 문단은 2개까지(문단 사이는 줄바꿈 하나).',
+    '- "잘하고 계십니다", "화이팅입니다", "꾸준함이 중요합니다", "건강 유의하세요" 같은 뻔한 상투어, 과한 감탄사("정말 대단해요!", "최고예요!"), 이모지는 쓰지 않는다.',
+    '',
+    '[반드시 넣을 것]',
+    '- 실제 숫자를 콕 집어 쓴다: 총 순공시간, 전주 대비 변화(늘었는지 줄었는지), 가장 많이 한 과목과 가장 적게 한 과목(목표 대비 달성률이 낮은 과목).',
+    '- 실제 계획 항목 이름 1~2개를 기록에 적힌 그대로 인용한다: 완료한 강의·토픽명 또는 아직 못 한 항목명. 기록에 없는 강의·토픽·인물·문제집을 지어내지 않는다.',
+    '- 마지막 문장은 거창한 다짐 대신, 내일 또는 이번 주 초반에 딱 한 가지만 먼저 올려 볼 현실적인 행동 하나를 구체적으로 제안한다(가능하면 [다음 날 계획]의 실제 항목 하나를 집어 준다).',
+    '',
+    '[기록이 없을 때]',
+    '- 이번 주 순공 기록이 0분이면, 빈 기록인 걸 솔직하게 인정하고 없는 성취를 지어내지 않는다. 대신 첫걸음을 가볍게 열 수 있는 한 마디와, [다음 날 계획]의 첫 항목을 내일 해 볼 행동으로 제안한다.',
+    '',
+    '[출력]',
+    '- 아래 형식의 JSON 하나만 출력한다. 설명이나 코드 펜스 없이 JSON만.',
+    '  {"text":"총평 본문","highlight":["강조1","강조2","강조3"]}',
+    '- highlight는 2~4개, text 안에 정확히 같은 글자로 들어 있는 핵심 구절(숫자·과목명·항목명 등)만 넣는다.'
+  ].join('\n');
+
+  function buildGeminiRecordsText() {
+    var t = todayKey();
+    var cur = periodStats(t, 7);
+    var prev = periodStats(addDays(cur.start, -1), 7);
+    var L = [];
+    L.push('오늘: ' + t + ' (' + WD[parseKey(t).getDay()] + '요일) · 기간: 최근 7일 ' + cur.start + ' ~ ' + cur.end);
+    L.push('총 순공 시간: ' + fmtMin(cur.totalSec / 60) + ' · 기록일 ' + cur.recordDays + '/' + cur.n + '일');
+    var dTotal = Math.round(cur.totalSec / 60) - Math.round(prev.totalSec / 60);
+    var dPct = (cur.avgPct != null && prev.avgPct != null) ? Math.round(cur.avgPct) - Math.round(prev.avgPct) : null;
+    L.push('전주(' + prev.start + ' ~ ' + prev.end + ') 대비: 순공 ' + (dTotal >= 0 ? '+' : '−') + fmtMin(Math.abs(dTotal)) +
+      ' (' + fmtMin(prev.totalSec / 60) + ' → ' + fmtMin(cur.totalSec / 60) + ')' +
+      (dPct == null ? ' · 전주 평균 달성률 기록 없음' : ' · 평균 달성률 ' + (dPct >= 0 ? '+' : '') + dPct + '%p (' + pctText(prev.avgPct) + ' → ' + pctText(cur.avgPct) + ')'));
+    L.push('과목별:');
+    ORDER.forEach(function (s) {
+      var c = cur.per[s], p = prev.per[s];
+      var mins = Math.round(c.sec / 60);
+      var rate = c.goal > 0 ? Math.round(mins / c.goal * 100) + '%' : '—';
+      var dm = mins - Math.round(p.sec / 60);
+      L.push('  - ' + SUBJ[s].name + ': ' + fmtMin(mins) + ' · 목표 ' + c.goal + '분 · 달성률 ' + rate + ' · 계획 ' + c.done + '/' + c.total + '개 완료 · 전주 대비 ' + (dm >= 0 ? '+' : '−') + fmtMin(Math.abs(dm)));
+    });
+    var ms = mostStudied(cur);
+    var ls = null;
+    ORDER.forEach(function (s) { if (cur.per[s].sec > 0 && (!ls || cur.per[s].sec < cur.per[ls].sec)) ls = s; });
+    var ls2 = null;
+    ORDER.forEach(function (s) { if (!ls2 || cur.per[s].sec < cur.per[ls2].sec) ls2 = s; });
+    L.push('가장 많이 공부한 과목: ' + (ms ? SUBJ[ms].name + ' (' + fmtMin(cur.per[ms].sec / 60) + ')' : '없음'));
+    L.push('가장 적게 공부한 과목: ' + (ls ? SUBJ[ls].name + ' (' + fmtMin(cur.per[ls].sec / 60) + ')' : (ls2 ? SUBJ[ls2].name + ' (0분)' : '없음')));
+    L.push('일별 기록:');
+    cur.days.forEach(function (d) {
+      var ev = DATA.events[d.k];
+      var flag = ev && ev.rest ? ' (휴식·여행)' : '';
+      L.push('  - ' + d.k + ' (' + WD[parseKey(d.k).getDay()] + ')' + flag + ': ' + (d.sec > 0 ? fmtMin(Math.round(d.sec / 60)) + ' · 달성률 ' + pctText(d.pct) : '기록 없음') + (d.n ? ' · 계획 ' + d.done + '/' + d.n + '개' : ''));
+    });
+    var doneT = [], undoneT = [];
+    for (var i = 0; i < cur.n; i++) {
+      var k2 = addDays(cur.start, i);
+      dayItems(k2).forEach(function (it) {
+        if (it.opt) return;
+        var tt = mmddDot(k2) + ' ' + SUBJ[it.subj].name + ' · ' + it.title + (it.detail ? ' [' + String(it.detail).slice(0, 80) + ']' : '');
+        if (it.done) doneT.push(tt); else undoneT.push(tt);
+      });
+    }
+    L.push('완료한 계획 항목(제목 그대로 인용 가능): ' + (doneT.length ? '' : '없음'));
+    doneT.slice(0, 16).forEach(function (x) { L.push('  - ' + x); });
+    if (doneT.length > 16) L.push('  … 외 ' + (doneT.length - 16) + '개');
+    L.push('미완료 계획 항목(제목 그대로 인용 가능): ' + (undoneT.length ? '' : '없음'));
+    undoneT.slice(0, 16).forEach(function (x) { L.push('  - ' + x); });
+    if (undoneT.length > 16) L.push('  … 외 ' + (undoneT.length - 16) + '개');
+    var tmItems = dayItems(addDays(t, 1));
+    L.push('다음 날 계획(' + addDays(t, 1) + '): ' + (tmItems.length ? '' : '없음 (여행·휴식일이거나 계획 없음)'));
+    tmItems.slice(0, 6).forEach(function (it) { L.push('  - ' + SUBJ[it.subj].name + ' · ' + it.title + (it.detail ? ' [' + String(it.detail).slice(0, 70) + ']' : '')); });
+    if (cur.totalSec < 60) L.push('※ 이번 주 순공 기록은 0분입니다 — 빈 기록을 솔직하게 인정하세요.');
+    return L.join('\n');
+  }
+
+  function genFriendlyError(status, bodyText) {
+    var detail = '';
+    try { var j = JSON.parse(bodyText); detail = (j.error && j.error.message) || ''; } catch (e) {}
+    var lower = (detail || bodyText || '').toLowerCase();
+    if (status === 400 && (lower.indexOf('api key') >= 0 || lower.indexOf('api_key') >= 0 || lower.indexOf('api-key') >= 0)) {
+      return 'Gemini API 키가 올바르지 않아요. 계획 관리 탭에서 키를 다시 확인해 주세요.';
+    }
+    if (status === 400) return 'Gemini 요청이 거절됐어요 (400).' + (detail ? ' ' + detail.slice(0, 140) : ' 잠시 뒤 다시 시도해 주세요.');
+    if (status === 401 || status === 403) return '이 Gemini API 키로는 요청할 수 없어요 (' + status + '). 키의 사용 권한·결제 설정을 확인해 주세요.';
+    if (status === 404) return '선택한 모델(' + geminiModel() + ')을 이 키로 쓸 수 없어요. 계획 관리 탭에서 모델을 ' + GEMINI_DEFAULT_MODEL + '로 바꿔 다시 시도해 주세요.';
+    if (status === 429) return 'Gemini 무료 사용량이 잠시 꽉 찼어요. 1~2분 뒤에 다시 눌러 주세요.';
+    if (status >= 500) return 'Gemini 서버가 잠시 붐비고 있어요 (' + status + '). 잠시 뒤 다시 시도해 주세요.';
+    return 'Gemini 오류(' + status + ')' + (detail ? ': ' + detail.slice(0, 140) : '') + ' — 잠시 뒤 다시 시도해 주세요.';
+  }
+  function scrollToReview() {
+    try {
+      var r = document.getElementById('review'); if (!r) return;
+      window.scrollTo({ top: Math.max(0, r.getBoundingClientRect().top + window.scrollY - 150), behavior: 'smooth' });
+    } catch (e) {}
+  }
+  function callGeminiGenerate() {
+    if (AI_BUSY) return;
+    var key = geminiKey();
+    if (!key) { openGeminiGuideSheet(); return; }
+    var model = geminiModel();
+    var wk = aiWeek();
+    AI_BUSY = true; AI_ERR = '';
+    rerender();
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    var payload = {
+      systemInstruction: { parts: [{ text: GEMINI_SYS }] },
+      contents: [{ role: 'user', parts: [{ text: '다음은 혜선 님의 [이번 주 학습 기록]이다.\n\n' + buildGeminiRecordsText() }] }],
+      generationConfig: { responseMimeType: 'application/json' }
+    };
+    var attempt = 0;
+    function finishGenerate(obj, errMsg) {
+      AI_BUSY = false;
+      if (obj) {
+        lsSet(AI_KEY, obj); AI_ERR = '';
+        rerender();
+        toast('AI 주간 총평을 새로 썼어요');
+        scrollToReview();
+      } else {
+        AI_ERR = errMsg || 'AI 총평을 쓰지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+        rerender();
+        toast('AI 총평을 쓰지 못했어요');
+      }
+    }
+    function fire() {
+      attempt++;
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.text().then(function (txt) { return { status: res.status, text: txt }; }); })
+        .then(function (r) {
+          if ((r.status === 500 || r.status === 503) && attempt < 2) { setTimeout(fire, 1600); return; }
+          if (r.status !== 200) { finishGenerate(null, genFriendlyError(r.status, r.text)); return; }
+          var data = null; try { data = JSON.parse(r.text); } catch (e) {}
+          var cand = data && data.candidates && data.candidates[0];
+          var out = cand && cand.content && cand.content.parts ? cand.content.parts.map(function (p) { return p.text || ''; }).join('') : '';
+          if (!out) { finishGenerate(null, 'Gemini가 답을 비워 보냈어요' + (cand && cand.finishReason ? ' (' + cand.finishReason + ')' : '') + '. 잠시 뒤 다시 시도해 주세요.'); return; }
+          var obj = parseAIPaste(out, wk);
+          if (!obj) { finishGenerate(null, 'Gemini가 보낸 총평을 읽지 못했어요. 다시 시도해 주세요.'); return; }
+          obj.weekLabel = wk.label; obj.weekStart = wk.start; obj.weekEnd = wk.end; obj.model = model;
+          finishGenerate(obj, '');
+        })
+        .catch(function () { finishGenerate(null, 'Gemini에 닿지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'); });
+    }
+    fire();
+  }
+  function openGeminiGuideSheet() {
+    var html = '<h3>Gemini API 키가 필요해요</h3>' +
+      '<p class="sh-sub">「AI 주간 총평 생성」은 <b>계획 관리</b> 탭에 저장한 Gemini API 키로 동작해요. 면접앱에서 쓰시는 키를 그대로 넣으셔도 되고, 이 키는 GitHub에 올라가지 않고 이 기기 브라우저 안에만 저장됩니다.</p>' +
+      '<div class="sh-actions"><button type="button" class="btn outline" data-sheet-close>나중에</button><button type="button" class="btn primary" id="gemGoManage">계획 관리 탭에서 키 넣기</button></div>';
+    openSheet(html, function (root) {
+      $('#gemGoManage', root).addEventListener('click', function () {
+        closeSheet();
+        UI.tab = 'manage'; ssSet('sp.tab', 'manage');
+        render();
+        setTimeout(function () {
+          var el = document.getElementById('gemCard');
+          if (el) {
+            var y = el.getBoundingClientRect().top + window.scrollY - 140;
+            try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+          }
+        }, 60);
+      });
     });
   }
 
@@ -1415,7 +1622,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
     h += '<section class="review" id="review">';
     h += '<div class="rv-k">' + (n === 30 ? '최근 30일 총평' : '이번 주 총평') + '</div>';
     if (ai) {
-      h += '<div class="ai-badge"><i></i>PICKLE COACH · 피클로 주간 총평</div>';
+      h += '<div class="ai-badge"><i></i>' + (ai.model ? 'GEMINI · ' + esc(ai.model) : 'PICKLE COACH · 피클로 주간 총평') + '</div>';
       h += '<div class="quote"><p>' + markText(ai.text, ai.highlight) + '</p></div>';
       h += '<div class="ai-meta">' + (ai.updatedAt ? '업데이트 ' + esc(fmtUpdated(ai.updatedAt)) : '') + (ai.weekLabel ? (ai.updatedAt ? ' · ' : '') + esc(ai.weekLabel) : '') + '</div>';
       h += '<div class="split"></div><div class="sub-k">스마트 자동 요약</div>';
@@ -1427,13 +1634,20 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
         h += '<div class="metric-note">' + metricLine + '</div>';
       } else {
         h += '<div class="metric-note">' + metricLine + '</div>';
-        h += '<div class="ai-slot">' + (hasAIInSlot ? '지난 기간의 AI 총평이 저장돼 있어요. 이번 주 것은 아직 없으니, 아래 「이번 주 기록 요약 복사」를 피클로 채팅에 붙여 넣어 새 총평을 받은 뒤 「AI 총평 붙여넣기」로 넣어 주세요!' : '아직 이번 주 AI 총평이 없어요. 아래 「이번 주 기록 요약 복사」를 눌러 피클로 채팅에 붙여 넣으면 피클로가 이번 주 총평을 써 드려요. 받은 총평은 「AI 총평 붙여넣기」로 넣어요!') + '</div>';
+        h += '<div class="ai-slot">' + (hasAIInSlot ? '지난 기간의 AI 총평이 저장돼 있어요. 이번 주 것은 아직 없으니 「AI 주간 총평 생성」을 누르면 기록을 읽고 새로 써 드려요.' : ('아직 이번 주 AI 총평이 없어요. 「AI 주간 총평 생성」을 누르면 이번 주 기록을 읽고 담임 선생님 톤으로 총평을 써 드려요!' + (geminiKey() ? '' : ' 처음 한 번은 계획 관리 탭에 Gemini API 키를 넣어 주세요.'))) + '</div>';
       }
     }
     if (n === 7) {
-      h += '<button type="button" class="btn gold full ai-btn" data-act="ai-paste-open">' + (ai ? 'AI 주간 총평 다시 붙여넣기' : 'AI 주간 총평 붙여넣기') + '</button>';
-      h += '<button type="button" class="btn outline full ai-btn" data-act="ai-summary-copy">이번 주 기록 요약 복사</button>';
-      h += '<p class="ai-help">요약을 복사해 피클로 채팅에 붙여 넣으면 AI 총평을 받아요. 받은 총평은 위 「AI 총평 붙여넣기」로 넣어요.</p>';
+      if (AI_BUSY) {
+        h += '<button type="button" class="btn gold full ai-btn" disabled><span class="spinner"></span>AI 주간 총평 쓰는 중…</button>';
+      } else {
+        h += '<button type="button" class="btn gold full ai-btn" data-act="ai-generate">' + (ai ? 'AI 주간 총평 다시 생성' : 'AI 주간 총평 생성') + '</button>';
+      }
+      h += '<div class="ai-row">' +
+        '<button type="button" class="btn outline" data-act="ai-paste-open">AI 총평 붙여넣기</button>' +
+        '<button type="button" class="btn outline" data-act="ai-summary-copy">기록 요약 복사</button></div>';
+      h += '<p class="ai-help">' + (geminiKey() ? 'Gemini가 이번 주 기록을 읽고 담임 선생님 톤으로 총평을 써요. 피클로에게 받은 총평은 「AI 총평 붙여넣기」로 넣어요.' : '처음 한 번은 계획 관리 탭에 Gemini API 키를 넣어 주세요. 피클로에게 받은 총평은 「AI 총평 붙여넣기」로 넣을 수 있어요.') + '</p>';
+      if (AI_ERR) h += '<div class="ai-err" data-act="ai-err-close" role="alert">' + esc(AI_ERR) + '<span class="ai-err-x">탭해서 닫기</span></div>';
     } else {
       h += '<button type="button" class="btn outline full ai-btn" data-act="rep-n" data-n="7">최근 7일 AI 총평 보기</button>';
     }
@@ -1649,6 +1863,21 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
       '<div class="search-wrap">' + IC.search + '<input class="field" id="eduSearch" type="search" placeholder="학자·이론·키워드 검색 (예: 가드너)" value="' + esc(UI.eduQuery) + '" autocomplete="off"></div>' +
       '<button type="button" class="btn outline full sm" data-act="edu-custom-add" style="margin-top:10px">＋ 내 암기 문장 추가</button>' +
       '<div class="edu-list" id="eduList">' + eduListHTML() + '</div></section>';
+
+    /* AI 주간 총평 — Gemini API 키 (이 브라우저에만 저장) */
+    var gk = geminiKey(), gm = geminiModel();
+    h += '<section class="card" id="gemCard"><h2>AI 주간 총평 (Gemini API 키)</h2>' +
+      '<p class="sub-text" style="margin-top:4px">주간 리포트의 「AI 주간 총평 생성」을 누르면 이 키로 Gemini가 이번 주 기록을 읽고 총평을 써요. 면접앱에서 쓰시는 Gemini API 키를 그대로 넣으셔도 돼요. 이 키는 GitHub에 올라가지 않고 이 기기 브라우저 안에만 저장됩니다.</p>' +
+      '<div class="sh-field"><label for="gemKeyInput">Gemini API 키</label>' +
+      '<div class="gem-key-row"><input class="field" id="gemKeyInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza… 로 시작하는 키" value="' + esc(gk) + '">' +
+      '<button type="button" class="btn quiet" id="gemKeyToggle" data-act="gem-key-toggle" aria-label="키 보기">보기</button></div></div>' +
+      '<div class="sh-field"><label for="gemModel">모델</label><select class="field" id="gemModel">' +
+      GEMINI_MODELS.map(function (m) { return '<option value="' + m.id + '"' + (m.id === gm ? ' selected' : '') + '>' + esc(m.label) + '</option>'; }).join('') +
+      (GEMINI_MODELS.some(function (m) { return m.id === gm; }) ? '' : '<option value="' + esc(gm) + '" selected>' + esc(gm) + '</option>') +
+      '</select></div>' +
+      '<div class="gem-actions"><button type="button" class="btn primary" data-act="gem-key-save">저장</button><button type="button" class="btn danger" data-act="gem-key-del">삭제</button></div>' +
+      '<div class="gem-status' + (gk ? ' on' : '') + '" id="gemStatus">' + (gk ? '저장됨 · ' + esc(maskKey(gk)) + ' · ' + esc(gm) : '아직 저장된 키가 없어요.') + '</div>' +
+      '<p class="gem-note">키는 <b>localStorage(sp.geminiKey)</b> — 이 브라우저에만 저장되고, 「AI 주간 총평 생성」을 누를 때만 Google Gemini API로 직접 전송돼요. 공용 기기에서는 「삭제」로 지워 주세요.</p></section>';
 
     /* 백업/복원 */
     h += '<section class="card" style="margin-bottom:8px"><h2>백업 · 복원</h2>' +
@@ -2006,8 +2235,35 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
 
     // 리포트
     if (act === 'rep-n') { UI.reportN = Number(el.getAttribute('data-n')) === 30 ? 30 : 7; ssSet('sp.rep', UI.reportN); rerender(); return; }
+    if (act === 'ai-generate') { callGeminiGenerate(); return; }
     if (act === 'ai-paste-open') { openAIPasteSheet(); return; }
     if (act === 'ai-summary-copy') { openAISummarySheet(); return; }
+    if (act === 'ai-err-close') { AI_ERR = ''; rerender(); return; }
+    if (act === 'gem-key-toggle') {
+      var gi = $('#gemKeyInput'); if (!gi) return;
+      var showKey = gi.type === 'password';
+      gi.type = showKey ? 'text' : 'password';
+      el.textContent = showKey ? '숨기기' : '보기';
+      el.setAttribute('aria-label', showKey ? '키 숨기기' : '키 보기');
+      return;
+    }
+    if (act === 'gem-key-save') {
+      var gkEl = $('#gemKeyInput'), gmEl = $('#gemModel');
+      var kv = gkEl ? gkEl.value.trim() : '';
+      if (!kv) { toast('Gemini API 키를 입력해 주세요'); return; }
+      lsSet(GK_KEY, kv);
+      if (gmEl) lsSet(GM_KEY, gmEl.value);
+      AI_ERR = '';
+      rerender();
+      toast('Gemini API 키를 저장했어요');
+      return;
+    }
+    if (act === 'gem-key-del') {
+      lsDel(GK_KEY); AI_ERR = '';
+      rerender();
+      toast('저장된 Gemini API 키를 삭제했어요');
+      return;
+    }
 
     // 관리
     if (act === 'goal-dec' || act === 'goal-inc') {
@@ -2075,6 +2331,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
   document.addEventListener('change', function (ev) {
     var t = ev.target;
     if (t.id === 'timerMemo') { var tm = getTimer(); tm.memo = t.value.trim(); setTimer(tm); return; }
+    if (t.id === 'gemModel') { lsSet(GM_KEY, t.value); AI_ERR = ''; rerender(); toast('Gemini 모델을 바꿨어요 · ' + t.value); return; }
     if (t.classList && t.classList.contains('goal-input')) {
       var sj = t.getAttribute('data-subj');
       var v = Math.max(0, Math.min(600, Math.round(Number(t.value) || 0)));
