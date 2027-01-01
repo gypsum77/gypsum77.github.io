@@ -478,23 +478,23 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ── 화면 켜짐 유지 (Screen Wake Lock + 보조: 무음 영상) ── */
+/* ── 화면 계속 켜두기 (Screen Wake Lock) ── */
 .wake-row{margin:0 0 10px}
-.wake-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.wake-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-size:15px;font-weight:800;color:var(--muted);white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
 .wake-btn:active{transform:scale(.97)}
-.wake-btn .wake-dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:0 0 auto}
-.wake-btn .wake-tag{font-weight:800}
+.wake-btn .wake-dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:0 0 auto;box-sizing:border-box}
 .wake-btn.on{border-color:var(--gold-2);background:var(--gold-pale);color:#8E6423}
 .wake-btn.on .wake-dot{background:var(--gold-2);box-shadow:0 0 0 3px rgba(196,143,58,.18)}
-.wake-btn.unsupported{color:var(--muted);background:#F7F4EC}
+.wake-btn.unsupported{color:#5C5546;background:#F7F4EC;border-color:#DDD3BD;font-weight:700}
 .wake-manage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
-.wake-manage-row .wake-btn{padding:0 15px;font-size:15px}
+.wake-manage-row .wake-btn{padding:0 18px;font-size:15.5px;min-width:88px;justify-content:center}
 .wake-badge{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:28px;padding:0 10px;border-radius:999px;background:#F3EFE5;color:var(--muted);font-size:13.5px;font-weight:800;flex:0 0 auto}
-.wake-badge.active{background:#E7F2EA;color:#2C6A4F}
+.wake-badge.on{background:#E7F2EA;color:#2C6A4F}
 .wake-badge.waiting{background:var(--gold-pale);color:#8E6423}
 .wake-badge.unsupported{background:#F7F4EC;color:var(--muted)}
-.wake-status{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.55}
-.wake-status.active{color:#2C6A4F;font-weight:600}
+.wake-status{margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.wake-status.on{color:#2C6A4F;font-weight:600}
+.wake-status.unsupported{color:#6B5A3A;font-weight:600}
 .toast.long{left:16px;right:16px;transform:translateY(8px);max-width:none;border-radius:16px;padding:12px 16px;font-size:14.5px;line-height:1.55;text-align:left}
 .toast.long.show{transform:translateY(0)}
 /* ── GitHub Pages 웹앱: AI 주간 총평 (Gemini 직접 호출 · 붙여넣기 · 요약 복사) ── */
@@ -1195,197 +1195,125 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
   }
   function hideUndoBar() { $('#undobar').classList.remove('show'); clearTimeout(undoHideTimer); }
 
-  /* ── 화면 켜짐 유지 (Screen Wake Lock + 보조: 무음 MP4 루프) ────────
-     sp.keepAwake: '1'(기본, 켜짐) / '0'(꺼짐).
-     1순위) 표준 Screen Wake Lock API.
-     2순위) API가 없거나 거부(NotAllowedError 등)·실패해서 '대기'가 되면, 오디오 트랙 없는
-            초소형 무음 MP4(data URL)를 1px·거의 투명한 <video muted playsinline loop>로 자동 재생.
-            (소리를 내지 않고 다른 오디오를 끊지 않는다. display:none은 iOS에서 재생이 멈춰 쓰지 않는다.)
-     둘 다 막히면 '대기'로 표시하고 설정 안내를 보여 준다. */
+  /* ── 화면 계속 켜두기 (표준 Screen Wake Lock API) ─────────────────────
+     sp.keepAwake: '1'(기본, 켜 둠) / '0'(꺼 둠).
+     navigator.wakeLock.request('screen')이 이 화면에서 허용될 때만 'ON'으로 표시한다.
+     API가 없거나 요청이 거부되면(피클 앱 WKWebView 등) '미지원'으로 정직하게 표시하고
+     아이폰 자동 잠금 설정을 안내한다. 무음 영상 같은 우회 방식은 쓰지 않는다. */
   var WAKE_KEY = 'sp.keepAwake';
-  var WAKE_TIP = '이 화면에서는 자동 켜짐 유지를 막고 있어요. 아이폰 설정 → 디스플레이 및 밝기 → 자동 잠금을 길게 조정해 주세요.';
-  /* 16x16 · 2초 · 단색 · H.264 Constrained Baseline(yuv420p) · faststart · 오디오 트랙 없음 (1,501 bytes) */
-  var WAKE_MP4 = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMsbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAld0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHPbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABem1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAATpzdGJsAAAAunN0c2QAAAAAAAAAAQAAAKphdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFExhdmM2My4xLjEwMiBsaWJ4MjY0AAAAAAAAAAAAAAAAGP//AAAAMGF2Y0MBQsAe/+EAF2dCwB6mEXsBEAAAAwAQAAADACDxYuEYAQAGaMhCA5LIAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAACgQAAAAAAAAAGHN0dHMAAAAAAAAAAQAAAAIAAEAAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAAAcc3RzYwAAAAAAAAABAAAAAQAAAAIAAAABAAAAHHN0c3oAAAAAAAAAAAAAAAIAAAJ3AAAACgAAABRzdGNvAAAAAAAAAAEAAANcAAAAYXVkdGEAAABZbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAsaWxzdAAAACSpdG9vAAAAHGRhdGEAAAABAAAAAExhdmY2My4xLjEwMgAAAAhmcmVlAAACiW1kYXQAAAJgBgX//1zcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY1IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyNSAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTE2IGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDE6MHgxMzEgbWU9dW1oIHN1Ym1lPTEwIHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MjQgY2hyb21hX21lPTEgdHJlbGxpcz0yIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yIGtleWludF9taW49MiBzY2VuZWN1dD0wIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MiByYz1jcmYgbWJ0cmVlPTEgY3JmPTQwLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAPZYiCAt4jFAAEl6OAAxzgAAAABkGaHAV9QA==';
+  var WAKE_UNSUPPORTED_MSG = "이 앱 안에서는 아이폰이 화면 꺼짐 방지를 막아 둬요. 공부할 때는 아이폰 설정 → 디스플레이 및 밝기 → 자동 잠금을 '안 함' 또는 5분으로 바꿔 주세요. (저전력 모드가 켜져 있으면 30초로 고정돼요.)";
   var wakeHasApi = !!(typeof navigator !== 'undefined' && navigator.wakeLock && typeof navigator.wakeLock.request === 'function');
   var wakeOn = lsRaw(WAKE_KEY) !== '0';
-  var wakeSentinel = null, wakeMode = '', wakeVideo = null, wakeVideoPlaying = false;
-  var wakePrimaryDenied = false, wakeGestureArmed = false, wakeToken = 0;
+  var wakeSentinel = null;
+  var wakeDenied = !wakeHasApi;   // API 없음 또는 요청 거부 → '미지원'
+  var wakeToken = 0;
 
   function wakeState() {
     if (!wakeOn) return 'off';
-    return (wakeMode === 'primary' || wakeMode === 'fallback') ? 'active' : 'waiting';
+    if (wakeSentinel && !wakeSentinel.released) return 'on';
+    if (wakeDenied) return 'unsupported';
+    return 'waiting';
   }
-  function wakePillText(s) { return s === 'active' ? '켜짐' : s === 'off' ? '꺼짐' : '대기'; }
+  function wakePillText(s) {
+    if (s === 'on') return '화면 계속 켜두기 ON';
+    if (s === 'off') return '화면 계속 켜두기 OFF';
+    if (s === 'unsupported') return '화면 안 꺼짐 · 미지원';
+    return '화면 계속 켜두기 대기';
+  }
   function wakeBadgeText(s) {
-    if (s === 'active') return wakeMode === 'fallback' ? '활성 · 보조' : '활성 · 기본';
-    return s === 'off' ? '꺼짐' : '대기';
+    if (s === 'on') return 'ON';
+    if (s === 'off') return 'OFF';
+    if (s === 'unsupported') return '미지원';
+    return '대기';
   }
+  function wakeBtnText(s) { return s === 'off' ? '켜기' : '끄기'; }
   function wakeStatusText(s) {
-    if (s === 'active') {
-      if (wakeMode === 'fallback') return '지금 보조 방식(무음 영상)으로 화면을 켜 두고 있어요.';
-      return '지금 화면이 꺼지지 않게 켜져 있어요.';
-    }
-    if (s === 'off') return '꺼져 있어요. 공부하는 동안 켜 두려면 눌러서 켜세요.';
-    return WAKE_TIP;
+    if (s === 'on') return '공부하는 동안 화면이 저절로 꺼지지 않게 켜 두고 있어요.';
+    if (s === 'off') return '꺼져 있어요. 누르면 공부하는 동안 화면을 계속 켜 둬요.';
+    if (s === 'unsupported') return WAKE_UNSUPPORTED_MSG;
+    return '화면을 한 번 누르면 켜져요. (저전력 모드에서는 아이폰이 막을 수 있어요.)';
   }
-  function wakeBtnClass(s) { return 'wake-btn' + (s === 'active' ? ' on' : ''); }
+  function wakeBtnClass(s) { return 'wake-btn' + (s === 'on' ? ' on' : (s === 'unsupported' ? ' unsupported' : '')); }
   function syncWakeUI() {
     var s = wakeState();
     $$('[data-wake-btn]').forEach(function (b) {
       b.className = wakeBtnClass(s);
-      if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', s === 'active' ? 'true' : 'false');
-      else b.setAttribute('aria-pressed', s === 'active' ? 'true' : 'false');
+      if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', wakeOn ? 'true' : 'false');
+      else b.setAttribute('aria-pressed', wakeOn ? 'true' : 'false');
     });
     $$('[data-wake-pill]').forEach(function (el) { el.textContent = wakePillText(s); });
+    $$('[data-wake-btntext]').forEach(function (el) { el.textContent = wakeBtnText(s); });
     $$('[data-wake-badge]').forEach(function (el) { el.textContent = wakeBadgeText(s); el.className = 'wake-badge ' + s; });
     $$('[data-wake-status]').forEach(function (el) { el.textContent = wakeStatusText(s); el.className = 'wake-status ' + s; });
   }
 
-  function ensureWakeVideo() {
-    if (wakeVideo) return wakeVideo;
-    var v = document.createElement('video');
-    v.muted = true; v.defaultMuted = true; v.volume = 0;
-    v.setAttribute('muted', '');
-    v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.setAttribute('loop', ''); v.setAttribute('disablepictureinpicture', '');
-    v.setAttribute('x-webkit-airplay', 'deny');
-    v.setAttribute('aria-hidden', 'true');
-    v.setAttribute('tabindex', '-1');
-    v.setAttribute('preload', 'auto');
-    v.playsInline = true; v.loop = true;
-    v.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-1;';
-    v.src = WAKE_MP4;
-    v.addEventListener('pause', function () {
-      // 시스템이 보조 영상을 멈추면 다음 터치에서 다시 재생할 수 있게 준비한다.
-      if (wakeMode === 'fallback') {
-        wakeMode = ''; wakeVideoPlaying = false; syncWakeUI();
-        if (wakeOn && document.visibilityState === 'visible') wakeArmGesture();
-      }
-    });
-    document.body.appendChild(v);
-    try { v.load(); } catch (e) {}
-    wakeVideo = v;
-    return v;
-  }
-  function wakeStopVideo() {
-    wakeVideoPlaying = false;
-    var v = wakeVideo;
-    if (!v) return;
-    try { if (!v.paused) v.pause(); } catch (e) {}
-  }
-  function wakePlayVideo(cb) {
-    var v;
-    try { v = ensureWakeVideo(); } catch (e) { cb(false); return; }
-    var done = false;
-    function finish(ok) { if (done) return; done = true; cb(ok); }
-    try { v.muted = true; } catch (e) {}
-    var p;
-    try { p = v.play(); } catch (e) { finish(false); return; }
-    if (p && typeof p.then === 'function') {
-      p.then(function () { finish(!v.paused); }, function () { finish(false); });
-    } else {
-      setTimeout(function () { finish(!v.paused); }, 120);
-    }
-    setTimeout(function () { finish(!v.paused && !v.ended); }, 1500);
-  }
-
-  function wakeArmGesture() {
-    if (wakeGestureArmed) return;
-    wakeGestureArmed = true;
-    // 브라우저가 사용자 제스처를 요구하면 첫 클릭·터치·키 입력에서 한 번 더 시도한다.
-    // 기본 방식이 이미 거부된 화면에서는 제스처 안에서 보조 영상 재생을 바로 호출한다.
-    var retry = function () {
-      if (!wakeOn || wakeMode || document.visibilityState !== 'visible') return;
-      if (wakeHasApi && !wakePrimaryDenied) wakeAcquire();
-      else wakeStartFallback();
-    };
-    document.addEventListener('pointerdown', retry, true);
-    document.addEventListener('keydown', retry, true);
-  }
   function wakeRelease() {
     wakeToken++;
-    wakeMode = '';
     var s = wakeSentinel; wakeSentinel = null;
     if (s) { try { s.release(); } catch (e) {} }
-    wakeStopVideo();
   }
-  function wakeStartFallback() {
-    if (!wakeOn) { syncWakeUI(); return; }
-    if (wakeMode === 'fallback' && wakeVideo && !wakeVideo.paused) { syncWakeUI(); return; }
-    var token = ++wakeToken;
-    wakeMode = ''; wakeVideoPlaying = false;
-    wakePlayVideo(function (ok) {
-      if (token !== wakeToken) return;
-      if (!wakeOn) { wakeStopVideo(); syncWakeUI(); return; }
-      if (ok) { wakeMode = 'fallback'; wakeVideoPlaying = true; }
-      else { wakeMode = ''; wakeVideoPlaying = false; wakeArmGesture(); }
-      syncWakeUI();
-    });
-  }
-  function wakeAcquire() {
-    if (!wakeOn) { syncWakeUI(); return; }
-    if (document.visibilityState !== 'visible') { syncWakeUI(); return; }
-    if (wakeMode === 'primary' && wakeSentinel && !wakeSentinel.released) { syncWakeUI(); return; }
-    if (wakeMode === 'fallback' && wakeVideoPlaying) { syncWakeUI(); return; }
-    if (wakeMode === 'fallback') { wakeMode = ''; wakeStopVideo(); }
+  function wakeAcquire(done) {
+    if (!wakeOn) { syncWakeUI(); if (done) done(); return; }
+    if (!wakeHasApi) { wakeDenied = true; syncWakeUI(); if (done) done(); return; }
+    if (document.visibilityState !== 'visible') { syncWakeUI(); if (done) done(); return; }
+    if (wakeSentinel && !wakeSentinel.released) { syncWakeUI(); if (done) done(); return; }
     wakeToken++;
     var token = wakeToken;
-    if (wakeHasApi && !wakePrimaryDenied) {
-      var p;
-      try { p = navigator.wakeLock.request('screen'); } catch (e) { p = null; }
-      if (p && typeof p.then === 'function') {
-        p.then(function (sentinel) {
-          if (token !== wakeToken || !wakeOn) { try { sentinel.release(); } catch (e) {} return; }
-          wakeSentinel = sentinel; wakeMode = 'primary';
-          try {
-            sentinel.addEventListener('release', function () {
-              if (wakeSentinel !== sentinel) return;
-              wakeSentinel = null; wakeMode = '';
-              if (wakeOn && document.visibilityState === 'visible') wakeAcquire();
-              else syncWakeUI();
-            });
-          } catch (e) {}
-          syncWakeUI();
-        }, function (err) {
-          if (token !== wakeToken) return;
-          wakeSentinel = null; wakeMode = '';
-          wakePrimaryDenied = true; // 이 화면에서는 기본 방식이 막힌 것으로 보고 다음부터는 보조 방식을 먼저 쓴다
-          if (wakeOn && document.visibilityState === 'visible') wakeStartFallback();
+    var p;
+    try { p = navigator.wakeLock.request('screen'); } catch (e) { p = null; }
+    if (!p || typeof p.then !== 'function') { wakeDenied = true; syncWakeUI(); if (done) done(); return; }
+    p.then(function (sentinel) {
+      if (token !== wakeToken || !wakeOn) { try { sentinel.release(); } catch (e) {} if (done) done(); return; }
+      wakeSentinel = sentinel; wakeDenied = false;
+      try {
+        sentinel.addEventListener('release', function () {
+          if (wakeSentinel !== sentinel) return;
+          wakeSentinel = null;
+          if (wakeOn && document.visibilityState === 'visible') wakeAcquire();
           else syncWakeUI();
         });
-        return;
-      }
-    }
-    wakeStartFallback();
+      } catch (e) {}
+      syncWakeUI();
+      if (done) done();
+    }, function () {
+      if (token !== wakeToken) { if (done) done(); return; }
+      wakeSentinel = null; wakeDenied = true;
+      syncWakeUI();
+      if (done) done();
+    });
   }
-  function wakeToggle() {
-    wakeOn = !wakeOn;
-    lsSetRaw(WAKE_KEY, wakeOn ? '1' : '0');
-    if (wakeOn) {
-      // 토글 탭은 사용자 제스처 안 — 기본 방식이 이미 거부된 화면이면 보조 영상을 바로 재생한다.
-      if (wakeHasApi && !wakePrimaryDenied) wakeAcquire(); else wakeStartFallback();
-      toast('화면 켜짐 유지 · 켜짐');
-    } else {
-      wakeRelease();
-      toast('화면 켜짐 유지 · 꺼짐');
+  function wakeToggle(fromToday) {
+    if (!wakeOn) {
+      wakeOn = true; lsSetRaw(WAKE_KEY, '1');
+      wakeDenied = !wakeHasApi;
+      syncWakeUI();
+      wakeAcquire(function () {
+        if (!wakeOn) return;
+        var s = wakeState();
+        if (s === 'on') toast('화면 계속 켜두기 ON');
+        else if (s === 'unsupported') toast(WAKE_UNSUPPORTED_MSG);
+      });
+      return;
     }
-    syncWakeUI();
+    // 켜 둔 상태에서 한 번 누르면 끈다. 단, 오늘 탭 알약이 '미지원'이면 상태를 바꾸지 않고 안내만 보여 준다.
+    if (fromToday && wakeState() === 'unsupported') { toast(WAKE_UNSUPPORTED_MSG); return; }
+    wakeOn = false; lsSetRaw(WAKE_KEY, '0');
+    wakeRelease(); syncWakeUI();
+    toast('화면 계속 켜두기 OFF');
   }
   function wakeTodayHTML() {
     var s = wakeState();
-    return '<div class="wake-row"><button type="button" class="' + wakeBtnClass(s) + '" data-act="wake-toggle" data-wake-btn aria-pressed="' + (s === 'active') + '" aria-label="화면 켜짐 유지">' +
-      '<span class="wake-dot"></span>화면 켜짐 유지 <span class="wake-tag" data-wake-pill>' + wakePillText(s) + '</span></button></div>';
+    return '<div class="wake-row"><button type="button" class="' + wakeBtnClass(s) + '" data-act="wake-toggle" data-wake-today data-wake-btn aria-pressed="' + (wakeOn ? 'true' : 'false') + '" aria-label="화면 계속 켜두기">' +
+      '<span class="wake-dot"></span><span data-wake-pill>' + wakePillText(s) + '</span></button></div>';
   }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') {
-      wakePrimaryDenied = false; // 다른 앱에 갔다 오면 기본 방식부터 다시 시도한다
+      wakeDenied = !wakeHasApi; // 다른 앱에 갔다 오면 다시 시도한다
       if (wakeOn) wakeAcquire(); else syncWakeUI();
     } else {
       wakeToken++;
-      wakeMode = ''; wakeVideoPlaying = false;
       var s = wakeSentinel; wakeSentinel = null;
       if (s) { try { s.release(); } catch (e) {} }
-      wakeStopVideo();
       syncWakeUI();
     }
   });
@@ -2081,15 +2009,13 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
       '<button type="button" class="btn outline full sm" data-act="edu-custom-add" style="margin-top:10px">＋ 내 암기 문장 추가</button>' +
       '<div class="edu-list" id="eduList">' + eduListHTML() + '</div></section>';
 
-    /* 화면 켜짐 유지 */
+    /* 화면 계속 켜두기 */
     var wsp = wakeState();
-    h += '<section class="card" id="wakeCard"><div class="card-title-row"><h2>화면 켜짐 유지</h2><span class="wake-badge ' + wsp + '" data-wake-badge>' + wakeBadgeText(wsp) + '</span></div>' +
-      '<p class="sub-text" style="margin-top:4px">공부하는 동안 핸드폰 화면이 저절로 꺼지지 않게 막아 줘요. 다른 앱에 갔다 오면 자동으로 다시 켜져요.</p>' +
-      '<div class="wake-manage-row"><button type="button" class="' + wakeBtnClass(wsp) + '" data-act="wake-toggle" data-wake-btn role="switch" aria-checked="' + (wsp === 'active') + '" aria-label="화면 켜짐 유지">' +
-      '<span class="wake-dot"></span>화면 켜짐 유지</button></div>' +
-      '<p class="wake-status ' + wsp + '" data-wake-status>' + wakeStatusText(wsp) + '</p>' +
-      '<p class="cal-hint">기본 방식이 막힌 앱 안에서는 보조 방식(무음 영상)으로 동작해요. 기기 설정에 따라 실제 화면 꺼짐 방지 여부가 다를 수 있어요.</p>' +
-      '<p class="cal-hint">계속 꺼지면 아이폰 설정 → 디스플레이 및 밝기 → 자동 잠금을 길게 바꿔 주세요.</p></section>';
+    h += '<section class="card" id="wakeCard"><div class="card-title-row"><h2>화면 계속 켜두기</h2><span class="wake-badge ' + wsp + '" data-wake-badge>' + wakeBadgeText(wsp) + '</span></div>' +
+      '<p class="sub-text" style="margin-top:4px">공부하는 동안 아이폰 화면이 저절로 꺼지지 않게 해 둬요. 다른 앱에 갔다 오면 다시 켜져요.</p>' +
+      '<div class="wake-manage-row"><button type="button" class="' + wakeBtnClass(wsp) + '" data-act="wake-toggle" data-wake-btn role="switch" aria-checked="' + (wakeOn ? 'true' : 'false') + '" aria-label="화면 계속 켜두기">' +
+      '<span class="wake-dot"></span><span data-wake-btntext>' + wakeBtnText(wsp) + '</span></button></div>' +
+      '<p class="wake-status ' + wsp + '" data-wake-status>' + wakeStatusText(wsp) + '</p></section>';
 
     /* AI 주간 총평 — Gemini API 키 (이 브라우저에만 저장) */
     var gk = geminiKey(), gm = geminiModel();
@@ -2501,7 +2427,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
       return;
     }
     if (act === 'reset-plan') { openResetSheet(); return; }
-    if (act === 'wake-toggle') { wakeToggle(); return; }
+    if (act === 'wake-toggle') { wakeToggle(el.hasAttribute('data-wake-today')); return; }
     if (act === 'edu-acc') { var eid = el.getAttribute('data-eid'); UI.eduOpen[eid] = !UI.eduOpen[eid]; rerender(); return; }
     if (act === 'edu-custom-add') { openEduAddSheet(); return; }
     if (act === 'edu-custom-del') {
@@ -2546,7 +2472,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
       });
       if (box2) box2.value = '';
       wakeOn = lsRaw(WAKE_KEY) !== '0';
-      wakePrimaryDenied = false;
+      wakeDenied = !wakeHasApi;
       if (wakeOn) wakeAcquire(); else wakeRelease();
       rerender(); setBackupMsg(cnt + '개 항목을 불러왔어요.');
       toast(cnt + '개 항목을 불러왔어요');
@@ -2607,7 +2533,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
     var u = lsGet('sp.undo', null);
     if (u && u.msg) showUndoBar(u.msg);
     render({ top: true });
-    if (wakeOn) { wakeArmGesture(); wakeAcquire(); }
+    if (wakeOn) wakeAcquire();
   })();
 
   window.__sp = { rerender: rerender, state: function () { return { tab: UI.tab, selDate: UI.selDate }; } };
