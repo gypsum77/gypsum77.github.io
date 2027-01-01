@@ -477,6 +477,26 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
   #app{box-shadow:0 0 0 1px rgba(31,59,63,.06), 0 20px 60px rgba(31,59,63,.07)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── 화면 켜짐 유지 (Screen Wake Lock) ─────────── */
+.wake-row{margin:0 0 10px}
+.wake-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.wake-btn:active{transform:scale(.97)}
+.wake-btn .wake-dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:0 0 auto}
+.wake-btn .wake-tag{font-weight:800}
+.wake-btn.on{border-color:var(--gold-2);background:var(--gold-pale);color:#8E6423}
+.wake-btn.on .wake-dot{background:var(--gold-2);box-shadow:0 0 0 3px rgba(196,143,58,.18)}
+.wake-btn.unsupported{color:var(--muted);background:#F7F4EC}
+.wake-manage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.wake-manage-row .wake-btn{padding:0 15px;font-size:15px}
+.wake-badge{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:28px;padding:0 10px;border-radius:999px;background:#F3EFE5;color:var(--muted);font-size:13.5px;font-weight:800;flex:0 0 auto}
+.wake-badge.active{background:#E7F2EA;color:#2C6A4F}
+.wake-badge.waiting{background:var(--gold-pale);color:#8E6423}
+.wake-badge.unsupported{background:#F7F4EC;color:var(--muted)}
+.wake-status{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.55}
+.wake-status.active{color:#2C6A4F;font-weight:600}
+.toast.long{left:16px;right:16px;transform:translateY(8px);max-width:none;border-radius:16px;padding:12px 16px;font-size:14.5px;line-height:1.55;text-align:left}
+.toast.long.show{transform:translateY(0)}
 /* ── GitHub Pages 웹앱: AI 주간 총평 (Gemini 직접 호출 · 붙여넣기 · 요약 복사) ── */
 .review .ai-help{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:8px;text-align:center}
 .ai-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -1163,9 +1183,10 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
 
   /* ── 토스트 · 되돌리기 바 ────────────────── */
   var toastTimer = null, undoHideTimer = null;
-  function toast(msg) {
-    var el = $('#toast'); el.textContent = msg; el.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  function toast(msg, dur) {
+    var el = $('#toast'); var long = String(msg).length > 34;
+    el.textContent = msg; el.classList.toggle('long', long); el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, dur || (long ? 4600 : 2200));
   }
   function showUndoBar(msg) {
     var bar = $('#undobar'); $('#undoText').textContent = msg; bar.classList.add('show');
@@ -1173,6 +1194,94 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
     undoHideTimer = setTimeout(function () { hideUndoBar(); lsDel('sp.undo'); }, 30000);
   }
   function hideUndoBar() { $('#undobar').classList.remove('show'); clearTimeout(undoHideTimer); }
+
+  /* ── 화면 켜짐 유지 (Screen Wake Lock API) ─────────────────
+     sp.keepAwake: '1'(기본, 켜짐) / '0'(꺼짐). 무음 오디오·비디오 루프 같은 편법 없이
+     표준 Screen Wake Lock만 쓰고, 지원하지 않는 화면에서는 조용히 '미지원'으로 표시한다. */
+  var WAKE_KEY = 'sp.keepAwake';
+  var WAKE_TIP = '이 화면에서는 자동 켜짐 유지를 지원하지 않아요. 아이폰 설정 → 디스플레이 및 밝기 → 자동 잠금에서 길게 바꾸거나 사파리 홈 화면 버전을 써 주세요.';
+  var wakeSupported = !!(typeof navigator !== 'undefined' && navigator.wakeLock && typeof navigator.wakeLock.request === 'function');
+  var wakeOn = lsRaw(WAKE_KEY) !== '0';
+  var wakeSentinel = null, wakeActive = false, wakeGestureArmed = false;
+
+  function wakeState() {
+    if (!wakeSupported) return 'unsupported';
+    if (!wakeOn) return 'off';
+    return wakeActive ? 'active' : 'waiting';
+  }
+  function wakePillText(s) { return s === 'active' ? '켜짐' : s === 'waiting' ? '대기' : s === 'off' ? '꺼짐' : '미지원'; }
+  function wakeBadgeText(s) { return s === 'active' ? '활성' : s === 'waiting' ? '대기' : s === 'off' ? '꺼짐' : '미지원'; }
+  function wakeStatusText(s) {
+    if (s === 'active') return '지금 화면이 꺼지지 않게 켜져 있어요.';
+    if (s === 'waiting') return '화면을 한 번 터치하면 켜져요. 저전력 모드에서는 아이폰이 잠시 막을 수 있어요.';
+    if (s === 'off') return '꺼져 있어요. 공부하는 동안 켜 두려면 눌러서 켜세요.';
+    return '이 화면에서는 자동 켜짐 유지를 지원하지 않아요. 아래 방법으로 대신해 주세요.';
+  }
+  function wakeBtnClass(s) { return 'wake-btn' + (s === 'active' ? ' on' : s === 'unsupported' ? ' unsupported' : ''); }
+  function syncWakeUI() {
+    var s = wakeState();
+    $$('[data-wake-btn]').forEach(function (b) {
+      b.className = wakeBtnClass(s);
+      if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', s === 'active' ? 'true' : 'false');
+      else b.setAttribute('aria-pressed', s === 'active' ? 'true' : 'false');
+    });
+    $$('[data-wake-pill]').forEach(function (el) { el.textContent = wakePillText(s); });
+    $$('[data-wake-badge]').forEach(function (el) { el.textContent = wakeBadgeText(s); el.className = 'wake-badge ' + s; });
+    $$('[data-wake-status]').forEach(function (el) { el.textContent = wakeStatusText(s); el.className = 'wake-status ' + s; });
+  }
+  function wakeArmGesture() {
+    if (wakeGestureArmed) return;
+    wakeGestureArmed = true;
+    // 브라우저가 사용자 제스처를 요구하면 첫 클릭·터치·키 입력에서 한 번 더 요청한다.
+    var retry = function () { if (wakeOn && wakeSupported && !wakeActive && document.visibilityState === 'visible') wakeAcquire(); };
+    document.addEventListener('pointerdown', retry, true);
+    document.addEventListener('keydown', retry, true);
+  }
+  function wakeRelease() {
+    var s = wakeSentinel; wakeSentinel = null; wakeActive = false;
+    if (s) { try { s.release(); } catch (e) {} }
+  }
+  function wakeAcquire() {
+    if (!wakeSupported || !wakeOn) { syncWakeUI(); return; }
+    if (wakeSentinel && !wakeSentinel.released) { wakeActive = true; syncWakeUI(); return; }
+    if (document.visibilityState !== 'visible') { syncWakeUI(); return; }
+    var p;
+    try { p = navigator.wakeLock.request('screen'); } catch (e) { wakeActive = false; syncWakeUI(); return; }
+    if (!p || typeof p.then !== 'function') { wakeActive = false; syncWakeUI(); return; }
+    p.then(function (sentinel) {
+      if (!wakeOn) { try { sentinel.release(); } catch (e) {} return; }
+      wakeSentinel = sentinel; wakeActive = true;
+      try {
+        sentinel.addEventListener('release', function () {
+          if (wakeSentinel === sentinel) { wakeSentinel = null; wakeActive = false; }
+          if (wakeOn && wakeSupported && document.visibilityState === 'visible') wakeArmGesture();
+          syncWakeUI();
+        });
+      } catch (e) {}
+      syncWakeUI();
+    }, function (err) {
+      wakeActive = false;
+      if (err && err.name === 'NotSupportedError') wakeSupported = false; else wakeArmGesture();
+      syncWakeUI();
+    });
+  }
+  function wakeToggle() {
+    if (!wakeSupported) { syncWakeUI(); toast(WAKE_TIP, 6000); return; }
+    wakeOn = !wakeOn;
+    lsSetRaw(WAKE_KEY, wakeOn ? '1' : '0');
+    if (wakeOn) { wakeAcquire(); toast('화면 켜짐 유지 · 켜짐'); }
+    else { wakeRelease(); toast('화면 켜짐 유지 · 꺼짐'); }
+    syncWakeUI();
+  }
+  function wakeTodayHTML() {
+    var s = wakeState();
+    return '<div class="wake-row"><button type="button" class="' + wakeBtnClass(s) + '" data-act="wake-toggle" data-wake-btn aria-pressed="' + (s === 'active') + '" aria-label="화면 켜짐 유지">' +
+      '<span class="wake-dot"></span>화면 켜짐 유지 <span class="wake-tag" data-wake-pill>' + wakePillText(s) + '</span></button></div>';
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { if (wakeOn && wakeSupported) wakeAcquire(); }
+    else { wakeActive = false; syncWakeUI(); }
+  });
 
   /* ── 상단 D-day ─────────────────────────── */
   function badgeHTML() {
@@ -1340,6 +1449,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
     var primaryLabel = timer.running ? '일시정지' : (runEl > 0 ? '계속하기' : '시작');
     h += '<section class="sec" id="secTimer">' +
       '<div class="block-head"><h2>지금 공부 중</h2><div class="timer-now ' + (runEl > 0 ? '' : 'idle') + '">' + IC.clock + '<span id="runElapsed">' + fmtHMS(runEl) + '</span></div></div>' +
+      wakeTodayHTML() +
       subjChips('timer', subj) +
       '<input class="field" id="timerMemo" type="text" maxlength="70" placeholder="세부 메모 — 예: 3–4강 여러 나라의 성장" value="' + esc(timer.memo) + '" autocomplete="off" enterkeyhint="done">' +
       '<div class="timer-btns">' +
@@ -1864,6 +1974,15 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
       '<button type="button" class="btn outline full sm" data-act="edu-custom-add" style="margin-top:10px">＋ 내 암기 문장 추가</button>' +
       '<div class="edu-list" id="eduList">' + eduListHTML() + '</div></section>';
 
+    /* 화면 켜짐 유지 */
+    var wsp = wakeState();
+    h += '<section class="card" id="wakeCard"><div class="card-title-row"><h2>화면 켜짐 유지</h2><span class="wake-badge ' + wsp + '" data-wake-badge>' + wakeBadgeText(wsp) + '</span></div>' +
+      '<p class="sub-text" style="margin-top:4px">공부하는 동안 핸드폰 화면이 저절로 꺼지지 않게 막아 줘요. 다른 앱에 갔다 오면 자동으로 다시 켜져요.</p>' +
+      '<div class="wake-manage-row"><button type="button" class="' + wakeBtnClass(wsp) + '" data-act="wake-toggle" data-wake-btn role="switch" aria-checked="' + (wsp === 'active') + '" aria-label="화면 켜짐 유지">' +
+      '<span class="wake-dot"></span>화면 켜짐 유지</button></div>' +
+      '<p class="wake-status ' + wsp + '" data-wake-status>' + wakeStatusText(wsp) + '</p>' +
+      '<p class="cal-hint">아이폰 사파리나 홈 화면에 추가한 Minori(iOS 16.4 이상)에서 동작해요. 자동으로 안 켜지는 화면에서는 아이폰 설정 → 디스플레이 및 밝기 → 자동 잠금을 길게 바꿔 주세요.</p></section>';
+
     /* AI 주간 총평 — Gemini API 키 (이 브라우저에만 저장) */
     var gk = geminiKey(), gm = geminiModel();
     h += '<section class="card" id="gemCard"><h2>AI 주간 총평 (Gemini API 키)</h2>' +
@@ -2274,6 +2393,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
       return;
     }
     if (act === 'reset-plan') { openResetSheet(); return; }
+    if (act === 'wake-toggle') { wakeToggle(); return; }
     if (act === 'edu-acc') { var eid = el.getAttribute('data-eid'); UI.eduOpen[eid] = !UI.eduOpen[eid]; rerender(); return; }
     if (act === 'edu-custom-add') { openEduAddSheet(); return; }
     if (act === 'edu-custom-del') {
@@ -2317,6 +2437,8 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
         if (k.indexOf('sp.') === 0 || k.indexOf('ai_') === 0) { lsSetRaw(k, String(obj.data[k])); cnt++; }
       });
       if (box2) box2.value = '';
+      wakeOn = lsRaw(WAKE_KEY) !== '0';
+      if (wakeOn) wakeAcquire(); else wakeRelease();
       rerender(); setBackupMsg(cnt + '개 항목을 불러왔어요.');
       toast(cnt + '개 항목을 불러왔어요');
       return;
@@ -2376,6 +2498,7 @@ table.detail td .sub{display:block;font-size:12.5px;color:var(--muted);font-weig
     var u = lsGet('sp.undo', null);
     if (u && u.msg) showUndoBar(u.msg);
     render({ top: true });
+    if (wakeOn && wakeSupported) { wakeArmGesture(); wakeAcquire(); }
   })();
 
   window.__sp = { rerender: rerender, state: function () { return { tab: UI.tab, selDate: UI.selDate }; } };
